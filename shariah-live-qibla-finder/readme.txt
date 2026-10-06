@@ -1,0 +1,168 @@
+=== Live Qibla Finder ===
+Contributors: shariahboard
+Tags: qibla, compass, kaaba, direction, islamic
+Requires at least: 6.0
+Tested up to: 7.1
+Requires PHP: 8.0
+Stable tag: 1.0.2
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Live Qibla compass for the Shariah Board of America. Finds the direction of the Kaaba from the visitor's location using GPS and the phone's compass.
+
+== Description ==
+
+Live Qibla Finder does one thing: it shows visitors the direction of the Kaaba.
+
+1. The visitor taps **Find My Qibla**.
+2. The browser asks for location permission (GPS).
+3. The Qibla direction is calculated in the visitor's browser (great-circle bearing to the Kaaba, 21.4225 N, 39.8262 E).
+4. On phones with a compass, a live compass starts. The visitor holds the phone flat and follows the guidance ("Turn 12° right") until **You are facing Qibla** appears.
+5. If GPS fails, the visitor can type a city. If there is no live compass, the Qibla bearing is shown with instructions for using the phone's own compass app.
+
+Features:
+
+* GPS first, with a built-in list of 322 cities (mostly US and Canada, plus major world cities) as a manual fallback. Visitors can also type coordinates such as `40.71, -74.01`.
+* Optional OpenStreetMap Nominatim lookup for places not in the list. Disabled by default.
+* Live compass on iPhone (Safari, Chrome) and Android (Chrome, Samsung Internet, Firefox).
+* Magnetic declination correction using the World Magnetic Model 2025, calculated in the browser. Phone compasses point to magnetic north; the Qibla bearing is measured from true north. In parts of the US the difference is more than 15°.
+* Clear aligned state, calibration guidance, and a fallback when no compass is available.
+* Anonymous aggregate statistics for administrators.
+* Accessible: keyboard operable, screen-reader announcements, visible focus, reduced-motion support, and status is never shown by colour alone.
+* Styled to match the Shariah Board website.
+
+Not included: prayer times, Hijri calendar, Quran, duas, maps, mosque finder or user accounts.
+
+== Installation ==
+
+1. Back up the site.
+2. In WordPress go to **Plugins › Add New › Upload Plugin**, choose `shariah-live-qibla-finder.zip`, then click **Install Now** and **Activate**.
+3. Create a page (for example "Qibla Finder") and add the shortcode:
+
+    [qibla_finder]
+
+   * Block editor: add a **Shortcode** block.
+   * Classic Editor: paste the shortcode into the content.
+   * Elementor: drag the **Shortcode** widget onto the page and paste the shortcode.
+   * Theme template files: `<?php echo do_shortcode( '[qibla_finder]' ); ?>`
+4. Optional: review **Settings › Qibla Finder**.
+5. Publish, then test on a real phone. The site must use **HTTPS**: browsers only allow location and compass access on secure pages.
+
+Only one finder is shown per page. CSS and JavaScript load only on pages that display the shortcode.
+
+== Configuration ==
+
+**Settings › Qibla Finder**
+
+* **Kaaba latitude / longitude**: default 21.4225, 39.8262. Do not change unless you have a reason to.
+* **Alignment tolerance**: default 5°. "You are facing Qibla" shows within ± this value and stays until the phone is 2° further away, so the message doesn't flicker.
+* **Show current heading / Show Qibla bearing / Show calibration guidance**: display options.
+* **OpenStreetMap place search**: off by default (see Privacy).
+* **Anonymous analytics**: on by default.
+* **Analytics retention (days)**: default 90. Older daily counts are deleted automatically once a day.
+
+The same page shows the statistics cards (last 30 days, last 7 days, all retained data), device and browser breakdowns, and a **Reset statistics** button.
+
+Developer filter: `slqf_heading_reference` sets whether each browser heading source reports magnetic or true north. The default is `array( 'ios' => 'magnetic', 'absolute' => 'magnetic' )`. Change it only if physical-device testing shows a platform already reports true north. Declination is added only to sources marked `magnetic`, so it is never applied twice.
+
+== Privacy ==
+
+Suggested privacy-policy text: "Our Qibla Finder uses your location only to calculate the Qibla direction in your browser. It does not require an account and does not store your precise location."
+
+* Location and compass readings are used only in the visitor's browser. They are never sent to this website and never stored.
+* No cookies, accounts, fingerprinting or visitor profiles.
+* Analytics: the browser sends only an event name (for example `tool_start`), at most once per event per page view. The server adds 1 to a daily counter. Stored columns: date, metric name and count. No IP address, user ID, user-agent string, coordinates or headings are stored. For "tool start" the server derives a coarse device type (mobile, tablet or desktop) and browser family from the request, counts those too, then discards the user agent.
+* The analytics endpoint (`POST /wp-json/slqf/v1/event`) is public by design. It accepts only a fixed list of six event names, rejects requests sent from other websites' pages, and caps each counter per day to limit abuse. It sets no cookies and needs no nonce, so it keeps working with page caching.
+* OpenStreetMap Nominatim (only if enabled): when a visitor types a place that is not in the built-in list and submits it, the visitor's browser sends the typed text to `nominatim.openstreetmap.org` (operated by the OpenStreetMap Foundation; see https://osmfoundation.org/wiki/Privacy_Policy). Requests are made only on submit (never while typing), at most one per 1.1 seconds, without cookies. Results are not cached or stored. Attribution "© OpenStreetMap contributors" is shown under the form. For high-traffic sites, review the Nominatim usage policy: https://operations.osmfoundation.org/policies/nominatim/
+* Uninstalling the plugin deletes its settings and statistics.
+
+== Browser support ==
+
+* iPhone, Safari and Chrome (iOS 13+): live compass via `webkitCompassHeading`. iOS asks for "Motion & Orientation Access" when the visitor taps Find My Qibla. If iOS rejects that first request, an **Enable live compass** button appears for a second tap.
+* Android, Chrome, Samsung Internet and Edge: live compass via `deviceorientationabsolute`.
+* Android, Firefox: live compass via absolute `deviceorientation` where the device provides it.
+* Desktop and laptop browsers: an "Open on your mobile phone" message is shown instead of the finder, and no location or sensor permission is requested. Phones and tablets (including iPads and Android "Desktop site" mode) get the normal finder.
+* Phones or tablets without a working compass: the Qibla bearing is shown with instructions (fallback). The finder waits 3 seconds for compass readings before showing the fallback.
+* Location and compass need HTTPS (or `localhost`).
+
+== Accuracy and known limitations ==
+
+* Phone compasses are approximate and are affected by metal, magnets, cases and electronics. The plugin shows calibration guidance when readings are unstable, but it cannot calibrate the sensor and does not claim 100% accuracy.
+* The live compass assumes the phone is held flat. A hint appears when it is tilted more than 45°. Portrait use is recommended; screen rotation is compensated, but landscape behaviour should be confirmed on physical devices.
+* Heading conventions were implemented from browser documentation and verified in simulated tests only. They **must** be confirmed on physical iPhone and Android devices (see the checklist below). If a platform turns out to report true north, use the `slqf_heading_reference` filter rather than editing code.
+* The World Magnetic Model 2025 is valid from 2025.0 to 2030.0. Accuracy degrades slowly after 2030; update the coefficients in `assets/js/compass.js` when NOAA publishes WMM2030.
+* Very close to the Kaaba (under 1 km) a compass direction is not meaningful. The finder shows a note.
+* The built-in city list covers major cities. Smaller places need GPS, typed coordinates, or the optional Nominatim search.
+* Statistics are counts per page view, not unique people.
+
+== Real-device testing checklist ==
+
+Test on an HTTPS staging site. Use a location whose true Qibla you know (for example from a local mosque) and a second compass for comparison.
+
+Devices: iPhone Safari · iPhone Chrome · Android Chrome (Google Pixel) · Samsung Galaxy, Samsung Internet and Chrome · another Android device · desktop Chrome, Edge and Firefox.
+
+Location
+[ ] Tap Find My Qibla → location prompt appears (never on page load).
+[ ] Allow → correct Qibla bearing (US: roughly 20–60°; New York ≈ 58°, Chicago ≈ 49°, Los Angeles ≈ 24°).
+[ ] Deny → manual city form with an explanation; "Try GPS again" works after re-enabling location in browser settings.
+[ ] Location services off / airplane mode → timeout or unavailable message → manual form.
+[ ] Manual: "Chicago", "chicago, il", "London, ON", "40.71, -74.01" give results; an unknown place shows an error.
+[ ] Nominatim enabled: unknown place resolves; attribution visible; fast repeated submits don't send more than 1 request per second (browser dev tools › Network).
+
+Compass
+[ ] iPhone: Motion & Orientation prompt appears; Allow → live compass. Deny → fallback with true and magnetic bearings.
+[ ] Android: live compass starts without a prompt.
+[ ] **Direction check:** turn until "You are facing Qibla". The top of the phone must point to the known Qibla direction, and agree within a few degrees with the phone's compass app set to True North at the shown Qibla value.
+[ ] **Declination check (important):** in a high-declination area (for example the US West Coast or the Northeast), "facing Qibla" must agree with a true-north compass, not differ by about 10–15°. If it differs by the declination amount, report which platform; the fix is the `slqf_heading_reference` filter.
+[ ] Turn guidance: "Turn X° right" when the Qibla is clockwise, "Turn X° left" when counter-clockwise.
+[ ] Slow and fast rotation: dial moves smoothly; crossing north (359° → 0°) never spins the long way round.
+[ ] Alignment achieved and lost: message, green ring and (Android) short vibration; no flicker at the edge.
+[ ] Tilt the phone upright → "Hold your phone flat" hint.
+[ ] Landscape: rotate the phone → heading still correct, or the portrait hint shows. Record the result per device.
+[ ] Near a laptop or magnet → "readings look unstable" hint and calibration tips open.
+[ ] Switch tabs or lock the screen, then return → compass resumes; no duplicated listeners (heading isn't jittery).
+[ ] Refresh the page → returns to the start screen; no prompts until tap.
+[ ] Desktop/laptop (Chrome, Edge, Safari, Firefox): only the "Open on your mobile phone" message shows; no location prompt. A phone in browser responsive/device mode shows the normal finder.
+
+General
+[ ] Page looks native to shariahboard.org (fonts, colours, buttons); no theme CSS conflicts.
+[ ] Keyboard only: all buttons and the form reachable, visible focus.
+[ ] Screen reader (VoiceOver or TalkBack): status changes are announced.
+[ ] OS "Reduce motion" on: no spinner animation; compass still updates.
+[ ] Elementor: works in a Shortcode widget, in the editor preview and on the live page.
+[ ] Only pages with the shortcode load `qibla-finder.css` / `qibla-finder.js` (check page source).
+[ ] Settings › Qibla Finder: counters increase after a test run; Reset statistics works; settings save and validate.
+[ ] No location data appears anywhere in WordPress admin or the database (`wp_slqf_stats` only has date, metric and count).
+
+== Frequently Asked Questions ==
+
+= Why does the live compass not start on my computer? =
+Most computers have no compass sensor. The finder shows the Qibla bearing with instructions instead.
+
+= The compass seems wrong. =
+Move away from metal and electronics, remove magnetic cases, hold the phone flat and move it in a figure-8 a few times. Confirm with a second compass or a known Qibla direction.
+
+= Why is the "magnetic" number different from the Qibla bearing? =
+Magnetic north and true north differ by the local magnetic declination. Use the magnetic number with a magnetic compass, or set your compass app to True North and use the Qibla bearing.
+
+== Changelog ==
+
+= 1.0.2 =
+* New: on desktop and laptop computers the finder shows an "Open on your mobile phone" message instead of the compass, and never requests location or sensor permissions. Detection runs in the browser (safe with page caching); phones and tablets, including iPads and Android "Desktop site" mode, keep the normal Qibla Finder.
+
+= 1.0.1 =
+* Fix: the compass no longer moves up or down while rotating. The "You are facing Qibla" badge now keeps its space, and the dial rotates strictly around its centre even if the theme sets CSS transform-origin, transform-box or transitions on SVG elements.
+
+= 1.0.0 =
+* Initial release: GPS and manual location, local Qibla calculation, live compass for iOS and Android, WMM2025 declination correction, fallback and calibration guidance, admin settings, anonymous aggregate analytics, shortcode with Elementor support.
+
+== Upgrade Notice ==
+
+= 1.0.2 =
+Desktop and laptop visitors now see an "Open on your mobile phone" message.
+
+= 1.0.1 =
+Fixes compass movement while rotating.
+
+= 1.0.0 =
+Initial release.

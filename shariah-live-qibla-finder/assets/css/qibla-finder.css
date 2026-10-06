@@ -1,0 +1,642 @@
+/**
+ * Live Qibla Finder
+ * Visual tokens mirror the Shariah Board site's own calculator styles
+ * (brown primary #4a3c2f, warm neutral surfaces, 16px cards, 44px controls).
+ * Everything is scoped under .slqf to avoid theme conflicts.
+ */
+
+.slqf {
+	--slqf-primary: #4a3c2f;
+	--slqf-primary-dark: #382e24;
+	--slqf-on-primary: #fff;
+	--slqf-accent: #179fd3;
+	--slqf-bg: #faf8f4;
+	--slqf-surface: #fff;
+	--slqf-surface-2: #f5efe7;
+	--slqf-border: #e7ded2;
+	--slqf-border-strong: #d8ccbb;
+	--slqf-text: #2b2723;
+	--slqf-text-secondary: #574c40;
+	--slqf-text-muted: #6b5d4f;
+	--slqf-success: #2f6b46;
+	--slqf-success-bg: #e7f1ea;
+	--slqf-warning: #8a5a1a;
+	--slqf-warning-bg: #f7eeda;
+	--slqf-info: #3a5a74;
+	--slqf-info-bg: #eaf0f5;
+	--slqf-error: #9b2c2c;
+	--slqf-error-bg: #f6e7e7;
+	--slqf-kaaba: #1f1a16;
+	--slqf-gold: #c9a227;
+	--slqf-radius-sm: 8px;
+	--slqf-radius: 12px;
+	--slqf-radius-lg: 16px;
+	--slqf-shadow: 0 6px 20px rgba(43, 39, 35, 0.08);
+	--slqf-ring: 0 0 0 3px rgba(74, 60, 47, 0.28);
+	--slqf-control-h: 44px;
+	--slqf-dur: 200ms;
+	--slqf-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 520px;
+	margin: 0 auto;
+	color: var(--slqf-text);
+	font-family: inherit;
+	font-size: 15px;
+	line-height: 1.55;
+	text-align: center;
+}
+
+.slqf *,
+.slqf *::before,
+.slqf *::after {
+	box-sizing: inherit;
+}
+
+.slqf [hidden] {
+	display: none !important;
+}
+
+.slqf__card {
+	background: var(--slqf-bg);
+	border: 1px solid var(--slqf-border);
+	border-radius: var(--slqf-radius-lg);
+	box-shadow: var(--slqf-shadow);
+	padding: 24px 16px;
+}
+
+.slqf__header {
+	margin-bottom: 16px;
+}
+
+.slqf .slqf__title {
+	margin: 0 0 4px;
+	padding: 0;
+	color: var(--slqf-primary);
+	font-family: inherit;
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.slqf .slqf__lead {
+	margin: 0;
+	color: var(--slqf-text-secondary);
+}
+
+.slqf p {
+	margin: 0 0 12px;
+}
+
+.slqf__panel > :last-child {
+	margin-bottom: 0;
+}
+
+/* Buttons */
+
+.slqf .slqf-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: var(--slqf-control-h);
+	min-width: 44px;
+	margin: 0;
+	padding: 0 18px;
+	border: 1px solid var(--slqf-border-strong);
+	border-radius: var(--slqf-radius-sm);
+	background: var(--slqf-surface);
+	color: var(--slqf-primary-dark);
+	box-shadow: none;
+	font-family: inherit;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.2;
+	letter-spacing: 0;
+	text-decoration: none;
+	text-transform: none;
+	white-space: normal;
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+	transition: background-color var(--slqf-dur) var(--slqf-ease), border-color var(--slqf-dur) var(--slqf-ease), color var(--slqf-dur) var(--slqf-ease);
+}
+
+.slqf .slqf-btn:hover {
+	background: var(--slqf-surface-2);
+	color: var(--slqf-primary-dark);
+}
+
+.slqf .slqf-btn--primary {
+	background: var(--slqf-primary);
+	border-color: var(--slqf-primary);
+	color: var(--slqf-on-primary);
+}
+
+.slqf .slqf-btn--primary:hover {
+	background: var(--slqf-primary-dark);
+	border-color: var(--slqf-primary-dark);
+	color: var(--slqf-on-primary);
+}
+
+.slqf .slqf-btn--large {
+	width: 100%;
+	max-width: 320px;
+	min-height: 52px;
+	font-size: 17px;
+}
+
+.slqf .slqf-btn:disabled {
+	opacity: 0.6;
+	cursor: wait;
+}
+
+.slqf .slqf-btn:focus-visible,
+.slqf .slqf__input:focus-visible,
+.slqf summary:focus-visible,
+.slqf a:focus-visible {
+	outline: 2px solid transparent;
+	box-shadow: var(--slqf-ring);
+}
+
+.slqf__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+/* Text */
+
+.slqf .slqf__note,
+.slqf .slqf__help,
+.slqf .slqf__location,
+.slqf .slqf__attribution {
+	color: var(--slqf-text-muted);
+	font-size: 13px;
+}
+
+.slqf .slqf__note {
+	margin: 16px 0 0;
+}
+
+.slqf .slqf__attribution {
+	margin: 12px 0 0;
+}
+
+.slqf .slqf__attribution a {
+	color: var(--slqf-primary);
+	text-decoration: underline;
+}
+
+.slqf .slqf__alert {
+	padding: 10px 12px;
+	border-radius: var(--slqf-radius-sm);
+	background: var(--slqf-info-bg);
+	color: var(--slqf-info);
+	text-align: start;
+}
+
+.slqf .slqf__warning {
+	padding: 8px 12px;
+	border-radius: var(--slqf-radius-sm);
+	background: var(--slqf-warning-bg);
+	color: var(--slqf-warning);
+	font-size: 14px;
+}
+
+.slqf-sr-only {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Desktop / laptop: mobile-use message */
+
+.slqf[data-state="desktop"] .slqf__lead {
+	display: none;
+}
+
+.slqf__panel--desktop {
+	padding: 8px 0 4px;
+}
+
+.slqf__device-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 64px;
+	height: 64px;
+	margin-bottom: 12px;
+	border: 1px solid var(--slqf-border);
+	border-radius: 50%;
+	background: var(--slqf-surface-2);
+}
+
+.slqf__device-icon svg {
+	width: 30px;
+	height: 30px;
+	fill: none;
+	stroke: var(--slqf-primary);
+	stroke-width: 1.6;
+	stroke-linecap: round;
+}
+
+.slqf .slqf__desktop-title {
+	margin: 0 0 8px;
+	padding: 0;
+	color: var(--slqf-primary);
+	font-family: inherit;
+	font-size: 18px;
+	font-weight: 700;
+	line-height: 1.3;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.slqf .slqf__desktop-text {
+	max-width: 400px;
+	margin: 0 auto 16px;
+	color: var(--slqf-text-secondary);
+}
+
+.slqf .slqf__desktop-cta {
+	display: inline-block;
+	margin: 0;
+	padding: 10px 16px;
+	border: 1px solid var(--slqf-border);
+	border-radius: var(--slqf-radius-sm);
+	background: var(--slqf-surface);
+	color: var(--slqf-primary-dark);
+	font-weight: 600;
+}
+
+/* Busy */
+
+.slqf__panel--busy {
+	padding: 24px 0;
+}
+
+.slqf__spinner {
+	display: inline-block;
+	width: 32px;
+	height: 32px;
+	margin-bottom: 12px;
+	border: 3px solid var(--slqf-border);
+	border-top-color: var(--slqf-primary);
+	border-radius: 50%;
+	animation: slqf-spin 0.9s linear infinite;
+}
+
+@keyframes slqf-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.slqf .slqf__busy-text {
+	color: var(--slqf-text-secondary);
+}
+
+/* Manual location form */
+
+.slqf__form {
+	text-align: start;
+}
+
+.slqf .slqf__label {
+	display: block;
+	margin-bottom: 6px;
+	color: var(--slqf-text);
+	font-weight: 600;
+}
+
+.slqf .slqf__input {
+	display: block;
+	width: 100%;
+	min-height: var(--slqf-control-h);
+	margin: 0 0 6px;
+	padding: 8px 12px;
+	border: 1px solid var(--slqf-border-strong);
+	border-radius: var(--slqf-radius-sm);
+	background: var(--slqf-surface);
+	color: var(--slqf-text);
+	box-shadow: none;
+	font-family: inherit;
+	font-size: 16px; /* prevents iOS zoom on focus */
+	line-height: 1.3;
+}
+
+.slqf .slqf__input[aria-invalid="true"] {
+	border-color: var(--slqf-error);
+}
+
+.slqf .slqf__field-error {
+	margin: 0 0 8px;
+	color: var(--slqf-error);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.slqf .slqf__field-error::before {
+	content: "! ";
+}
+
+.slqf__form .slqf__actions {
+	justify-content: flex-start;
+}
+
+/* Result */
+
+/*
+ * The badge always occupies its space in the live view and is only made visible
+ * when aligned, so the compass below it never moves up or down.
+ */
+.slqf .slqf__aligned {
+	visibility: hidden;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 12px;
+	padding: 8px 16px;
+	border-radius: 999px;
+	background: var(--slqf-success-bg);
+	color: var(--slqf-success);
+	font-weight: 700;
+}
+
+.slqf.slqf--aligned .slqf__aligned {
+	visibility: visible;
+}
+
+.slqf:not([data-state="live"]) .slqf__aligned {
+	display: none;
+}
+
+.slqf__check {
+	font-size: 18px;
+	line-height: 1;
+}
+
+.slqf__compass {
+	width: min(78vw, 300px);
+	margin: 0 auto 12px;
+}
+
+.slqf-svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+/*
+ * Rotation is set by JavaScript as an SVG transform attribute, rotate(angle 120 120),
+ * i.e. around the exact centre of the 240x240 viewBox. CSS transform-origin and
+ * transform-box also apply to that attribute, so theme rules such as
+ * "svg * { transform-origin: center; transform-box: fill-box }" would move the pivot
+ * and make the dial orbit. Pin the SVG defaults, and block theme transitions and
+ * transforms that would otherwise fight the JavaScript-driven rotation.
+ */
+.slqf .slqf-svg,
+.slqf .slqf-svg * {
+	transform-origin: 0 0 !important;
+	transform-box: view-box !important;
+	translate: none !important;
+	rotate: none !important;
+	scale: none !important;
+	animation: none !important;
+	transition-property: stroke, stroke-width, fill !important;
+}
+
+.slqf .slqf-svg {
+	transform: none !important;
+}
+
+.slqf-svg__face {
+	fill: var(--slqf-surface);
+	stroke: var(--slqf-border-strong);
+	stroke-width: 2;
+	transition: stroke var(--slqf-dur) var(--slqf-ease);
+}
+
+.slqf-svg__ticks {
+	fill: none;
+	stroke: var(--slqf-border-strong);
+	stroke-width: 6;
+}
+
+.slqf-svg__ticks--major {
+	stroke: var(--slqf-text-muted);
+	stroke-width: 10;
+}
+
+.slqf-svg__cardinal {
+	fill: var(--slqf-text-muted);
+	font-family: inherit;
+	font-size: 16px;
+	font-weight: 700;
+	text-anchor: middle;
+	dominant-baseline: central;
+}
+
+.slqf-svg__cardinal--north {
+	fill: var(--slqf-error);
+}
+
+.slqf-svg__pointer {
+	stroke: var(--slqf-primary);
+	stroke-width: 4;
+	stroke-linecap: round;
+}
+
+.slqf-svg__kaaba {
+	fill: var(--slqf-kaaba);
+}
+
+.slqf-svg__kaaba-band {
+	fill: var(--slqf-gold);
+}
+
+.slqf-svg__index {
+	fill: var(--slqf-primary);
+}
+
+.slqf-svg__hub {
+	fill: var(--slqf-primary);
+}
+
+/* Without a live heading the dial is a static north-up view: no "phone direction" marker. */
+.slqf[data-state="fallback"] .slqf-svg__index,
+.slqf[data-state="permission"] .slqf-svg__index {
+	display: none;
+}
+
+.slqf--aligned .slqf-svg__face {
+	stroke: var(--slqf-success);
+	stroke-width: 6;
+}
+
+.slqf--aligned .slqf-svg__index,
+.slqf--aligned .slqf-svg__pointer {
+	fill: var(--slqf-success);
+	stroke: var(--slqf-success);
+}
+
+.slqf--aligned .slqf-svg__index {
+	stroke: none;
+}
+
+.slqf .slqf__guidance {
+	margin: 0 0 8px;
+	color: var(--slqf-primary);
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1.25;
+}
+
+.slqf__readouts {
+	display: flex;
+	justify-content: center;
+	gap: 12px;
+	margin: 0 0 12px;
+	padding: 0;
+}
+
+.slqf__readout {
+	min-width: 112px;
+	padding: 8px 12px;
+	border: 1px solid var(--slqf-border);
+	border-radius: var(--slqf-radius);
+	background: var(--slqf-surface);
+}
+
+.slqf__readout dt {
+	margin: 0;
+	color: var(--slqf-text-muted);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.slqf__readout dd {
+	margin: 0;
+	color: var(--slqf-text);
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.2;
+	font-variant-numeric: tabular-nums;
+}
+
+.slqf .slqf__hint {
+	color: var(--slqf-text-secondary);
+}
+
+.slqf__fallback {
+	margin: 0 0 12px;
+	padding: 12px 14px;
+	border: 1px solid var(--slqf-border);
+	border-radius: var(--slqf-radius);
+	background: var(--slqf-surface);
+	text-align: start;
+}
+
+.slqf .slqf__steps {
+	margin: 8px 0 0;
+	padding-inline-start: 20px;
+	color: var(--slqf-text-secondary);
+	font-size: 14px;
+}
+
+.slqf__steps li {
+	margin: 0 0 4px;
+}
+
+.slqf__calibration {
+	margin: 0 0 12px;
+	padding: 10px 14px;
+	border: 1px solid var(--slqf-border);
+	border-radius: var(--slqf-radius);
+	background: var(--slqf-surface-2);
+	text-align: start;
+	font-size: 14px;
+}
+
+.slqf__calibration summary {
+	min-height: 24px;
+	color: var(--slqf-primary);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.slqf__calibration ul {
+	margin: 8px 0;
+	padding-inline-start: 20px;
+}
+
+.slqf__calibration li {
+	margin: 0 0 4px;
+}
+
+.slqf__calibration p {
+	margin: 0;
+	color: var(--slqf-text-muted);
+}
+
+/* Larger screens */
+
+@media (min-width: 600px) {
+	.slqf__card {
+		padding: 32px 28px;
+	}
+
+	.slqf .slqf__title {
+		font-size: 26px;
+	}
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+	.slqf *,
+	.slqf *::before,
+	.slqf *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+
+	.slqf__spinner {
+		animation: none;
+		border-top-color: var(--slqf-border);
+	}
+}
+
+/* Windows high contrast */
+
+@media (forced-colors: active) {
+	.slqf .slqf-btn {
+		border: 1px solid ButtonText;
+	}
+
+	.slqf-svg__kaaba,
+	.slqf-svg__index,
+	.slqf-svg__hub {
+		fill: CanvasText;
+	}
+
+	.slqf-svg__pointer {
+		stroke: CanvasText;
+	}
+}
