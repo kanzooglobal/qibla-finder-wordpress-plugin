@@ -13,7 +13,7 @@ schema="${WP_PATH:?Set WP_PATH to a WordPress install}/wp-includes/block-i18n.js
 
 $wp_cli i18n make-pot "$slug" "$pot" --skip-block-json --slug="$slug" --domain="$slug" \
 	--package-name="Live Qibla Finder" \
-	--headers='{"Report-Msgid-Bugs-To":"https://github.com/kanzooglobal/qibla-finder-wordpress-plugin/issues","Last-Translator":"Kanzoo Global","Language-Team":"Kanzoo Global"}'
+	--headers='{"Report-Msgid-Bugs-To":"","Last-Translator":"Kanzoo Global","Language-Team":"Kanzoo Global"}'
 
 python3 -I - "$pot" "$slug/blocks/qibla-finder/block.json" "$schema" <<'PY'
 import json, sys

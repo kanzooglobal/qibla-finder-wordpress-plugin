@@ -3,9 +3,9 @@
 # AI-assisted draft: please have a native speaker review before release.
 msgid ""
 msgstr ""
-"Project-Id-Version: Live Qibla Finder 1.2.0\n"
-"Report-Msgid-Bugs-To: https://github.com/kanzooglobal/qibla-finder-wordpress-plugin/issues\n"
-"POT-Creation-Date: 2026-10-06T09:16:18+00:00\n"
+"Project-Id-Version: Live Qibla Finder 1.2.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-06T09:19:58+00:00\n"
 "PO-Revision-Date: 2026-10-06 09:13+0000\n"
 "Last-Translator: Kanzoo Global\n"
 "Language-Team: Bengali (Bangladesh)\n"
@@ -17,41 +17,54 @@ msgstr ""
 "X-Domain: kanzoo-live-qibla-finder\n"
 
 #. Plugin Name of the plugin
-#: kanzoo-live-qibla-finder.php includes/class-admin.php:75 includes/class-admin.php:177
+#: kanzoo-live-qibla-finder.php includes/class-admin.php:75
+#: includes/class-admin.php:177
 msgid "Live Qibla Finder"
 msgstr "Live Qibla Finder"
 
-#. Plugin URI of the plugin
-#: kanzoo-live-qibla-finder.php
-msgid "https://github.com/kanzooglobal/qibla-finder-wordpress-plugin"
-msgstr "https://github.com/kanzooglobal/qibla-finder-wordpress-plugin"
-
 #. Description of the plugin
 #: kanzoo-live-qibla-finder.php
-msgid "Live Qibla compass by Kanzoo Global. Finds the direction of the Kaaba from the visitor's location using GPS and the device compass. Add the Qibla Finder block or the [qibla_finder] shortcode."
-msgstr "Kanzoo Global-এর লাইভ কিবলা কম্পাস। GPS ও ডিভাইসের কম্পাস ব্যবহার করে ভিজিটরের অবস্থান থেকে কাবার দিক খুঁজে বের করে। কিবলা নির্ণায়ক ব্লক অথবা [qibla_finder] শর্টকোড যোগ করুন।"
+msgid ""
+"Live Qibla compass by Kanzoo Global. Finds the direction of the Kaaba from "
+"the visitor's location using GPS and the device compass. Add the Qibla "
+"Finder block or the [qibla_finder] shortcode."
+msgstr ""
+"Kanzoo Global-এর লাইভ কিবলা কম্পাস। GPS ও ডিভাইসের কম্পাস ব্যবহার করে ভিজিটরের "
+"অবস্থান থেকে কাবার দিক খুঁজে বের করে। কিবলা নির্ণায়ক ব্লক অথবা [qibla_finder] "
+"শর্টকোড যোগ করুন।"
 
 #. Author of the plugin
 #: kanzoo-live-qibla-finder.php
 msgid "Kanzoo Global"
 msgstr "Kanzoo Global"
 
-#. Author URI of the plugin
-#: kanzoo-live-qibla-finder.php
-msgid "https://github.com/kanzooglobal"
-msgstr "https://github.com/kanzooglobal"
-
 #: includes/class-admin.php:50
-msgid "Live Qibla Finder: an older copy of this plugin (version 1.0.x, folder \"shariah-live-qibla-finder\") is still active. Its settings and statistics have been copied into this version. Please deactivate and delete the older copy; while both are active, the [qibla_finder] shortcode is handled by the older one."
-msgstr "Live Qibla Finder: এই প্লাগইনের একটি পুরোনো কপি (সংস্করণ 1.0.x, ফোল্ডার \"shariah-live-qibla-finder\") এখনও সক্রিয় আছে। এর সেটিংস ও পরিসংখ্যান এই সংস্করণে কপি করা হয়েছে। অনুগ্রহ করে পুরোনো কপিটি নিষ্ক্রিয় করে মুছে ফেলুন; দুটোই সক্রিয় থাকলে [qibla_finder] শর্টকোডটি পুরোনো কপিটিই পরিচালনা করে।"
+msgid ""
+"Live Qibla Finder: an older copy of this plugin (version 1.0.x, folder "
+"\"shariah-live-qibla-finder\") is still active. Its settings and statistics "
+"have been copied into this version. Please deactivate and delete the older "
+"copy; while both are active, the [qibla_finder] shortcode is handled by the "
+"older one."
+msgstr ""
+"Live Qibla Finder: এই প্লাগইনের একটি পুরোনো কপি (সংস্করণ 1.0.x, ফোল্ডার "
+"\"shariah-live-qibla-finder\") এখনও সক্রিয় আছে। এর সেটিংস ও পরিসংখ্যান এই "
+"সংস্করণে কপি করা হয়েছে। অনুগ্রহ করে পুরোনো কপিটি নিষ্ক্রিয় করে মুছে ফেলুন; দুটোই "
+"সক্রিয় থাকলে [qibla_finder] শর্টকোডটি পুরোনো কপিটিই পরিচালনা করে।"
 
 #. translators: %d: year
 #: includes/class-admin.php:62
 #, php-format
-msgid "Live Qibla Finder: the World Magnetic Model bundled with this version expired at the start of %d, so compass corrections may drift by a degree or more. Please update the plugin."
-msgstr "Live Qibla Finder: এই সংস্করণের সঙ্গে দেওয়া World Magnetic Model-এর মেয়াদ %d সালের শুরুতে শেষ হয়ে গেছে, তাই কম্পাসের সংশোধনে এক ডিগ্রি বা তার বেশি বিচ্যুতি হতে পারে। অনুগ্রহ করে প্লাগইনটি আপডেট করুন।"
+msgid ""
+"Live Qibla Finder: the World Magnetic Model bundled with this version "
+"expired at the start of %d, so compass corrections may drift by a degree or "
+"more. Please update the plugin."
+msgstr ""
+"Live Qibla Finder: এই সংস্করণের সঙ্গে দেওয়া World Magnetic Model-এর মেয়াদ %d "
+"সালের শুরুতে শেষ হয়ে গেছে, তাই কম্পাসের সংশোধনে এক ডিগ্রি বা তার বেশি বিচ্যুতি হতে "
+"পারে। অনুগ্রহ করে প্লাগইনটি আপডেট করুন।"
 
-#: includes/class-admin.php:76 includes/class-shortcode.php:257 blocks/qibla-finder/index.js:55
+#: includes/class-admin.php:76 includes/class-shortcode.php:257
+#: blocks/qibla-finder/index.js:55
 msgid "Qibla Finder"
 msgstr "কিবলা নির্ণায়ক"
 
@@ -114,8 +127,12 @@ msgstr "অন্যান্য"
 #. translators: %s: shortcode
 #: includes/class-admin.php:182
 #, php-format
-msgid "Add the finder with the \"Qibla Finder\" block, or anywhere else with the %s shortcode (Classic Editor, Elementor's Shortcode widget, theme templates)."
-msgstr "\"কিবলা নির্ণায়ক\" ব্লক দিয়ে এটি যোগ করুন, অথবা অন্য যেকোনো জায়গায় %s শর্টকোড ব্যবহার করুন (ক্লাসিক এডিটর, Elementor-এর শর্টকোড উইজেট, থিম টেমপ্লেট)।"
+msgid ""
+"Add the finder with the \"Qibla Finder\" block, or anywhere else with the %s "
+"shortcode (Classic Editor, Elementor's Shortcode widget, theme templates)."
+msgstr ""
+"\"কিবলা নির্ণায়ক\" ব্লক দিয়ে এটি যোগ করুন, অথবা অন্য যেকোনো জায়গায় %s শর্টকোড "
+"ব্যবহার করুন (ক্লাসিক এডিটর, Elementor-এর শর্টকোড উইজেট, থিম টেমপ্লেট)।"
 
 #: includes/class-admin.php:189
 msgid "Statistics were reset."
@@ -132,8 +149,13 @@ msgstr "অ্যানালিটিক্স বর্তমানে বন�
 #. translators: %d: number of days
 #: includes/class-admin.php:200
 #, php-format
-msgid "Aggregate daily counts only. No IP addresses, locations, headings or visitor identifiers are stored. Data older than %d days is deleted automatically."
-msgstr "শুধু দৈনিক মোট সংখ্যা রাখা হয়। কোনো IP ঠিকানা, অবস্থান, ফোনের দিক বা ভিজিটর শনাক্তকারী সংরক্ষণ করা হয় না। %d দিনের বেশি পুরোনো ডেটা স্বয়ংক্রিয়ভাবে মুছে ফেলা হয়।"
+msgid ""
+"Aggregate daily counts only. No IP addresses, locations, headings or visitor "
+"identifiers are stored. Data older than %d days is deleted automatically."
+msgstr ""
+"শুধু দৈনিক মোট সংখ্যা রাখা হয়। কোনো IP ঠিকানা, অবস্থান, ফোনের দিক বা ভিজিটর "
+"শনাক্তকারী সংরক্ষণ করা হয় না। %d দিনের বেশি পুরোনো ডেটা স্বয়ংক্রিয়ভাবে মুছে ফেলা "
+"হয়।"
 
 #. translators: 1: count for last 7 days, 2: count for all retained data
 #: includes/class-admin.php:215
@@ -194,24 +216,37 @@ msgid "OpenStreetMap place search"
 msgstr "OpenStreetMap স্থান অনুসন্ধান"
 
 #: includes/class-settings.php:108
-msgid "When a typed place is not in the built-in city list, look it up with OpenStreetMap Nominatim. The typed text is sent from the visitor's browser to nominatim.openstreetmap.org. Off by default."
-msgstr "টাইপ করা স্থানটি বিল্ট-ইন শহরের তালিকায় না থাকলে OpenStreetMap Nominatim দিয়ে খুঁজে দেখা হবে। টাইপ করা লেখাটি ভিজিটরের ব্রাউজার থেকে nominatim.openstreetmap.org সাইটে পাঠানো হয়। ডিফল্টভাবে বন্ধ থাকে।"
+msgid ""
+"When a typed place is not in the built-in city list, look it up with "
+"OpenStreetMap Nominatim. The typed text is sent from the visitor's browser "
+"to nominatim.openstreetmap.org. Off by default."
+msgstr ""
+"টাইপ করা স্থানটি বিল্ট-ইন শহরের তালিকায় না থাকলে OpenStreetMap Nominatim দিয়ে "
+"খুঁজে দেখা হবে। টাইপ করা লেখাটি ভিজিটরের ব্রাউজার থেকে nominatim.openstreetmap."
+"org সাইটে পাঠানো হয়। ডিফল্টভাবে বন্ধ থাকে।"
 
 #: includes/class-settings.php:109
 msgid "Anonymous analytics"
 msgstr "বেনামি অ্যানালিটিক্স"
 
 #: includes/class-settings.php:109
-msgid "Daily aggregate counters only. No IP addresses, locations, headings or identifiers are stored."
-msgstr "শুধু দৈনিক মোট গণনা রাখা হয়। কোনো IP ঠিকানা, অবস্থান, ফোনের দিক বা শনাক্তকারী সংরক্ষণ করা হয় না।"
+msgid ""
+"Daily aggregate counters only. No IP addresses, locations, headings or "
+"identifiers are stored."
+msgstr ""
+"শুধু দৈনিক মোট গণনা রাখা হয়। কোনো IP ঠিকানা, অবস্থান, ফোনের দিক বা শনাক্তকারী "
+"সংরক্ষণ করা হয় না।"
 
 #: includes/class-settings.php:112
 msgid "Analytics retention (days)"
 msgstr "অ্যানালিটিক্স সংরক্ষণের মেয়াদ (দিন)"
 
 #: includes/class-settings.php:195
-msgid "Kaaba coordinates must be valid latitude/longitude values. The previous value was kept."
-msgstr "কাবার স্থানাঙ্ক অবশ্যই বৈধ অক্ষাংশ/দ্রাঘিমাংশ মান হতে হবে। আগের মানটি রাখা হয়েছে।"
+msgid ""
+"Kaaba coordinates must be valid latitude/longitude values. The previous "
+"value was kept."
+msgstr ""
+"কাবার স্থানাঙ্ক অবশ্যই বৈধ অক্ষাংশ/দ্রাঘিমাংশ মান হতে হবে। আগের মানটি রাখা হয়েছে।"
 
 #. translators: %d: degrees
 #: includes/class-shortcode.php:144
@@ -272,20 +307,28 @@ msgid "Qibla direction calculated. Live compass is not available."
 msgstr "কিবলার দিক হিসাব করা হয়েছে। লাইভ কম্পাস পাওয়া যাচ্ছে না।"
 
 #: includes/class-shortcode.php:159
-msgid "Location access was denied. You can allow it in your browser settings and try again, or enter your city below."
-msgstr "অবস্থান ব্যবহারের অনুমতি দেওয়া হয়নি। ব্রাউজারের সেটিংসে গিয়ে অনুমতি দিয়ে আবার চেষ্টা করতে পারেন, অথবা নিচে আপনার শহরের নাম লিখুন।"
+msgid ""
+"Location access was denied. You can allow it in your browser settings and "
+"try again, or enter your city below."
+msgstr ""
+"অবস্থান ব্যবহারের অনুমতি দেওয়া হয়নি। ব্রাউজারের সেটিংসে গিয়ে অনুমতি দিয়ে আবার "
+"চেষ্টা করতে পারেন, অথবা নিচে আপনার শহরের নাম লিখুন।"
 
 #: includes/class-shortcode.php:160
 msgid "Your location is currently unavailable. Enter your city below."
 msgstr "এই মুহূর্তে আপনার অবস্থান পাওয়া যাচ্ছে না। নিচে আপনার শহরের নাম লিখুন।"
 
 #: includes/class-shortcode.php:161
-msgid "Finding your location took too long. Enter your city below or try again."
-msgstr "আপনার অবস্থান খুঁজতে অনেক বেশি সময় লেগেছে। নিচে আপনার শহরের নাম লিখুন অথবা আবার চেষ্টা করুন।"
+msgid ""
+"Finding your location took too long. Enter your city below or try again."
+msgstr ""
+"আপনার অবস্থান খুঁজতে অনেক বেশি সময় লেগেছে। নিচে আপনার শহরের নাম লিখুন অথবা আবার "
+"চেষ্টা করুন।"
 
 #: includes/class-shortcode.php:162
 msgid "Location needs a secure (HTTPS) connection. Enter your city below."
-msgstr "অবস্থান জানতে একটি সুরক্ষিত (HTTPS) সংযোগ প্রয়োজন। নিচে আপনার শহরের নাম লিখুন।"
+msgstr ""
+"অবস্থান জানতে একটি সুরক্ষিত (HTTPS) সংযোগ প্রয়োজন। নিচে আপনার শহরের নাম লিখুন।"
 
 #: includes/class-shortcode.php:163
 msgid "Your browser does not support location. Enter your city below."
@@ -296,12 +339,19 @@ msgid "Please enter a city or location."
 msgstr "অনুগ্রহ করে একটি শহর বা অবস্থানের নাম লিখুন।"
 
 #: includes/class-shortcode.php:165
-msgid "We could not find that place. Try a nearby larger city, or type \"City, Country\"."
-msgstr "আমরা স্থানটি খুঁজে পাইনি। কাছের কোনো বড় শহরের নাম দিয়ে চেষ্টা করুন, অথবা \"শহর, দেশ\" এভাবে লিখুন।"
+msgid ""
+"We could not find that place. Try a nearby larger city, or type \"City, "
+"Country\"."
+msgstr ""
+"আমরা স্থানটি খুঁজে পাইনি। কাছের কোনো বড় শহরের নাম দিয়ে চেষ্টা করুন, অথবা \"শহর, "
+"দেশ\" এভাবে লিখুন।"
 
 #: includes/class-shortcode.php:166
-msgid "Place search is unavailable right now. Try a nearby larger city from the list."
-msgstr "এই মুহূর্তে স্থান অনুসন্ধান করা যাচ্ছে না। তালিকা থেকে কাছের কোনো বড় শহর বেছে নিন।"
+msgid ""
+"Place search is unavailable right now. Try a nearby larger city from the "
+"list."
+msgstr ""
+"এই মুহূর্তে স্থান অনুসন্ধান করা যাচ্ছে না। তালিকা থেকে কাছের কোনো বড় শহর বেছে নিন।"
 
 #: includes/class-shortcode.php:167
 msgid "Something went wrong. Please try again."
@@ -312,12 +362,22 @@ msgid "Your device or browser does not provide compass readings."
 msgstr "আপনার ডিভাইস বা ব্রাউজার থেকে কম্পাসের রিডিং পাওয়া যায় না।"
 
 #: includes/class-shortcode.php:169
-msgid "Motion and orientation access was denied. To use the live compass, reload the page and tap Allow. If you are not asked again, close and reopen your browser first."
-msgstr "মোশন ও ওরিয়েন্টেশন (গতি ও দিক) ব্যবহারের অনুমতি দেওয়া হয়নি। লাইভ কম্পাস ব্যবহার করতে পেজটি আবার লোড করে \"Allow\" (অনুমতি দিন) চাপুন। যদি আর অনুমতি চাওয়া না হয়, তাহলে আগে ব্রাউজারটি বন্ধ করে আবার খুলুন।"
+msgid ""
+"Motion and orientation access was denied. To use the live compass, reload "
+"the page and tap Allow. If you are not asked again, close and reopen your "
+"browser first."
+msgstr ""
+"মোশন ও ওরিয়েন্টেশন (গতি ও দিক) ব্যবহারের অনুমতি দেওয়া হয়নি। লাইভ কম্পাস ব্যবহার "
+"করতে পেজটি আবার লোড করে \"Allow\" (অনুমতি দিন) চাপুন। যদি আর অনুমতি চাওয়া না "
+"হয়, তাহলে আগে ব্রাউজারটি বন্ধ করে আবার খুলুন।"
 
 #: includes/class-shortcode.php:170
-msgid "Use the direction below with a compass, or open this page on your phone for the live compass."
-msgstr "নিচে দেওয়া দিকটি একটি কম্পাসের সাহায্যে মিলিয়ে নিন, অথবা লাইভ কম্পাস ব্যবহার করতে এই পেজটি আপনার ফোনে খুলুন।"
+msgid ""
+"Use the direction below with a compass, or open this page on your phone for "
+"the live compass."
+msgstr ""
+"নিচে দেওয়া দিকটি একটি কম্পাসের সাহায্যে মিলিয়ে নিন, অথবা লাইভ কম্পাস ব্যবহার "
+"করতে এই পেজটি আপনার ফোনে খুলুন।"
 
 #: includes/class-shortcode.php:171
 msgid "Tap \"Enable live compass\" to allow compass access."
@@ -336,8 +396,12 @@ msgstr "প্রকৃত (ভৌগোলিক) উত্তর থেকে 
 #. translators: %d: degrees
 #: includes/class-shortcode.php:176
 #, php-format
-msgid "On a magnetic compass (or a compass app set to magnetic north), align to about %d°."
-msgstr "চৌম্বক কম্পাসে (অথবা চৌম্বক উত্তরে সেট করা কম্পাস অ্যাপে) প্রায় %d° বরাবর মিলিয়ে নিন।"
+msgid ""
+"On a magnetic compass (or a compass app set to magnetic north), align to "
+"about %d°."
+msgstr ""
+"চৌম্বক কম্পাসে (অথবা চৌম্বক উত্তরে সেট করা কম্পাস অ্যাপে) প্রায় %d° বরাবর মিলিয়ে "
+"নিন।"
 
 #: includes/class-shortcode.php:177
 msgid "Using your current location."
@@ -352,20 +416,32 @@ msgstr "ব্যবহৃত অবস্থান: %s"
 #. translators: %d: kilometres
 #: includes/class-shortcode.php:181
 #, php-format
-msgid "Your location is approximate (about %d km). The direction is still close, but GPS gives the best result."
-msgstr "আপনার অবস্থান আনুমানিক (প্রায় %d কিমি)। দিকটি তবুও কাছাকাছি সঠিক, তবে GPS দিয়ে সবচেয়ে ভালো ফল পাওয়া যায়।"
+msgid ""
+"Your location is approximate (about %d km). The direction is still close, "
+"but GPS gives the best result."
+msgstr ""
+"আপনার অবস্থান আনুমানিক (প্রায় %d কিমি)। দিকটি তবুও কাছাকাছি সঠিক, তবে GPS দিয়ে "
+"সবচেয়ে ভালো ফল পাওয়া যায়।"
 
 #: includes/class-shortcode.php:182
-msgid "You are very close to the Kaaba, so a compass direction may not be meaningful here."
-msgstr "আপনি কাবা শরীফের খুব কাছে আছেন, তাই এখানে কম্পাসের দিক খুব একটা কাজে নাও আসতে পারে।"
+msgid ""
+"You are very close to the Kaaba, so a compass direction may not be "
+"meaningful here."
+msgstr ""
+"আপনি কাবা শরীফের খুব কাছে আছেন, তাই এখানে কম্পাসের দিক খুব একটা কাজে নাও আসতে "
+"পারে।"
 
 #: includes/class-shortcode.php:183
 msgid "Hold your phone flat for an accurate reading."
 msgstr "সঠিক রিডিং পেতে ফোনটি সমতল করে ধরুন।"
 
 #: includes/class-shortcode.php:184
-msgid "Compass readings look unstable. Move away from metal objects and electronics, then move your phone in a figure-8 motion."
-msgstr "কম্পাসের রিডিং অস্থির মনে হচ্ছে। ধাতব জিনিস ও ইলেকট্রনিক যন্ত্র থেকে দূরে সরে যান, তারপর ফোনটি ইংরেজি ৮-এর মতো করে ঘোরান।"
+msgid ""
+"Compass readings look unstable. Move away from metal objects and "
+"electronics, then move your phone in a figure-8 motion."
+msgstr ""
+"কম্পাসের রিডিং অস্থির মনে হচ্ছে। ধাতব জিনিস ও ইলেকট্রনিক যন্ত্র থেকে দূরে সরে যান, "
+"তারপর ফোনটি ইংরেজি ৮-এর মতো করে ঘোরান।"
 
 #: includes/class-shortcode.php:185
 msgid "For best results, hold your phone upright in portrait mode, lying flat."
@@ -404,16 +480,26 @@ msgid "Find My Qibla"
 msgstr "কিবলা খুঁজুন"
 
 #: templates/qibla-finder.php:27
-msgid "Your location is used only to calculate the Qibla direction. This tool does not require an account and does not store your precise location."
-msgstr "আপনার অবস্থান শুধু কিবলার দিক হিসাব করার জন্য ব্যবহার করা হয়। এই টুলটি ব্যবহারে কোনো অ্যাকাউন্ট লাগে না এবং আপনার সুনির্দিষ্ট অবস্থান সংরক্ষণ করা হয় না।"
+msgid ""
+"Your location is used only to calculate the Qibla direction. This tool does "
+"not require an account and does not store your precise location."
+msgstr ""
+"আপনার অবস্থান শুধু কিবলার দিক হিসাব করার জন্য ব্যবহার করা হয়। এই টুলটি ব্যবহারে "
+"কোনো অ্যাকাউন্ট লাগে না এবং আপনার সুনির্দিষ্ট অবস্থান সংরক্ষণ করা হয় না।"
 
 #: templates/qibla-finder.php:34
 msgid "Open on your mobile phone"
 msgstr "আপনার মোবাইল ফোনে খুলুন"
 
 #: templates/qibla-finder.php:35
-msgid "For the best Qibla experience, please open this Qibla Finder on your mobile phone. Your phone's compass and location sensors are required to accurately determine the direction of the Qibla."
-msgstr "কিবলার দিক সবচেয়ে ভালোভাবে পেতে অনুগ্রহ করে এই কিবলা নির্ণায়কটি আপনার মোবাইল ফোনে খুলুন। সঠিকভাবে কিবলার দিক নির্ণয় করতে আপনার ফোনের কম্পাস ও অবস্থান সেন্সর প্রয়োজন।"
+msgid ""
+"For the best Qibla experience, please open this Qibla Finder on your mobile "
+"phone. Your phone's compass and location sensors are required to accurately "
+"determine the direction of the Qibla."
+msgstr ""
+"কিবলার দিক সবচেয়ে ভালোভাবে পেতে অনুগ্রহ করে এই কিবলা নির্ণায়কটি আপনার মোবাইল "
+"ফোনে খুলুন। সঠিকভাবে কিবলার দিক নির্ণয় করতে আপনার ফোনের কম্পাস ও অবস্থান সেন্সর "
+"প্রয়োজন।"
 
 #: templates/qibla-finder.php:36
 msgid "Please open this page on your mobile device."
@@ -452,8 +538,11 @@ msgid "© OpenStreetMap contributors"
 msgstr "© OpenStreetMap অবদানকারীরা"
 
 #: templates/qibla-finder.php:75
-msgid "Compass showing the Qibla direction. The marker at the top shows where your phone is pointing."
-msgstr "কিবলার দিক দেখানো কম্পাস। উপরের চিহ্নটি দেখায় আপনার ফোন কোন দিকে তাক করা আছে।"
+msgid ""
+"Compass showing the Qibla direction. The marker at the top shows where your "
+"phone is pointing."
+msgstr ""
+"কিবলার দিক দেখানো কম্পাস। উপরের চিহ্নটি দেখায় আপনার ফোন কোন দিকে তাক করা আছে।"
 
 #: templates/qibla-finder.php:83
 msgid "Qibla"
@@ -472,8 +561,12 @@ msgid "Live compass isn't available on this device."
 msgstr "এই ডিভাইসে লাইভ কম্পাস পাওয়া যাচ্ছে না।"
 
 #: templates/qibla-finder.php:100
-msgid "Open your phone's built-in compass app (on iPhone, set it to True North in Settings › Compass)."
-msgstr "আপনার ফোনের বিল্ট-ইন কম্পাস অ্যাপ খুলুন (iPhone হলে সেটিংস › কম্পাস-এ গিয়ে True North বা প্রকৃত উত্তর চালু করুন)।"
+msgid ""
+"Open your phone's built-in compass app (on iPhone, set it to True North in "
+"Settings › Compass)."
+msgstr ""
+"আপনার ফোনের বিল্ট-ইন কম্পাস অ্যাপ খুলুন (iPhone হলে সেটিংস › কম্পাস-এ গিয়ে True "
+"North বা প্রকৃত উত্তর চালু করুন)।"
 
 #: templates/qibla-finder.php:101
 msgid "Hold the phone flat and turn until the compass shows the number above."
@@ -504,8 +597,12 @@ msgid "Hold the phone flat, screen facing up."
 msgstr "স্ক্রিন উপরের দিকে রেখে ফোনটি সমতল করে ধরুন।"
 
 #: templates/qibla-finder.php:115
-msgid "Phone compasses are approximate. If in doubt, confirm with a second compass or a known Qibla direction such as a local mosque."
-msgstr "ফোনের কম্পাস আনুমানিক দিক দেখায়। সন্দেহ থাকলে আরেকটি কম্পাস দিয়ে, অথবা স্থানীয় মসজিদের মতো জানা কোনো কিবলার দিকের সঙ্গে মিলিয়ে নিন।"
+msgid ""
+"Phone compasses are approximate. If in doubt, confirm with a second compass "
+"or a known Qibla direction such as a local mosque."
+msgstr ""
+"ফোনের কম্পাস আনুমানিক দিক দেখায়। সন্দেহ থাকলে আরেকটি কম্পাস দিয়ে, অথবা স্থানীয় "
+"মসজিদের মতো জানা কোনো কিবলার দিকের সঙ্গে মিলিয়ে নিন।"
 
 #: templates/qibla-finder.php:122
 msgid "Enable live compass"
@@ -549,8 +646,12 @@ msgid "Site-wide settings"
 msgstr "পুরো সাইটের সেটিংস"
 
 #: blocks/qibla-finder/index.js:62
-msgid "Alignment tolerance, readouts, calibration tips, place search and statistics apply to every finder on the site."
-msgstr "দিক মেলানোর সহনসীমা, ডিগ্রি প্রদর্শন, ক্যালিব্রেশন টিপস, স্থান অনুসন্ধান ও পরিসংখ্যান সাইটের সব কিবলা নির্ণায়কে প্রযোজ্য।"
+msgid ""
+"Alignment tolerance, readouts, calibration tips, place search and statistics "
+"apply to every finder on the site."
+msgstr ""
+"দিক মেলানোর সহনসীমা, ডিগ্রি প্রদর্শন, ক্যালিব্রেশন টিপস, স্থান অনুসন্ধান ও পরিসংখ্যান "
+"সাইটের সব কিবলা নির্ণায়কে প্রযোজ্য।"
 
 #: blocks/qibla-finder/index.js:63
 msgid "Open Qibla Finder settings"
@@ -563,7 +664,9 @@ msgstr "কিবলা নির্ণায়ক"
 
 #: blocks/qibla-finder/block.json
 msgctxt "block description"
-msgid "Live Qibla compass that shows visitors the direction of the Kaaba from their location."
+msgid ""
+"Live Qibla compass that shows visitors the direction of the Kaaba from their "
+"location."
 msgstr "লাইভ কিবলা কম্পাস, যা ভিজিটরদের তাদের অবস্থান থেকে কাবার দিক দেখায়।"
 
 #: blocks/qibla-finder/block.json

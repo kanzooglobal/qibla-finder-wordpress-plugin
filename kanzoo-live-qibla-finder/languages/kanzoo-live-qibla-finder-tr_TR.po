@@ -3,9 +3,9 @@
 # AI-assisted draft: please have a native speaker review before release.
 msgid ""
 msgstr ""
-"Project-Id-Version: Live Qibla Finder 1.2.0\n"
-"Report-Msgid-Bugs-To: https://github.com/kanzooglobal/qibla-finder-wordpress-plugin/issues\n"
-"POT-Creation-Date: 2026-10-06T09:16:18+00:00\n"
+"Project-Id-Version: Live Qibla Finder 1.2.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-06T09:19:58+00:00\n"
 "PO-Revision-Date: 2026-10-06 09:13+0000\n"
 "Last-Translator: Kanzoo Global\n"
 "Language-Team: Turkish\n"
@@ -17,41 +17,55 @@ msgstr ""
 "X-Domain: kanzoo-live-qibla-finder\n"
 
 #. Plugin Name of the plugin
-#: kanzoo-live-qibla-finder.php includes/class-admin.php:75 includes/class-admin.php:177
+#: kanzoo-live-qibla-finder.php includes/class-admin.php:75
+#: includes/class-admin.php:177
 msgid "Live Qibla Finder"
 msgstr "Live Qibla Finder"
 
-#. Plugin URI of the plugin
-#: kanzoo-live-qibla-finder.php
-msgid "https://github.com/kanzooglobal/qibla-finder-wordpress-plugin"
-msgstr "https://github.com/kanzooglobal/qibla-finder-wordpress-plugin"
-
 #. Description of the plugin
 #: kanzoo-live-qibla-finder.php
-msgid "Live Qibla compass by Kanzoo Global. Finds the direction of the Kaaba from the visitor's location using GPS and the device compass. Add the Qibla Finder block or the [qibla_finder] shortcode."
-msgstr "Kanzoo Global tarafından geliştirilen canlı kıble pusulası. Ziyaretçinin konumundan Kâbe'nin yönünü GPS ve cihaz pusulası ile bulur. Kıble Bulucu bloğunu veya [qibla_finder] kısa kodunu ekleyin."
+msgid ""
+"Live Qibla compass by Kanzoo Global. Finds the direction of the Kaaba from "
+"the visitor's location using GPS and the device compass. Add the Qibla "
+"Finder block or the [qibla_finder] shortcode."
+msgstr ""
+"Kanzoo Global tarafından geliştirilen canlı kıble pusulası. Ziyaretçinin "
+"konumundan Kâbe'nin yönünü GPS ve cihaz pusulası ile bulur. Kıble Bulucu "
+"bloğunu veya [qibla_finder] kısa kodunu ekleyin."
 
 #. Author of the plugin
 #: kanzoo-live-qibla-finder.php
 msgid "Kanzoo Global"
 msgstr "Kanzoo Global"
 
-#. Author URI of the plugin
-#: kanzoo-live-qibla-finder.php
-msgid "https://github.com/kanzooglobal"
-msgstr "https://github.com/kanzooglobal"
-
 #: includes/class-admin.php:50
-msgid "Live Qibla Finder: an older copy of this plugin (version 1.0.x, folder \"shariah-live-qibla-finder\") is still active. Its settings and statistics have been copied into this version. Please deactivate and delete the older copy; while both are active, the [qibla_finder] shortcode is handled by the older one."
-msgstr "Live Qibla Finder: Bu eklentinin eski bir kopyası (sürüm 1.0.x, \"shariah-live-qibla-finder\" klasörü) hâlâ etkin. Eski kopyanın ayarları ve istatistikleri bu sürüme aktarıldı. Lütfen eski kopyayı devre dışı bırakıp silin; ikisi de etkin olduğu sürece [qibla_finder] kısa kodu eski kopya tarafından işlenir."
+msgid ""
+"Live Qibla Finder: an older copy of this plugin (version 1.0.x, folder "
+"\"shariah-live-qibla-finder\") is still active. Its settings and statistics "
+"have been copied into this version. Please deactivate and delete the older "
+"copy; while both are active, the [qibla_finder] shortcode is handled by the "
+"older one."
+msgstr ""
+"Live Qibla Finder: Bu eklentinin eski bir kopyası (sürüm 1.0.x, \"shariah-"
+"live-qibla-finder\" klasörü) hâlâ etkin. Eski kopyanın ayarları ve "
+"istatistikleri bu sürüme aktarıldı. Lütfen eski kopyayı devre dışı bırakıp "
+"silin; ikisi de etkin olduğu sürece [qibla_finder] kısa kodu eski kopya "
+"tarafından işlenir."
 
 #. translators: %d: year
 #: includes/class-admin.php:62
 #, php-format
-msgid "Live Qibla Finder: the World Magnetic Model bundled with this version expired at the start of %d, so compass corrections may drift by a degree or more. Please update the plugin."
-msgstr "Live Qibla Finder: Bu sürümle birlikte gelen Dünya Manyetik Modeli'nin (WMM) geçerlilik süresi %d yılı başında doldu; bu nedenle pusula düzeltmelerinde bir derece veya daha fazla sapma olabilir. Lütfen eklentiyi güncelleyin."
+msgid ""
+"Live Qibla Finder: the World Magnetic Model bundled with this version "
+"expired at the start of %d, so compass corrections may drift by a degree or "
+"more. Please update the plugin."
+msgstr ""
+"Live Qibla Finder: Bu sürümle birlikte gelen Dünya Manyetik Modeli'nin (WMM) "
+"geçerlilik süresi %d yılı başında doldu; bu nedenle pusula düzeltmelerinde "
+"bir derece veya daha fazla sapma olabilir. Lütfen eklentiyi güncelleyin."
 
-#: includes/class-admin.php:76 includes/class-shortcode.php:257 blocks/qibla-finder/index.js:55
+#: includes/class-admin.php:76 includes/class-shortcode.php:257
+#: blocks/qibla-finder/index.js:55
 msgid "Qibla Finder"
 msgstr "Kıble Bulucu"
 
@@ -114,8 +128,13 @@ msgstr "Diğer"
 #. translators: %s: shortcode
 #: includes/class-admin.php:182
 #, php-format
-msgid "Add the finder with the \"Qibla Finder\" block, or anywhere else with the %s shortcode (Classic Editor, Elementor's Shortcode widget, theme templates)."
-msgstr "Aracı \"Kıble Bulucu\" bloğuyla ekleyin; başka her yerde ise %s kısa kodunu kullanın (Klasik Düzenleyici, Elementor'un Kısa Kod bileşeni, tema şablonları)."
+msgid ""
+"Add the finder with the \"Qibla Finder\" block, or anywhere else with the %s "
+"shortcode (Classic Editor, Elementor's Shortcode widget, theme templates)."
+msgstr ""
+"Aracı \"Kıble Bulucu\" bloğuyla ekleyin; başka her yerde ise %s kısa kodunu "
+"kullanın (Klasik Düzenleyici, Elementor'un Kısa Kod bileşeni, tema "
+"şablonları)."
 
 #: includes/class-admin.php:189
 msgid "Statistics were reset."
@@ -132,8 +151,13 @@ msgstr "Analitik şu anda devre dışı. Yeni olaylar sayılmıyor."
 #. translators: %d: number of days
 #: includes/class-admin.php:200
 #, php-format
-msgid "Aggregate daily counts only. No IP addresses, locations, headings or visitor identifiers are stored. Data older than %d days is deleted automatically."
-msgstr "Yalnızca günlük toplam sayımlar tutulur. IP adresi, konum, pusula yönü veya ziyaretçi tanımlayıcısı saklanmaz. %d günden eski veriler otomatik olarak silinir."
+msgid ""
+"Aggregate daily counts only. No IP addresses, locations, headings or visitor "
+"identifiers are stored. Data older than %d days is deleted automatically."
+msgstr ""
+"Yalnızca günlük toplam sayımlar tutulur. IP adresi, konum, pusula yönü veya "
+"ziyaretçi tanımlayıcısı saklanmaz. %d günden eski veriler otomatik olarak "
+"silinir."
 
 #. translators: 1: count for last 7 days, 2: count for all retained data
 #: includes/class-admin.php:215
@@ -194,24 +218,38 @@ msgid "OpenStreetMap place search"
 msgstr "OpenStreetMap yer araması"
 
 #: includes/class-settings.php:108
-msgid "When a typed place is not in the built-in city list, look it up with OpenStreetMap Nominatim. The typed text is sent from the visitor's browser to nominatim.openstreetmap.org. Off by default."
-msgstr "Yazılan yer yerleşik şehir listesinde yoksa OpenStreetMap Nominatim ile aranır. Yazılan metin, ziyaretçinin tarayıcısından nominatim.openstreetmap.org adresine gönderilir. Varsayılan olarak kapalıdır."
+msgid ""
+"When a typed place is not in the built-in city list, look it up with "
+"OpenStreetMap Nominatim. The typed text is sent from the visitor's browser "
+"to nominatim.openstreetmap.org. Off by default."
+msgstr ""
+"Yazılan yer yerleşik şehir listesinde yoksa OpenStreetMap Nominatim ile "
+"aranır. Yazılan metin, ziyaretçinin tarayıcısından nominatim.openstreetmap."
+"org adresine gönderilir. Varsayılan olarak kapalıdır."
 
 #: includes/class-settings.php:109
 msgid "Anonymous analytics"
 msgstr "Anonim analitik"
 
 #: includes/class-settings.php:109
-msgid "Daily aggregate counters only. No IP addresses, locations, headings or identifiers are stored."
-msgstr "Yalnızca günlük toplam sayaçlar tutulur. IP adresi, konum, pusula yönü veya tanımlayıcı saklanmaz."
+msgid ""
+"Daily aggregate counters only. No IP addresses, locations, headings or "
+"identifiers are stored."
+msgstr ""
+"Yalnızca günlük toplam sayaçlar tutulur. IP adresi, konum, pusula yönü veya "
+"tanımlayıcı saklanmaz."
 
 #: includes/class-settings.php:112
 msgid "Analytics retention (days)"
 msgstr "Analitik saklama süresi (gün)"
 
 #: includes/class-settings.php:195
-msgid "Kaaba coordinates must be valid latitude/longitude values. The previous value was kept."
-msgstr "Kâbe koordinatları geçerli enlem/boylam değerleri olmalıdır. Önceki değer korundu."
+msgid ""
+"Kaaba coordinates must be valid latitude/longitude values. The previous "
+"value was kept."
+msgstr ""
+"Kâbe koordinatları geçerli enlem/boylam değerleri olmalıdır. Önceki değer "
+"korundu."
 
 #. translators: %d: degrees
 #: includes/class-shortcode.php:144
@@ -272,16 +310,23 @@ msgid "Qibla direction calculated. Live compass is not available."
 msgstr "Kıble yönü hesaplandı. Canlı pusula kullanılamıyor."
 
 #: includes/class-shortcode.php:159
-msgid "Location access was denied. You can allow it in your browser settings and try again, or enter your city below."
-msgstr "Konum erişimi reddedildi. Tarayıcı ayarlarınızdan izin verip tekrar deneyebilir veya aşağıya şehrinizi girebilirsiniz."
+msgid ""
+"Location access was denied. You can allow it in your browser settings and "
+"try again, or enter your city below."
+msgstr ""
+"Konum erişimi reddedildi. Tarayıcı ayarlarınızdan izin verip tekrar "
+"deneyebilir veya aşağıya şehrinizi girebilirsiniz."
 
 #: includes/class-shortcode.php:160
 msgid "Your location is currently unavailable. Enter your city below."
 msgstr "Konumunuza şu anda ulaşılamıyor. Lütfen aşağıya şehrinizi girin."
 
 #: includes/class-shortcode.php:161
-msgid "Finding your location took too long. Enter your city below or try again."
-msgstr "Konumunuzu bulmak çok uzun sürdü. Aşağıya şehrinizi girin veya tekrar deneyin."
+msgid ""
+"Finding your location took too long. Enter your city below or try again."
+msgstr ""
+"Konumunuzu bulmak çok uzun sürdü. Aşağıya şehrinizi girin veya tekrar "
+"deneyin."
 
 #: includes/class-shortcode.php:162
 msgid "Location needs a secure (HTTPS) connection. Enter your city below."
@@ -296,12 +341,20 @@ msgid "Please enter a city or location."
 msgstr "Lütfen bir şehir veya konum girin."
 
 #: includes/class-shortcode.php:165
-msgid "We could not find that place. Try a nearby larger city, or type \"City, Country\"."
-msgstr "Bu yeri bulamadık. Yakınlardaki daha büyük bir şehri deneyin veya \"Şehir, Ülke\" şeklinde yazın."
+msgid ""
+"We could not find that place. Try a nearby larger city, or type \"City, "
+"Country\"."
+msgstr ""
+"Bu yeri bulamadık. Yakınlardaki daha büyük bir şehri deneyin veya \"Şehir, "
+"Ülke\" şeklinde yazın."
 
 #: includes/class-shortcode.php:166
-msgid "Place search is unavailable right now. Try a nearby larger city from the list."
-msgstr "Yer arama şu anda kullanılamıyor. Listeden yakınlardaki daha büyük bir şehri deneyin."
+msgid ""
+"Place search is unavailable right now. Try a nearby larger city from the "
+"list."
+msgstr ""
+"Yer arama şu anda kullanılamıyor. Listeden yakınlardaki daha büyük bir şehri "
+"deneyin."
 
 #: includes/class-shortcode.php:167
 msgid "Something went wrong. Please try again."
@@ -312,16 +365,27 @@ msgid "Your device or browser does not provide compass readings."
 msgstr "Cihazınız veya tarayıcınız pusula verisi sağlamıyor."
 
 #: includes/class-shortcode.php:169
-msgid "Motion and orientation access was denied. To use the live compass, reload the page and tap Allow. If you are not asked again, close and reopen your browser first."
-msgstr "Hareket ve yönlendirme erişimi reddedildi. Canlı pusulayı kullanmak için sayfayı yeniden yükleyin ve İzin Ver düğmesine dokunun. Size tekrar sorulmazsa önce tarayıcınızı kapatıp yeniden açın."
+msgid ""
+"Motion and orientation access was denied. To use the live compass, reload "
+"the page and tap Allow. If you are not asked again, close and reopen your "
+"browser first."
+msgstr ""
+"Hareket ve yönlendirme erişimi reddedildi. Canlı pusulayı kullanmak için "
+"sayfayı yeniden yükleyin ve İzin Ver düğmesine dokunun. Size tekrar "
+"sorulmazsa önce tarayıcınızı kapatıp yeniden açın."
 
 #: includes/class-shortcode.php:170
-msgid "Use the direction below with a compass, or open this page on your phone for the live compass."
-msgstr "Aşağıdaki yönü bir pusulayla kullanın veya canlı pusula için bu sayfayı telefonunuzda açın."
+msgid ""
+"Use the direction below with a compass, or open this page on your phone for "
+"the live compass."
+msgstr ""
+"Aşağıdaki yönü bir pusulayla kullanın veya canlı pusula için bu sayfayı "
+"telefonunuzda açın."
 
 #: includes/class-shortcode.php:171
 msgid "Tap \"Enable live compass\" to allow compass access."
-msgstr "Pusula erişimine izin vermek için \"Canlı pusulayı aç\" düğmesine dokunun."
+msgstr ""
+"Pusula erişimine izin vermek için \"Canlı pusulayı aç\" düğmesine dokunun."
 
 #: includes/class-shortcode.php:172
 msgid "No compass readings were received from this device."
@@ -336,8 +400,12 @@ msgstr "Kıble yönünüz, gerçek (coğrafi) kuzeye göre %d°."
 #. translators: %d: degrees
 #: includes/class-shortcode.php:176
 #, php-format
-msgid "On a magnetic compass (or a compass app set to magnetic north), align to about %d°."
-msgstr "Manyetik bir pusulada (veya manyetik kuzeye ayarlı bir pusula uygulamasında) yaklaşık %d° yönüne dönün."
+msgid ""
+"On a magnetic compass (or a compass app set to magnetic north), align to "
+"about %d°."
+msgstr ""
+"Manyetik bir pusulada (veya manyetik kuzeye ayarlı bir pusula uygulamasında) "
+"yaklaşık %d° yönüne dönün."
 
 #: includes/class-shortcode.php:177
 msgid "Using your current location."
@@ -352,24 +420,38 @@ msgstr "Kullanılan konum: %s"
 #. translators: %d: kilometres
 #: includes/class-shortcode.php:181
 #, php-format
-msgid "Your location is approximate (about %d km). The direction is still close, but GPS gives the best result."
-msgstr "Konumunuz kesin değil (yaklaşık %d km sapma olabilir). Yön yine de doğruya yakındır, ancak en iyi sonucu GPS verir."
+msgid ""
+"Your location is approximate (about %d km). The direction is still close, "
+"but GPS gives the best result."
+msgstr ""
+"Konumunuz kesin değil (yaklaşık %d km sapma olabilir). Yön yine de doğruya "
+"yakındır, ancak en iyi sonucu GPS verir."
 
 #: includes/class-shortcode.php:182
-msgid "You are very close to the Kaaba, so a compass direction may not be meaningful here."
-msgstr "Kâbe'ye çok yakınsınız; bu nedenle burada pusula yönü anlamlı olmayabilir."
+msgid ""
+"You are very close to the Kaaba, so a compass direction may not be "
+"meaningful here."
+msgstr ""
+"Kâbe'ye çok yakınsınız; bu nedenle burada pusula yönü anlamlı olmayabilir."
 
 #: includes/class-shortcode.php:183
 msgid "Hold your phone flat for an accurate reading."
 msgstr "Doğru ölçüm için telefonunuzu düz tutun."
 
 #: includes/class-shortcode.php:184
-msgid "Compass readings look unstable. Move away from metal objects and electronics, then move your phone in a figure-8 motion."
-msgstr "Pusula ölçümleri dengesiz görünüyor. Metal eşyalardan ve elektronik cihazlardan uzaklaşın, ardından telefonunuzu havada 8 çizer gibi hareket ettirin."
+msgid ""
+"Compass readings look unstable. Move away from metal objects and "
+"electronics, then move your phone in a figure-8 motion."
+msgstr ""
+"Pusula ölçümleri dengesiz görünüyor. Metal eşyalardan ve elektronik "
+"cihazlardan uzaklaşın, ardından telefonunuzu havada 8 çizer gibi hareket "
+"ettirin."
 
 #: includes/class-shortcode.php:185
 msgid "For best results, hold your phone upright in portrait mode, lying flat."
-msgstr "En iyi sonuç için telefonunuzu yan çevirmeden, portre (dikey) modda ve düz tutun."
+msgstr ""
+"En iyi sonuç için telefonunuzu yan çevirmeden, portre (dikey) modda ve düz "
+"tutun."
 
 #: includes/class-shortcode.php:196
 msgctxt "compass point on the dial: north, one letter"
@@ -404,16 +486,26 @@ msgid "Find My Qibla"
 msgstr "Kıbleyi Bul"
 
 #: templates/qibla-finder.php:27
-msgid "Your location is used only to calculate the Qibla direction. This tool does not require an account and does not store your precise location."
-msgstr "Konumunuz yalnızca kıble yönünü hesaplamak için kullanılır. Bu araç hesap gerektirmez ve tam konumunuzu saklamaz."
+msgid ""
+"Your location is used only to calculate the Qibla direction. This tool does "
+"not require an account and does not store your precise location."
+msgstr ""
+"Konumunuz yalnızca kıble yönünü hesaplamak için kullanılır. Bu araç hesap "
+"gerektirmez ve tam konumunuzu saklamaz."
 
 #: templates/qibla-finder.php:34
 msgid "Open on your mobile phone"
 msgstr "Cep telefonunuzda açın"
 
 #: templates/qibla-finder.php:35
-msgid "For the best Qibla experience, please open this Qibla Finder on your mobile phone. Your phone's compass and location sensors are required to accurately determine the direction of the Qibla."
-msgstr "En iyi deneyim için lütfen bu Kıble Bulucu'yu cep telefonunuzda açın. Kıble yönünü doğru belirlemek için telefonunuzun pusula ve konum sensörleri gereklidir."
+msgid ""
+"For the best Qibla experience, please open this Qibla Finder on your mobile "
+"phone. Your phone's compass and location sensors are required to accurately "
+"determine the direction of the Qibla."
+msgstr ""
+"En iyi deneyim için lütfen bu Kıble Bulucu'yu cep telefonunuzda açın. Kıble "
+"yönünü doğru belirlemek için telefonunuzun pusula ve konum sensörleri "
+"gereklidir."
 
 #: templates/qibla-finder.php:36
 msgid "Please open this page on your mobile device."
@@ -452,8 +544,12 @@ msgid "© OpenStreetMap contributors"
 msgstr "© OpenStreetMap katkıda bulunanlar"
 
 #: templates/qibla-finder.php:75
-msgid "Compass showing the Qibla direction. The marker at the top shows where your phone is pointing."
-msgstr "Kıble yönünü gösteren pusula. Üstteki işaret, telefonunuzun baktığı yönü gösterir."
+msgid ""
+"Compass showing the Qibla direction. The marker at the top shows where your "
+"phone is pointing."
+msgstr ""
+"Kıble yönünü gösteren pusula. Üstteki işaret, telefonunuzun baktığı yönü "
+"gösterir."
 
 #: templates/qibla-finder.php:83
 msgid "Qibla"
@@ -472,8 +568,12 @@ msgid "Live compass isn't available on this device."
 msgstr "Bu cihazda canlı pusula kullanılamıyor."
 
 #: templates/qibla-finder.php:100
-msgid "Open your phone's built-in compass app (on iPhone, set it to True North in Settings › Compass)."
-msgstr "Telefonunuzun yerleşik pusula uygulamasını açın (iPhone'da Ayarlar › Pusula bölümünden \"Gerçek Kuzeyi Kullan\" seçeneğini etkinleştirin)."
+msgid ""
+"Open your phone's built-in compass app (on iPhone, set it to True North in "
+"Settings › Compass)."
+msgstr ""
+"Telefonunuzun yerleşik pusula uygulamasını açın (iPhone'da Ayarlar › Pusula "
+"bölümünden \"Gerçek Kuzeyi Kullan\" seçeneğini etkinleştirin)."
 
 #: templates/qibla-finder.php:101
 msgid "Hold the phone flat and turn until the compass shows the number above."
@@ -493,7 +593,9 @@ msgstr "Telefonunuzu havada birkaç kez yavaşça 8 çizer gibi hareket ettirin.
 
 #: templates/qibla-finder.php:111
 msgid "Keep away from metal, magnets, cars and electronic devices."
-msgstr "Metal eşyalardan, mıknatıslardan, arabalardan ve elektronik cihazlardan uzak durun."
+msgstr ""
+"Metal eşyalardan, mıknatıslardan, arabalardan ve elektronik cihazlardan uzak "
+"durun."
 
 #: templates/qibla-finder.php:112
 msgid "Remove magnetic phone cases or mounts."
@@ -504,8 +606,13 @@ msgid "Hold the phone flat, screen facing up."
 msgstr "Telefonu ekranı yukarı bakacak şekilde düz tutun."
 
 #: templates/qibla-finder.php:115
-msgid "Phone compasses are approximate. If in doubt, confirm with a second compass or a known Qibla direction such as a local mosque."
-msgstr "Telefon pusulaları yaklaşık sonuç verir. Emin değilseniz ikinci bir pusulayla veya yakındaki bir caminin kıblesi gibi bilinen bir kıble yönüyle kontrol edin."
+msgid ""
+"Phone compasses are approximate. If in doubt, confirm with a second compass "
+"or a known Qibla direction such as a local mosque."
+msgstr ""
+"Telefon pusulaları yaklaşık sonuç verir. Emin değilseniz ikinci bir "
+"pusulayla veya yakındaki bir caminin kıblesi gibi bilinen bir kıble yönüyle "
+"kontrol edin."
 
 #: templates/qibla-finder.php:122
 msgid "Enable live compass"
@@ -549,8 +656,12 @@ msgid "Site-wide settings"
 msgstr "Site geneli ayarlar"
 
 #: blocks/qibla-finder/index.js:62
-msgid "Alignment tolerance, readouts, calibration tips, place search and statistics apply to every finder on the site."
-msgstr "Hizalama toleransı, değer göstergeleri, kalibrasyon ipuçları, yer arama ve istatistikler sitedeki tüm Kıble Bulucu araçları için geçerlidir."
+msgid ""
+"Alignment tolerance, readouts, calibration tips, place search and statistics "
+"apply to every finder on the site."
+msgstr ""
+"Hizalama toleransı, değer göstergeleri, kalibrasyon ipuçları, yer arama ve "
+"istatistikler sitedeki tüm Kıble Bulucu araçları için geçerlidir."
 
 #: blocks/qibla-finder/index.js:63
 msgid "Open Qibla Finder settings"
@@ -563,8 +674,12 @@ msgstr "Kıble Bulucu"
 
 #: blocks/qibla-finder/block.json
 msgctxt "block description"
-msgid "Live Qibla compass that shows visitors the direction of the Kaaba from their location."
-msgstr "Ziyaretçilere bulundukları yerden Kâbe'nin yönünü gösteren canlı kıble pusulası."
+msgid ""
+"Live Qibla compass that shows visitors the direction of the Kaaba from their "
+"location."
+msgstr ""
+"Ziyaretçilere bulundukları yerden Kâbe'nin yönünü gösteren canlı kıble "
+"pusulası."
 
 #: blocks/qibla-finder/block.json
 msgctxt "block keyword"

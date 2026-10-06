@@ -16,6 +16,7 @@ wp_cli=${WP_CLI:-wp}
 
 for po in "$dir"/*.po; do
 	msgmerge --quiet --update --backup=none --no-fuzzy-matching "$po" "$dir/$slug.pot"
+	msgattrib --no-obsolete -o "$po" "$po"
 	stats=$(msgfmt --check --statistics -o /dev/null "$po" 2>&1)
 	echo "$(basename "$po"): $stats"
 	case "$stats" in

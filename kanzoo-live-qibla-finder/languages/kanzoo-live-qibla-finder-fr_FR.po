@@ -3,9 +3,9 @@
 # AI-assisted draft: please have a native speaker review before release.
 msgid ""
 msgstr ""
-"Project-Id-Version: Live Qibla Finder 1.2.0\n"
-"Report-Msgid-Bugs-To: https://github.com/kanzooglobal/qibla-finder-wordpress-plugin/issues\n"
-"POT-Creation-Date: 2026-10-06T09:16:18+00:00\n"
+"Project-Id-Version: Live Qibla Finder 1.2.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-06T09:19:58+00:00\n"
 "PO-Revision-Date: 2026-10-06 09:13+0000\n"
 "Last-Translator: Kanzoo Global\n"
 "Language-Team: French (France)\n"
@@ -17,41 +17,57 @@ msgstr ""
 "X-Domain: kanzoo-live-qibla-finder\n"
 
 #. Plugin Name of the plugin
-#: kanzoo-live-qibla-finder.php includes/class-admin.php:75 includes/class-admin.php:177
+#: kanzoo-live-qibla-finder.php includes/class-admin.php:75
+#: includes/class-admin.php:177
 msgid "Live Qibla Finder"
 msgstr "Live Qibla Finder"
 
-#. Plugin URI of the plugin
-#: kanzoo-live-qibla-finder.php
-msgid "https://github.com/kanzooglobal/qibla-finder-wordpress-plugin"
-msgstr "https://github.com/kanzooglobal/qibla-finder-wordpress-plugin"
-
 #. Description of the plugin
 #: kanzoo-live-qibla-finder.php
-msgid "Live Qibla compass by Kanzoo Global. Finds the direction of the Kaaba from the visitor's location using GPS and the device compass. Add the Qibla Finder block or the [qibla_finder] shortcode."
-msgstr "Boussole de la qibla en direct, par Kanzoo Global. Trouve la direction de la Kaaba depuis la position du visiteur grâce au GPS et à la boussole de l’appareil. Ajoutez le bloc « Direction de la Qibla » ou le code court [qibla_finder]."
+msgid ""
+"Live Qibla compass by Kanzoo Global. Finds the direction of the Kaaba from "
+"the visitor's location using GPS and the device compass. Add the Qibla "
+"Finder block or the [qibla_finder] shortcode."
+msgstr ""
+"Boussole de la qibla en direct, par Kanzoo Global. Trouve la direction de la "
+"Kaaba depuis la position du visiteur grâce au GPS et à la boussole de "
+"l’appareil. Ajoutez le bloc « Direction de la Qibla » ou le code court "
+"[qibla_finder]."
 
 #. Author of the plugin
 #: kanzoo-live-qibla-finder.php
 msgid "Kanzoo Global"
 msgstr "Kanzoo Global"
 
-#. Author URI of the plugin
-#: kanzoo-live-qibla-finder.php
-msgid "https://github.com/kanzooglobal"
-msgstr "https://github.com/kanzooglobal"
-
 #: includes/class-admin.php:50
-msgid "Live Qibla Finder: an older copy of this plugin (version 1.0.x, folder \"shariah-live-qibla-finder\") is still active. Its settings and statistics have been copied into this version. Please deactivate and delete the older copy; while both are active, the [qibla_finder] shortcode is handled by the older one."
-msgstr "Live Qibla Finder : une ancienne copie de cette extension (version 1.0.x, dossier « shariah-live-qibla-finder ») est toujours active. Ses réglages et statistiques ont été copiés dans cette version. Veuillez désactiver et supprimer l’ancienne copie ; tant que les deux sont actives, le code court [qibla_finder] est géré par l’ancienne."
+msgid ""
+"Live Qibla Finder: an older copy of this plugin (version 1.0.x, folder "
+"\"shariah-live-qibla-finder\") is still active. Its settings and statistics "
+"have been copied into this version. Please deactivate and delete the older "
+"copy; while both are active, the [qibla_finder] shortcode is handled by the "
+"older one."
+msgstr ""
+"Live Qibla Finder : une ancienne copie de cette extension (version 1.0.x, "
+"dossier « shariah-live-qibla-finder ») est toujours active. Ses réglages et "
+"statistiques ont été copiés dans cette version. Veuillez désactiver et "
+"supprimer l’ancienne copie ; tant que les deux sont actives, le code court "
+"[qibla_finder] est géré par l’ancienne."
 
 #. translators: %d: year
 #: includes/class-admin.php:62
 #, php-format
-msgid "Live Qibla Finder: the World Magnetic Model bundled with this version expired at the start of %d, so compass corrections may drift by a degree or more. Please update the plugin."
-msgstr "Live Qibla Finder : le World Magnetic Model (modèle magnétique mondial) fourni avec cette version a expiré au début de l’année %d ; les corrections de la boussole peuvent donc dériver d’un degré ou plus. Veuillez mettre à jour l’extension."
+msgid ""
+"Live Qibla Finder: the World Magnetic Model bundled with this version "
+"expired at the start of %d, so compass corrections may drift by a degree or "
+"more. Please update the plugin."
+msgstr ""
+"Live Qibla Finder : le World Magnetic Model (modèle magnétique mondial) "
+"fourni avec cette version a expiré au début de l’année %d ; les corrections "
+"de la boussole peuvent donc dériver d’un degré ou plus. Veuillez mettre à "
+"jour l’extension."
 
-#: includes/class-admin.php:76 includes/class-shortcode.php:257 blocks/qibla-finder/index.js:55
+#: includes/class-admin.php:76 includes/class-shortcode.php:257
+#: blocks/qibla-finder/index.js:55
 msgid "Qibla Finder"
 msgstr "Direction de la Qibla"
 
@@ -114,8 +130,13 @@ msgstr "Autre"
 #. translators: %s: shortcode
 #: includes/class-admin.php:182
 #, php-format
-msgid "Add the finder with the \"Qibla Finder\" block, or anywhere else with the %s shortcode (Classic Editor, Elementor's Shortcode widget, theme templates)."
-msgstr "Ajoutez l’outil avec le bloc « Direction de la Qibla », ou n’importe où ailleurs avec le code court %s (éditeur classique, widget Shortcode d’Elementor, modèles du thème)."
+msgid ""
+"Add the finder with the \"Qibla Finder\" block, or anywhere else with the %s "
+"shortcode (Classic Editor, Elementor's Shortcode widget, theme templates)."
+msgstr ""
+"Ajoutez l’outil avec le bloc « Direction de la Qibla », ou n’importe où "
+"ailleurs avec le code court %s (éditeur classique, widget Shortcode "
+"d’Elementor, modèles du thème)."
 
 #: includes/class-admin.php:189
 msgid "Statistics were reset."
@@ -127,13 +148,20 @@ msgstr "Statistiques anonymes"
 
 #: includes/class-admin.php:194
 msgid "Analytics are currently disabled. No new events are being counted."
-msgstr "La collecte de statistiques est actuellement désactivée. Aucun nouvel événement n’est comptabilisé."
+msgstr ""
+"La collecte de statistiques est actuellement désactivée. Aucun nouvel "
+"événement n’est comptabilisé."
 
 #. translators: %d: number of days
 #: includes/class-admin.php:200
 #, php-format
-msgid "Aggregate daily counts only. No IP addresses, locations, headings or visitor identifiers are stored. Data older than %d days is deleted automatically."
-msgstr "Uniquement des comptages quotidiens agrégés. Aucune adresse IP, aucune position, aucun cap ni aucun identifiant de visiteur n’est enregistré. Les données de plus de %d jours sont supprimées automatiquement."
+msgid ""
+"Aggregate daily counts only. No IP addresses, locations, headings or visitor "
+"identifiers are stored. Data older than %d days is deleted automatically."
+msgstr ""
+"Uniquement des comptages quotidiens agrégés. Aucune adresse IP, aucune "
+"position, aucun cap ni aucun identifiant de visiteur n’est enregistré. Les "
+"données de plus de %d jours sont supprimées automatiquement."
 
 #. translators: 1: count for last 7 days, 2: count for all retained data
 #: includes/class-admin.php:215
@@ -194,24 +222,39 @@ msgid "OpenStreetMap place search"
 msgstr "Recherche de lieux OpenStreetMap"
 
 #: includes/class-settings.php:108
-msgid "When a typed place is not in the built-in city list, look it up with OpenStreetMap Nominatim. The typed text is sent from the visitor's browser to nominatim.openstreetmap.org. Off by default."
-msgstr "Lorsqu’un lieu saisi ne figure pas dans la liste de villes intégrée, le rechercher avec OpenStreetMap Nominatim. Le texte saisi est envoyé depuis le navigateur du visiteur vers nominatim.openstreetmap.org. Désactivé par défaut."
+msgid ""
+"When a typed place is not in the built-in city list, look it up with "
+"OpenStreetMap Nominatim. The typed text is sent from the visitor's browser "
+"to nominatim.openstreetmap.org. Off by default."
+msgstr ""
+"Lorsqu’un lieu saisi ne figure pas dans la liste de villes intégrée, le "
+"rechercher avec OpenStreetMap Nominatim. Le texte saisi est envoyé depuis le "
+"navigateur du visiteur vers nominatim.openstreetmap.org. Désactivé par "
+"défaut."
 
 #: includes/class-settings.php:109
 msgid "Anonymous analytics"
 msgstr "Collecte de statistiques anonymes"
 
 #: includes/class-settings.php:109
-msgid "Daily aggregate counters only. No IP addresses, locations, headings or identifiers are stored."
-msgstr "Uniquement des compteurs quotidiens agrégés. Aucune adresse IP, aucune position, aucun cap ni aucun identifiant n’est enregistré."
+msgid ""
+"Daily aggregate counters only. No IP addresses, locations, headings or "
+"identifiers are stored."
+msgstr ""
+"Uniquement des compteurs quotidiens agrégés. Aucune adresse IP, aucune "
+"position, aucun cap ni aucun identifiant n’est enregistré."
 
 #: includes/class-settings.php:112
 msgid "Analytics retention (days)"
 msgstr "Durée de conservation des statistiques (jours)"
 
 #: includes/class-settings.php:195
-msgid "Kaaba coordinates must be valid latitude/longitude values. The previous value was kept."
-msgstr "Les coordonnées de la Kaaba doivent être des valeurs de latitude/longitude valides. La valeur précédente a été conservée."
+msgid ""
+"Kaaba coordinates must be valid latitude/longitude values. The previous "
+"value was kept."
+msgstr ""
+"Les coordonnées de la Kaaba doivent être des valeurs de latitude/longitude "
+"valides. La valeur précédente a été conservée."
 
 #. translators: %d: degrees
 #: includes/class-shortcode.php:144
@@ -249,7 +292,9 @@ msgstr "Recherche de votre position…"
 
 #: includes/class-shortcode.php:153
 msgid "Please allow location access when your browser asks."
-msgstr "Veuillez autoriser l’accès à votre localisation lorsque votre navigateur vous le demande."
+msgstr ""
+"Veuillez autoriser l’accès à votre localisation lorsque votre navigateur "
+"vous le demande."
 
 #: includes/class-shortcode.php:154
 msgid "Calculating Qibla direction…"
@@ -265,43 +310,68 @@ msgstr "Recherche du lieu…"
 
 #: includes/class-shortcode.php:157
 msgid "Live compass started. Hold your phone flat and follow the arrow."
-msgstr "La boussole en direct a démarré. Tenez votre téléphone à plat et suivez la flèche."
+msgstr ""
+"La boussole en direct a démarré. Tenez votre téléphone à plat et suivez la "
+"flèche."
 
 #: includes/class-shortcode.php:158
 msgid "Qibla direction calculated. Live compass is not available."
-msgstr "Direction de la qibla calculée. La boussole en direct n’est pas disponible."
+msgstr ""
+"Direction de la qibla calculée. La boussole en direct n’est pas disponible."
 
 #: includes/class-shortcode.php:159
-msgid "Location access was denied. You can allow it in your browser settings and try again, or enter your city below."
-msgstr "L’accès à la localisation a été refusé. Vous pouvez l’autoriser dans les paramètres de votre navigateur et réessayer, ou saisir votre ville ci-dessous."
+msgid ""
+"Location access was denied. You can allow it in your browser settings and "
+"try again, or enter your city below."
+msgstr ""
+"L’accès à la localisation a été refusé. Vous pouvez l’autoriser dans les "
+"paramètres de votre navigateur et réessayer, ou saisir votre ville ci-"
+"dessous."
 
 #: includes/class-shortcode.php:160
 msgid "Your location is currently unavailable. Enter your city below."
-msgstr "Votre position n’est pas disponible pour le moment. Saisissez votre ville ci-dessous."
+msgstr ""
+"Votre position n’est pas disponible pour le moment. Saisissez votre ville ci-"
+"dessous."
 
 #: includes/class-shortcode.php:161
-msgid "Finding your location took too long. Enter your city below or try again."
-msgstr "La recherche de votre position a pris trop de temps. Saisissez votre ville ci-dessous ou réessayez."
+msgid ""
+"Finding your location took too long. Enter your city below or try again."
+msgstr ""
+"La recherche de votre position a pris trop de temps. Saisissez votre ville "
+"ci-dessous ou réessayez."
 
 #: includes/class-shortcode.php:162
 msgid "Location needs a secure (HTTPS) connection. Enter your city below."
-msgstr "La localisation nécessite une connexion sécurisée (HTTPS). Saisissez votre ville ci-dessous."
+msgstr ""
+"La localisation nécessite une connexion sécurisée (HTTPS). Saisissez votre "
+"ville ci-dessous."
 
 #: includes/class-shortcode.php:163
 msgid "Your browser does not support location. Enter your city below."
-msgstr "Votre navigateur ne prend pas en charge la localisation. Saisissez votre ville ci-dessous."
+msgstr ""
+"Votre navigateur ne prend pas en charge la localisation. Saisissez votre "
+"ville ci-dessous."
 
 #: includes/class-shortcode.php:164
 msgid "Please enter a city or location."
 msgstr "Veuillez saisir une ville ou un lieu."
 
 #: includes/class-shortcode.php:165
-msgid "We could not find that place. Try a nearby larger city, or type \"City, Country\"."
-msgstr "Nous n’avons pas trouvé ce lieu. Essayez une grande ville proche, ou saisissez « Ville, Pays »."
+msgid ""
+"We could not find that place. Try a nearby larger city, or type \"City, "
+"Country\"."
+msgstr ""
+"Nous n’avons pas trouvé ce lieu. Essayez une grande ville proche, ou "
+"saisissez « Ville, Pays »."
 
 #: includes/class-shortcode.php:166
-msgid "Place search is unavailable right now. Try a nearby larger city from the list."
-msgstr "La recherche de lieux est indisponible pour le moment. Essayez une grande ville proche figurant dans la liste."
+msgid ""
+"Place search is unavailable right now. Try a nearby larger city from the "
+"list."
+msgstr ""
+"La recherche de lieux est indisponible pour le moment. Essayez une grande "
+"ville proche figurant dans la liste."
 
 #: includes/class-shortcode.php:167
 msgid "Something went wrong. Please try again."
@@ -309,19 +379,33 @@ msgstr "Une erreur s’est produite. Veuillez réessayer."
 
 #: includes/class-shortcode.php:168
 msgid "Your device or browser does not provide compass readings."
-msgstr "Votre appareil ou votre navigateur ne fournit pas de données de boussole."
+msgstr ""
+"Votre appareil ou votre navigateur ne fournit pas de données de boussole."
 
 #: includes/class-shortcode.php:169
-msgid "Motion and orientation access was denied. To use the live compass, reload the page and tap Allow. If you are not asked again, close and reopen your browser first."
-msgstr "L’accès aux capteurs de mouvement et d’orientation a été refusé. Pour utiliser la boussole en direct, rechargez la page et appuyez sur « Autoriser ». Si la demande ne s’affiche plus, fermez puis rouvrez d’abord votre navigateur."
+msgid ""
+"Motion and orientation access was denied. To use the live compass, reload "
+"the page and tap Allow. If you are not asked again, close and reopen your "
+"browser first."
+msgstr ""
+"L’accès aux capteurs de mouvement et d’orientation a été refusé. Pour "
+"utiliser la boussole en direct, rechargez la page et appuyez sur "
+"« Autoriser ». Si la demande ne s’affiche plus, fermez puis rouvrez d’abord "
+"votre navigateur."
 
 #: includes/class-shortcode.php:170
-msgid "Use the direction below with a compass, or open this page on your phone for the live compass."
-msgstr "Utilisez la direction ci-dessous avec une boussole, ou ouvrez cette page sur votre téléphone pour profiter de la boussole en direct."
+msgid ""
+"Use the direction below with a compass, or open this page on your phone for "
+"the live compass."
+msgstr ""
+"Utilisez la direction ci-dessous avec une boussole, ou ouvrez cette page sur "
+"votre téléphone pour profiter de la boussole en direct."
 
 #: includes/class-shortcode.php:171
 msgid "Tap \"Enable live compass\" to allow compass access."
-msgstr "Appuyez sur « Activer la boussole en direct » pour autoriser l’accès à la boussole."
+msgstr ""
+"Appuyez sur « Activer la boussole en direct » pour autoriser l’accès à la "
+"boussole."
 
 #: includes/class-shortcode.php:172
 msgid "No compass readings were received from this device."
@@ -331,13 +415,18 @@ msgstr "Aucune donnée de boussole n’a été reçue de cet appareil."
 #: includes/class-shortcode.php:174
 #, php-format
 msgid "Your Qibla direction is %d° from true north."
-msgstr "La direction de votre qibla est de %d° par rapport au nord géographique."
+msgstr ""
+"La direction de votre qibla est de %d° par rapport au nord géographique."
 
 #. translators: %d: degrees
 #: includes/class-shortcode.php:176
 #, php-format
-msgid "On a magnetic compass (or a compass app set to magnetic north), align to about %d°."
-msgstr "Avec une boussole magnétique (ou une application de boussole réglée sur le nord magnétique), alignez-vous sur environ %d°."
+msgid ""
+"On a magnetic compass (or a compass app set to magnetic north), align to "
+"about %d°."
+msgstr ""
+"Avec une boussole magnétique (ou une application de boussole réglée sur le "
+"nord magnétique), alignez-vous sur environ %d°."
 
 #: includes/class-shortcode.php:177
 msgid "Using your current location."
@@ -352,24 +441,39 @@ msgstr "Lieu utilisé : %s"
 #. translators: %d: kilometres
 #: includes/class-shortcode.php:181
 #, php-format
-msgid "Your location is approximate (about %d km). The direction is still close, but GPS gives the best result."
-msgstr "Votre position est approximative (environ %d km). La direction reste proche, mais le GPS donne le résultat le plus précis."
+msgid ""
+"Your location is approximate (about %d km). The direction is still close, "
+"but GPS gives the best result."
+msgstr ""
+"Votre position est approximative (environ %d km). La direction reste proche, "
+"mais le GPS donne le résultat le plus précis."
 
 #: includes/class-shortcode.php:182
-msgid "You are very close to the Kaaba, so a compass direction may not be meaningful here."
-msgstr "Vous êtes tout près de la Kaaba, la direction indiquée par une boussole risque donc de ne pas être pertinente ici."
+msgid ""
+"You are very close to the Kaaba, so a compass direction may not be "
+"meaningful here."
+msgstr ""
+"Vous êtes tout près de la Kaaba, la direction indiquée par une boussole "
+"risque donc de ne pas être pertinente ici."
 
 #: includes/class-shortcode.php:183
 msgid "Hold your phone flat for an accurate reading."
 msgstr "Tenez votre téléphone à plat pour une mesure précise."
 
 #: includes/class-shortcode.php:184
-msgid "Compass readings look unstable. Move away from metal objects and electronics, then move your phone in a figure-8 motion."
-msgstr "Les mesures de la boussole semblent instables. Éloignez-vous des objets métalliques et des appareils électroniques, puis faites un mouvement en forme de 8 avec votre téléphone."
+msgid ""
+"Compass readings look unstable. Move away from metal objects and "
+"electronics, then move your phone in a figure-8 motion."
+msgstr ""
+"Les mesures de la boussole semblent instables. Éloignez-vous des objets "
+"métalliques et des appareils électroniques, puis faites un mouvement en "
+"forme de 8 avec votre téléphone."
 
 #: includes/class-shortcode.php:185
 msgid "For best results, hold your phone upright in portrait mode, lying flat."
-msgstr "Pour de meilleurs résultats, tenez votre téléphone en mode portrait, bien à plat."
+msgstr ""
+"Pour de meilleurs résultats, tenez votre téléphone en mode portrait, bien à "
+"plat."
 
 #: includes/class-shortcode.php:196
 msgctxt "compass point on the dial: north, one letter"
@@ -397,23 +501,35 @@ msgstr "Trouvez la direction de la Kaaba depuis votre position actuelle."
 
 #: templates/qibla-finder.php:23
 msgid "Please enable JavaScript to use the Qibla Finder."
-msgstr "Veuillez activer JavaScript pour utiliser l’outil « Direction de la Qibla »."
+msgstr ""
+"Veuillez activer JavaScript pour utiliser l’outil « Direction de la Qibla »."
 
 #: templates/qibla-finder.php:26
 msgid "Find My Qibla"
 msgstr "Trouver ma qibla"
 
 #: templates/qibla-finder.php:27
-msgid "Your location is used only to calculate the Qibla direction. This tool does not require an account and does not store your precise location."
-msgstr "Votre position sert uniquement à calculer la direction de la qibla. Cet outil ne nécessite aucun compte et n’enregistre pas votre position précise."
+msgid ""
+"Your location is used only to calculate the Qibla direction. This tool does "
+"not require an account and does not store your precise location."
+msgstr ""
+"Votre position sert uniquement à calculer la direction de la qibla. Cet "
+"outil ne nécessite aucun compte et n’enregistre pas votre position précise."
 
 #: templates/qibla-finder.php:34
 msgid "Open on your mobile phone"
 msgstr "Ouvrir sur votre téléphone mobile"
 
 #: templates/qibla-finder.php:35
-msgid "For the best Qibla experience, please open this Qibla Finder on your mobile phone. Your phone's compass and location sensors are required to accurately determine the direction of the Qibla."
-msgstr "Pour trouver la qibla dans les meilleures conditions, veuillez ouvrir cet outil sur votre téléphone mobile. La boussole et les capteurs de localisation de votre téléphone sont nécessaires pour déterminer précisément la direction de la qibla."
+msgid ""
+"For the best Qibla experience, please open this Qibla Finder on your mobile "
+"phone. Your phone's compass and location sensors are required to accurately "
+"determine the direction of the Qibla."
+msgstr ""
+"Pour trouver la qibla dans les meilleures conditions, veuillez ouvrir cet "
+"outil sur votre téléphone mobile. La boussole et les capteurs de "
+"localisation de votre téléphone sont nécessaires pour déterminer précisément "
+"la direction de la qibla."
 
 #: templates/qibla-finder.php:36
 msgid "Please open this page on your mobile device."
@@ -445,15 +561,21 @@ msgstr "Réessayer avec le GPS"
 
 #: templates/qibla-finder.php:62
 msgid "Places not in our list are looked up with OpenStreetMap Nominatim."
-msgstr "Les lieux absents de notre liste sont recherchés avec OpenStreetMap Nominatim."
+msgstr ""
+"Les lieux absents de notre liste sont recherchés avec OpenStreetMap "
+"Nominatim."
 
 #: templates/qibla-finder.php:63
 msgid "© OpenStreetMap contributors"
 msgstr "© les contributeurs d’OpenStreetMap"
 
 #: templates/qibla-finder.php:75
-msgid "Compass showing the Qibla direction. The marker at the top shows where your phone is pointing."
-msgstr "Boussole indiquant la direction de la qibla. Le repère en haut indique la direction vers laquelle pointe votre téléphone."
+msgid ""
+"Compass showing the Qibla direction. The marker at the top shows where your "
+"phone is pointing."
+msgstr ""
+"Boussole indiquant la direction de la qibla. Le repère en haut indique la "
+"direction vers laquelle pointe votre téléphone."
 
 #: templates/qibla-finder.php:83
 msgid "Qibla"
@@ -472,12 +594,18 @@ msgid "Live compass isn't available on this device."
 msgstr "La boussole en direct n’est pas disponible sur cet appareil."
 
 #: templates/qibla-finder.php:100
-msgid "Open your phone's built-in compass app (on iPhone, set it to True North in Settings › Compass)."
-msgstr "Ouvrez l’application de boussole intégrée à votre téléphone (sur iPhone, activez « Utiliser le nord géographique » dans Réglages › Boussole)."
+msgid ""
+"Open your phone's built-in compass app (on iPhone, set it to True North in "
+"Settings › Compass)."
+msgstr ""
+"Ouvrez l’application de boussole intégrée à votre téléphone (sur iPhone, "
+"activez « Utiliser le nord géographique » dans Réglages › Boussole)."
 
 #: templates/qibla-finder.php:101
 msgid "Hold the phone flat and turn until the compass shows the number above."
-msgstr "Tenez le téléphone à plat et tournez-vous jusqu’à ce que la boussole affiche le nombre indiqué ci-dessus."
+msgstr ""
+"Tenez le téléphone à plat et tournez-vous jusqu’à ce que la boussole affiche "
+"le nombre indiqué ci-dessus."
 
 #: templates/qibla-finder.php:102
 msgid "The top of your phone now points toward the Qibla."
@@ -489,11 +617,14 @@ msgstr "Boussole imprécise ?"
 
 #: templates/qibla-finder.php:110
 msgid "Move your phone slowly in a figure-8 motion a few times."
-msgstr "Faites lentement quelques mouvements en forme de 8 avec votre téléphone."
+msgstr ""
+"Faites lentement quelques mouvements en forme de 8 avec votre téléphone."
 
 #: templates/qibla-finder.php:111
 msgid "Keep away from metal, magnets, cars and electronic devices."
-msgstr "Éloignez-vous du métal, des aimants, des voitures et des appareils électroniques."
+msgstr ""
+"Éloignez-vous du métal, des aimants, des voitures et des appareils "
+"électroniques."
 
 #: templates/qibla-finder.php:112
 msgid "Remove magnetic phone cases or mounts."
@@ -504,8 +635,13 @@ msgid "Hold the phone flat, screen facing up."
 msgstr "Tenez le téléphone à plat, écran vers le haut."
 
 #: templates/qibla-finder.php:115
-msgid "Phone compasses are approximate. If in doubt, confirm with a second compass or a known Qibla direction such as a local mosque."
-msgstr "Les boussoles des téléphones sont approximatives. En cas de doute, vérifiez avec une deuxième boussole ou une direction de la qibla connue, comme celle d’une mosquée proche."
+msgid ""
+"Phone compasses are approximate. If in doubt, confirm with a second compass "
+"or a known Qibla direction such as a local mosque."
+msgstr ""
+"Les boussoles des téléphones sont approximatives. En cas de doute, vérifiez "
+"avec une deuxième boussole ou une direction de la qibla connue, comme celle "
+"d’une mosquée proche."
 
 #: templates/qibla-finder.php:122
 msgid "Enable live compass"
@@ -549,8 +685,13 @@ msgid "Site-wide settings"
 msgstr "Réglages pour l’ensemble du site"
 
 #: blocks/qibla-finder/index.js:62
-msgid "Alignment tolerance, readouts, calibration tips, place search and statistics apply to every finder on the site."
-msgstr "La tolérance d’alignement, les valeurs affichées, les conseils de calibrage, la recherche de lieux et les statistiques s’appliquent à tous les outils de direction de la qibla du site."
+msgid ""
+"Alignment tolerance, readouts, calibration tips, place search and statistics "
+"apply to every finder on the site."
+msgstr ""
+"La tolérance d’alignement, les valeurs affichées, les conseils de calibrage, "
+"la recherche de lieux et les statistiques s’appliquent à tous les outils de "
+"direction de la qibla du site."
 
 #: blocks/qibla-finder/index.js:63
 msgid "Open Qibla Finder settings"
@@ -563,8 +704,12 @@ msgstr "Direction de la Qibla"
 
 #: blocks/qibla-finder/block.json
 msgctxt "block description"
-msgid "Live Qibla compass that shows visitors the direction of the Kaaba from their location."
-msgstr "Boussole de la qibla en direct qui indique aux visiteurs la direction de la Kaaba depuis leur position."
+msgid ""
+"Live Qibla compass that shows visitors the direction of the Kaaba from their "
+"location."
+msgstr ""
+"Boussole de la qibla en direct qui indique aux visiteurs la direction de la "
+"Kaaba depuis leur position."
 
 #: blocks/qibla-finder/block.json
 msgctxt "block keyword"

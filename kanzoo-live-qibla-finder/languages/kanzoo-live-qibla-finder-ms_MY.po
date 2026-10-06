@@ -3,9 +3,9 @@
 # AI-assisted draft: please have a native speaker review before release.
 msgid ""
 msgstr ""
-"Project-Id-Version: Live Qibla Finder 1.2.0\n"
-"Report-Msgid-Bugs-To: https://github.com/kanzooglobal/qibla-finder-wordpress-plugin/issues\n"
-"POT-Creation-Date: 2026-10-06T09:16:18+00:00\n"
+"Project-Id-Version: Live Qibla Finder 1.2.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-06T09:19:58+00:00\n"
 "PO-Revision-Date: 2026-10-06 09:13+0000\n"
 "Last-Translator: Kanzoo Global\n"
 "Language-Team: Malay\n"
@@ -17,41 +17,54 @@ msgstr ""
 "X-Domain: kanzoo-live-qibla-finder\n"
 
 #. Plugin Name of the plugin
-#: kanzoo-live-qibla-finder.php includes/class-admin.php:75 includes/class-admin.php:177
+#: kanzoo-live-qibla-finder.php includes/class-admin.php:75
+#: includes/class-admin.php:177
 msgid "Live Qibla Finder"
 msgstr "Live Qibla Finder"
 
-#. Plugin URI of the plugin
-#: kanzoo-live-qibla-finder.php
-msgid "https://github.com/kanzooglobal/qibla-finder-wordpress-plugin"
-msgstr "https://github.com/kanzooglobal/qibla-finder-wordpress-plugin"
-
 #. Description of the plugin
 #: kanzoo-live-qibla-finder.php
-msgid "Live Qibla compass by Kanzoo Global. Finds the direction of the Kaaba from the visitor's location using GPS and the device compass. Add the Qibla Finder block or the [qibla_finder] shortcode."
-msgstr "Kompas kiblat langsung oleh Kanzoo Global. Mencari arah Kaabah dari lokasi pelawat menggunakan GPS dan kompas peranti. Tambah blok Pencari Kiblat atau kod pendek [qibla_finder]."
+msgid ""
+"Live Qibla compass by Kanzoo Global. Finds the direction of the Kaaba from "
+"the visitor's location using GPS and the device compass. Add the Qibla "
+"Finder block or the [qibla_finder] shortcode."
+msgstr ""
+"Kompas kiblat langsung oleh Kanzoo Global. Mencari arah Kaabah dari lokasi "
+"pelawat menggunakan GPS dan kompas peranti. Tambah blok Pencari Kiblat atau "
+"kod pendek [qibla_finder]."
 
 #. Author of the plugin
 #: kanzoo-live-qibla-finder.php
 msgid "Kanzoo Global"
 msgstr "Kanzoo Global"
 
-#. Author URI of the plugin
-#: kanzoo-live-qibla-finder.php
-msgid "https://github.com/kanzooglobal"
-msgstr "https://github.com/kanzooglobal"
-
 #: includes/class-admin.php:50
-msgid "Live Qibla Finder: an older copy of this plugin (version 1.0.x, folder \"shariah-live-qibla-finder\") is still active. Its settings and statistics have been copied into this version. Please deactivate and delete the older copy; while both are active, the [qibla_finder] shortcode is handled by the older one."
-msgstr "Live Qibla Finder: salinan lama pemalam ini (versi 1.0.x, folder \"shariah-live-qibla-finder\") masih aktif. Tetapan dan statistiknya telah disalin ke versi ini. Sila nyahaktifkan dan padam salinan lama tersebut; selagi kedua-duanya aktif, kod pendek [qibla_finder] dikendalikan oleh salinan lama."
+msgid ""
+"Live Qibla Finder: an older copy of this plugin (version 1.0.x, folder "
+"\"shariah-live-qibla-finder\") is still active. Its settings and statistics "
+"have been copied into this version. Please deactivate and delete the older "
+"copy; while both are active, the [qibla_finder] shortcode is handled by the "
+"older one."
+msgstr ""
+"Live Qibla Finder: salinan lama pemalam ini (versi 1.0.x, folder \"shariah-"
+"live-qibla-finder\") masih aktif. Tetapan dan statistiknya telah disalin ke "
+"versi ini. Sila nyahaktifkan dan padam salinan lama tersebut; selagi kedua-"
+"duanya aktif, kod pendek [qibla_finder] dikendalikan oleh salinan lama."
 
 #. translators: %d: year
 #: includes/class-admin.php:62
 #, php-format
-msgid "Live Qibla Finder: the World Magnetic Model bundled with this version expired at the start of %d, so compass corrections may drift by a degree or more. Please update the plugin."
-msgstr "Live Qibla Finder: Model Magnet Dunia (World Magnetic Model) yang disertakan dengan versi ini telah tamat tempoh pada awal tahun %d, jadi pembetulan kompas mungkin tersasar satu darjah atau lebih. Sila kemas kini pemalam ini."
+msgid ""
+"Live Qibla Finder: the World Magnetic Model bundled with this version "
+"expired at the start of %d, so compass corrections may drift by a degree or "
+"more. Please update the plugin."
+msgstr ""
+"Live Qibla Finder: Model Magnet Dunia (World Magnetic Model) yang disertakan "
+"dengan versi ini telah tamat tempoh pada awal tahun %d, jadi pembetulan "
+"kompas mungkin tersasar satu darjah atau lebih. Sila kemas kini pemalam ini."
 
-#: includes/class-admin.php:76 includes/class-shortcode.php:257 blocks/qibla-finder/index.js:55
+#: includes/class-admin.php:76 includes/class-shortcode.php:257
+#: blocks/qibla-finder/index.js:55
 msgid "Qibla Finder"
 msgstr "Pencari Kiblat"
 
@@ -114,8 +127,13 @@ msgstr "Lain-lain"
 #. translators: %s: shortcode
 #: includes/class-admin.php:182
 #, php-format
-msgid "Add the finder with the \"Qibla Finder\" block, or anywhere else with the %s shortcode (Classic Editor, Elementor's Shortcode widget, theme templates)."
-msgstr "Tambah pencari menggunakan blok \"Pencari Kiblat\", atau di tempat lain menggunakan kod pendek %s (Penyunting Klasik, widget Shortcode Elementor, templat tema)."
+msgid ""
+"Add the finder with the \"Qibla Finder\" block, or anywhere else with the %s "
+"shortcode (Classic Editor, Elementor's Shortcode widget, theme templates)."
+msgstr ""
+"Tambah pencari menggunakan blok \"Pencari Kiblat\", atau di tempat lain "
+"menggunakan kod pendek %s (Penyunting Klasik, widget Shortcode Elementor, "
+"templat tema)."
 
 #: includes/class-admin.php:189
 msgid "Statistics were reset."
@@ -132,8 +150,13 @@ msgstr "Analitik kini dinyahdayakan. Tiada peristiwa baharu dikira."
 #. translators: %d: number of days
 #: includes/class-admin.php:200
 #, php-format
-msgid "Aggregate daily counts only. No IP addresses, locations, headings or visitor identifiers are stored. Data older than %d days is deleted automatically."
-msgstr "Kiraan harian agregat sahaja. Tiada alamat IP, lokasi, arah telefon atau pengecam pelawat disimpan. Data yang lebih lama daripada %d hari dipadam secara automatik."
+msgid ""
+"Aggregate daily counts only. No IP addresses, locations, headings or visitor "
+"identifiers are stored. Data older than %d days is deleted automatically."
+msgstr ""
+"Kiraan harian agregat sahaja. Tiada alamat IP, lokasi, arah telefon atau "
+"pengecam pelawat disimpan. Data yang lebih lama daripada %d hari dipadam "
+"secara automatik."
 
 #. translators: 1: count for last 7 days, 2: count for all retained data
 #: includes/class-admin.php:215
@@ -194,24 +217,39 @@ msgid "OpenStreetMap place search"
 msgstr "Carian tempat OpenStreetMap"
 
 #: includes/class-settings.php:108
-msgid "When a typed place is not in the built-in city list, look it up with OpenStreetMap Nominatim. The typed text is sent from the visitor's browser to nominatim.openstreetmap.org. Off by default."
-msgstr "Apabila tempat yang ditaip tiada dalam senarai bandar terbina dalam, cari tempat tersebut menggunakan OpenStreetMap Nominatim. Teks yang ditaip dihantar dari pelayar pelawat ke nominatim.openstreetmap.org. Dimatikan secara lalai."
+msgid ""
+"When a typed place is not in the built-in city list, look it up with "
+"OpenStreetMap Nominatim. The typed text is sent from the visitor's browser "
+"to nominatim.openstreetmap.org. Off by default."
+msgstr ""
+"Apabila tempat yang ditaip tiada dalam senarai bandar terbina dalam, cari "
+"tempat tersebut menggunakan OpenStreetMap Nominatim. Teks yang ditaip "
+"dihantar dari pelayar pelawat ke nominatim.openstreetmap.org. Dimatikan "
+"secara lalai."
 
 #: includes/class-settings.php:109
 msgid "Anonymous analytics"
 msgstr "Analitik tanpa nama"
 
 #: includes/class-settings.php:109
-msgid "Daily aggregate counters only. No IP addresses, locations, headings or identifiers are stored."
-msgstr "Pembilang agregat harian sahaja. Tiada alamat IP, lokasi, arah telefon atau pengecam disimpan."
+msgid ""
+"Daily aggregate counters only. No IP addresses, locations, headings or "
+"identifiers are stored."
+msgstr ""
+"Pembilang agregat harian sahaja. Tiada alamat IP, lokasi, arah telefon atau "
+"pengecam disimpan."
 
 #: includes/class-settings.php:112
 msgid "Analytics retention (days)"
 msgstr "Tempoh simpanan analitik (hari)"
 
 #: includes/class-settings.php:195
-msgid "Kaaba coordinates must be valid latitude/longitude values. The previous value was kept."
-msgstr "Koordinat Kaabah mestilah nilai latitud/longitud yang sah. Nilai sebelumnya dikekalkan."
+msgid ""
+"Kaaba coordinates must be valid latitude/longitude values. The previous "
+"value was kept."
+msgstr ""
+"Koordinat Kaabah mestilah nilai latitud/longitud yang sah. Nilai sebelumnya "
+"dikekalkan."
 
 #. translators: %d: degrees
 #: includes/class-shortcode.php:144
@@ -265,27 +303,38 @@ msgstr "Sedang mencari lokasi anda…"
 
 #: includes/class-shortcode.php:157
 msgid "Live compass started. Hold your phone flat and follow the arrow."
-msgstr "Kompas langsung telah dimulakan. Pegang telefon anda secara mendatar dan ikut anak panah."
+msgstr ""
+"Kompas langsung telah dimulakan. Pegang telefon anda secara mendatar dan "
+"ikut anak panah."
 
 #: includes/class-shortcode.php:158
 msgid "Qibla direction calculated. Live compass is not available."
 msgstr "Arah kiblat telah dikira. Kompas langsung tidak tersedia."
 
 #: includes/class-shortcode.php:159
-msgid "Location access was denied. You can allow it in your browser settings and try again, or enter your city below."
-msgstr "Akses lokasi telah ditolak. Anda boleh membenarkannya dalam tetapan pelayar anda dan cuba lagi, atau masukkan bandar anda di bawah."
+msgid ""
+"Location access was denied. You can allow it in your browser settings and "
+"try again, or enter your city below."
+msgstr ""
+"Akses lokasi telah ditolak. Anda boleh membenarkannya dalam tetapan pelayar "
+"anda dan cuba lagi, atau masukkan bandar anda di bawah."
 
 #: includes/class-shortcode.php:160
 msgid "Your location is currently unavailable. Enter your city below."
-msgstr "Lokasi anda tidak tersedia buat masa ini. Masukkan bandar anda di bawah."
+msgstr ""
+"Lokasi anda tidak tersedia buat masa ini. Masukkan bandar anda di bawah."
 
 #: includes/class-shortcode.php:161
-msgid "Finding your location took too long. Enter your city below or try again."
-msgstr "Mencari lokasi anda mengambil masa terlalu lama. Masukkan bandar anda di bawah atau cuba lagi."
+msgid ""
+"Finding your location took too long. Enter your city below or try again."
+msgstr ""
+"Mencari lokasi anda mengambil masa terlalu lama. Masukkan bandar anda di "
+"bawah atau cuba lagi."
 
 #: includes/class-shortcode.php:162
 msgid "Location needs a secure (HTTPS) connection. Enter your city below."
-msgstr "Lokasi memerlukan sambungan selamat (HTTPS). Masukkan bandar anda di bawah."
+msgstr ""
+"Lokasi memerlukan sambungan selamat (HTTPS). Masukkan bandar anda di bawah."
 
 #: includes/class-shortcode.php:163
 msgid "Your browser does not support location. Enter your city below."
@@ -296,12 +345,20 @@ msgid "Please enter a city or location."
 msgstr "Sila masukkan bandar atau lokasi."
 
 #: includes/class-shortcode.php:165
-msgid "We could not find that place. Try a nearby larger city, or type \"City, Country\"."
-msgstr "Kami tidak dapat mencari tempat tersebut. Cuba bandar besar yang berdekatan, atau taip \"Bandar, Negara\"."
+msgid ""
+"We could not find that place. Try a nearby larger city, or type \"City, "
+"Country\"."
+msgstr ""
+"Kami tidak dapat mencari tempat tersebut. Cuba bandar besar yang berdekatan, "
+"atau taip \"Bandar, Negara\"."
 
 #: includes/class-shortcode.php:166
-msgid "Place search is unavailable right now. Try a nearby larger city from the list."
-msgstr "Carian tempat tidak tersedia buat masa ini. Cuba bandar besar yang berdekatan daripada senarai."
+msgid ""
+"Place search is unavailable right now. Try a nearby larger city from the "
+"list."
+msgstr ""
+"Carian tempat tidak tersedia buat masa ini. Cuba bandar besar yang "
+"berdekatan daripada senarai."
 
 #: includes/class-shortcode.php:167
 msgid "Something went wrong. Please try again."
@@ -312,12 +369,22 @@ msgid "Your device or browser does not provide compass readings."
 msgstr "Peranti atau pelayar anda tidak memberikan bacaan kompas."
 
 #: includes/class-shortcode.php:169
-msgid "Motion and orientation access was denied. To use the live compass, reload the page and tap Allow. If you are not asked again, close and reopen your browser first."
-msgstr "Akses gerakan dan orientasi telah ditolak. Untuk menggunakan kompas langsung, muat semula halaman dan ketik Benarkan. Jika anda tidak ditanya lagi, tutup dan buka semula pelayar anda dahulu."
+msgid ""
+"Motion and orientation access was denied. To use the live compass, reload "
+"the page and tap Allow. If you are not asked again, close and reopen your "
+"browser first."
+msgstr ""
+"Akses gerakan dan orientasi telah ditolak. Untuk menggunakan kompas "
+"langsung, muat semula halaman dan ketik Benarkan. Jika anda tidak ditanya "
+"lagi, tutup dan buka semula pelayar anda dahulu."
 
 #: includes/class-shortcode.php:170
-msgid "Use the direction below with a compass, or open this page on your phone for the live compass."
-msgstr "Gunakan arah di bawah dengan kompas, atau buka halaman ini pada telefon anda untuk menggunakan kompas langsung."
+msgid ""
+"Use the direction below with a compass, or open this page on your phone for "
+"the live compass."
+msgstr ""
+"Gunakan arah di bawah dengan kompas, atau buka halaman ini pada telefon anda "
+"untuk menggunakan kompas langsung."
 
 #: includes/class-shortcode.php:171
 msgid "Tap \"Enable live compass\" to allow compass access."
@@ -336,8 +403,12 @@ msgstr "Arah kiblat anda ialah %d° dari utara benar."
 #. translators: %d: degrees
 #: includes/class-shortcode.php:176
 #, php-format
-msgid "On a magnetic compass (or a compass app set to magnetic north), align to about %d°."
-msgstr "Pada kompas magnet (atau aplikasi kompas yang ditetapkan kepada utara magnet), selaraskan kepada kira-kira %d°."
+msgid ""
+"On a magnetic compass (or a compass app set to magnetic north), align to "
+"about %d°."
+msgstr ""
+"Pada kompas magnet (atau aplikasi kompas yang ditetapkan kepada utara "
+"magnet), selaraskan kepada kira-kira %d°."
 
 #: includes/class-shortcode.php:177
 msgid "Using your current location."
@@ -352,24 +423,37 @@ msgstr "Menggunakan: %s"
 #. translators: %d: kilometres
 #: includes/class-shortcode.php:181
 #, php-format
-msgid "Your location is approximate (about %d km). The direction is still close, but GPS gives the best result."
-msgstr "Lokasi anda adalah anggaran (kira-kira %d km). Arahnya masih hampir tepat, tetapi GPS memberikan hasil terbaik."
+msgid ""
+"Your location is approximate (about %d km). The direction is still close, "
+"but GPS gives the best result."
+msgstr ""
+"Lokasi anda adalah anggaran (kira-kira %d km). Arahnya masih hampir tepat, "
+"tetapi GPS memberikan hasil terbaik."
 
 #: includes/class-shortcode.php:182
-msgid "You are very close to the Kaaba, so a compass direction may not be meaningful here."
-msgstr "Anda sangat hampir dengan Kaabah, jadi arah kompas mungkin tidak bermakna di sini."
+msgid ""
+"You are very close to the Kaaba, so a compass direction may not be "
+"meaningful here."
+msgstr ""
+"Anda sangat hampir dengan Kaabah, jadi arah kompas mungkin tidak bermakna di "
+"sini."
 
 #: includes/class-shortcode.php:183
 msgid "Hold your phone flat for an accurate reading."
 msgstr "Pegang telefon anda secara mendatar untuk bacaan yang tepat."
 
 #: includes/class-shortcode.php:184
-msgid "Compass readings look unstable. Move away from metal objects and electronics, then move your phone in a figure-8 motion."
-msgstr "Bacaan kompas kelihatan tidak stabil. Jauhkan diri daripada objek logam dan peralatan elektronik, kemudian gerakkan telefon anda dalam corak angka 8."
+msgid ""
+"Compass readings look unstable. Move away from metal objects and "
+"electronics, then move your phone in a figure-8 motion."
+msgstr ""
+"Bacaan kompas kelihatan tidak stabil. Jauhkan diri daripada objek logam dan "
+"peralatan elektronik, kemudian gerakkan telefon anda dalam corak angka 8."
 
 #: includes/class-shortcode.php:185
 msgid "For best results, hold your phone upright in portrait mode, lying flat."
-msgstr "Untuk hasil terbaik, pegang telefon anda dalam mod potret, secara mendatar."
+msgstr ""
+"Untuk hasil terbaik, pegang telefon anda dalam mod potret, secara mendatar."
 
 #: includes/class-shortcode.php:196
 msgctxt "compass point on the dial: north, one letter"
@@ -404,16 +488,26 @@ msgid "Find My Qibla"
 msgstr "Cari Arah Kiblat"
 
 #: templates/qibla-finder.php:27
-msgid "Your location is used only to calculate the Qibla direction. This tool does not require an account and does not store your precise location."
-msgstr "Lokasi anda hanya digunakan untuk mengira arah kiblat. Alat ini tidak memerlukan akaun dan tidak menyimpan lokasi tepat anda."
+msgid ""
+"Your location is used only to calculate the Qibla direction. This tool does "
+"not require an account and does not store your precise location."
+msgstr ""
+"Lokasi anda hanya digunakan untuk mengira arah kiblat. Alat ini tidak "
+"memerlukan akaun dan tidak menyimpan lokasi tepat anda."
 
 #: templates/qibla-finder.php:34
 msgid "Open on your mobile phone"
 msgstr "Buka pada telefon bimbit anda"
 
 #: templates/qibla-finder.php:35
-msgid "For the best Qibla experience, please open this Qibla Finder on your mobile phone. Your phone's compass and location sensors are required to accurately determine the direction of the Qibla."
-msgstr "Untuk pengalaman terbaik, sila buka Pencari Kiblat ini pada telefon bimbit anda. Kompas dan penderia lokasi telefon anda diperlukan untuk menentukan arah kiblat dengan tepat."
+msgid ""
+"For the best Qibla experience, please open this Qibla Finder on your mobile "
+"phone. Your phone's compass and location sensors are required to accurately "
+"determine the direction of the Qibla."
+msgstr ""
+"Untuk pengalaman terbaik, sila buka Pencari Kiblat ini pada telefon bimbit "
+"anda. Kompas dan penderia lokasi telefon anda diperlukan untuk menentukan "
+"arah kiblat dengan tepat."
 
 #: templates/qibla-finder.php:36
 msgid "Please open this page on your mobile device."
@@ -445,15 +539,21 @@ msgstr "Cuba GPS semula"
 
 #: templates/qibla-finder.php:62
 msgid "Places not in our list are looked up with OpenStreetMap Nominatim."
-msgstr "Tempat yang tiada dalam senarai kami dicari menggunakan OpenStreetMap Nominatim."
+msgstr ""
+"Tempat yang tiada dalam senarai kami dicari menggunakan OpenStreetMap "
+"Nominatim."
 
 #: templates/qibla-finder.php:63
 msgid "© OpenStreetMap contributors"
 msgstr "© penyumbang OpenStreetMap"
 
 #: templates/qibla-finder.php:75
-msgid "Compass showing the Qibla direction. The marker at the top shows where your phone is pointing."
-msgstr "Kompas yang menunjukkan arah kiblat. Penanda di bahagian atas menunjukkan arah telefon anda menghala."
+msgid ""
+"Compass showing the Qibla direction. The marker at the top shows where your "
+"phone is pointing."
+msgstr ""
+"Kompas yang menunjukkan arah kiblat. Penanda di bahagian atas menunjukkan "
+"arah telefon anda menghala."
 
 #: templates/qibla-finder.php:83
 msgid "Qibla"
@@ -472,12 +572,18 @@ msgid "Live compass isn't available on this device."
 msgstr "Kompas langsung tidak tersedia pada peranti ini."
 
 #: templates/qibla-finder.php:100
-msgid "Open your phone's built-in compass app (on iPhone, set it to True North in Settings › Compass)."
-msgstr "Buka aplikasi kompas terbina dalam telefon anda (pada iPhone, hidupkan \"Guna Utara Benar\" dalam Tetapan › Kompas)."
+msgid ""
+"Open your phone's built-in compass app (on iPhone, set it to True North in "
+"Settings › Compass)."
+msgstr ""
+"Buka aplikasi kompas terbina dalam telefon anda (pada iPhone, hidupkan "
+"\"Guna Utara Benar\" dalam Tetapan › Kompas)."
 
 #: templates/qibla-finder.php:101
 msgid "Hold the phone flat and turn until the compass shows the number above."
-msgstr "Pegang telefon secara mendatar dan pusing sehingga kompas menunjukkan nombor di atas."
+msgstr ""
+"Pegang telefon secara mendatar dan pusing sehingga kompas menunjukkan nombor "
+"di atas."
 
 #: templates/qibla-finder.php:102
 msgid "The top of your phone now points toward the Qibla."
@@ -489,7 +595,8 @@ msgstr "Kompas tidak tepat?"
 
 #: templates/qibla-finder.php:110
 msgid "Move your phone slowly in a figure-8 motion a few times."
-msgstr "Gerakkan telefon anda perlahan-lahan dalam corak angka 8 beberapa kali."
+msgstr ""
+"Gerakkan telefon anda perlahan-lahan dalam corak angka 8 beberapa kali."
 
 #: templates/qibla-finder.php:111
 msgid "Keep away from metal, magnets, cars and electronic devices."
@@ -504,8 +611,12 @@ msgid "Hold the phone flat, screen facing up."
 msgstr "Pegang telefon secara mendatar, skrin menghadap ke atas."
 
 #: templates/qibla-finder.php:115
-msgid "Phone compasses are approximate. If in doubt, confirm with a second compass or a known Qibla direction such as a local mosque."
-msgstr "Kompas telefon hanyalah anggaran. Jika ragu-ragu, sahkan dengan kompas kedua atau arah kiblat yang diketahui seperti masjid berdekatan."
+msgid ""
+"Phone compasses are approximate. If in doubt, confirm with a second compass "
+"or a known Qibla direction such as a local mosque."
+msgstr ""
+"Kompas telefon hanyalah anggaran. Jika ragu-ragu, sahkan dengan kompas kedua "
+"atau arah kiblat yang diketahui seperti masjid berdekatan."
 
 #: templates/qibla-finder.php:122
 msgid "Enable live compass"
@@ -549,8 +660,12 @@ msgid "Site-wide settings"
 msgstr "Tetapan seluruh laman"
 
 #: blocks/qibla-finder/index.js:62
-msgid "Alignment tolerance, readouts, calibration tips, place search and statistics apply to every finder on the site."
-msgstr "Toleransi penjajaran, bacaan, petua penentukuran, carian tempat dan statistik terpakai pada setiap pencari di laman ini."
+msgid ""
+"Alignment tolerance, readouts, calibration tips, place search and statistics "
+"apply to every finder on the site."
+msgstr ""
+"Toleransi penjajaran, bacaan, petua penentukuran, carian tempat dan "
+"statistik terpakai pada setiap pencari di laman ini."
 
 #: blocks/qibla-finder/index.js:63
 msgid "Open Qibla Finder settings"
@@ -563,8 +678,12 @@ msgstr "Pencari Kiblat"
 
 #: blocks/qibla-finder/block.json
 msgctxt "block description"
-msgid "Live Qibla compass that shows visitors the direction of the Kaaba from their location."
-msgstr "Kompas kiblat langsung yang menunjukkan arah Kaabah kepada pelawat dari lokasi mereka."
+msgid ""
+"Live Qibla compass that shows visitors the direction of the Kaaba from their "
+"location."
+msgstr ""
+"Kompas kiblat langsung yang menunjukkan arah Kaabah kepada pelawat dari "
+"lokasi mereka."
 
 #: blocks/qibla-finder/block.json
 msgctxt "block keyword"

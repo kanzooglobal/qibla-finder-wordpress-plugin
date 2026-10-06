@@ -4,7 +4,7 @@ Tags: qibla, compass, kaaba, block, islamic
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,7 +39,7 @@ Not included: prayer times, Hijri calendar, Quran, duas, maps, mosque finder or 
 == Installation ==
 
 1. Back up the site.
-2. In WordPress go to **Plugins › Add New › Upload Plugin**, choose the plugin zip (`kanzoo-live-qibla-finder-1.2.0.zip`), then click **Install Now** and **Activate**.
+2. In WordPress go to **Plugins › Add New › Upload Plugin**, choose the plugin zip (`kanzoo-live-qibla-finder-1.2.1.zip`), then click **Install Now** and **Activate**.
 3. Create a page (for example "Qibla Finder") and add the finder:
 
    * Block editor: add the **Qibla Finder** block (type "qibla" in the block inserter).
@@ -176,6 +176,9 @@ Magnetic north and true north differ by the local magnetic declination. Use the 
 
 == Changelog ==
 
+= 1.2.1 =
+* The Plugins screen no longer links the author name or shows a "Visit plugin site" link.
+
 = 1.2.0 =
 * New: **Qibla Finder block** for the block editor, with a live preview, title options and automatic conversion of pasted or existing `[qibla_finder]` shortcodes.
 * New: shortcode options `title="..."` and `header="no"`.
@@ -204,6 +207,9 @@ Magnetic north and true north differ by the local magnetic declination. Use the 
 * Initial release: GPS and manual location, local Qibla calculation, live compass for iOS and Android, WMM2025 declination correction, fallback and calibration guidance, admin settings, anonymous aggregate analytics, shortcode with Elementor support.
 
 == Upgrade Notice ==
+
+= 1.2.1 =
+Removes the external links from the plugin's entry on the Plugins screen.
 
 = 1.2.0 =
 Adds the Qibla Finder block and seven translations. Existing shortcodes keep working.
