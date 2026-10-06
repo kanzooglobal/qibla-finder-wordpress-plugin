@@ -179,7 +179,7 @@ final class Admin {
 				<?php
 				printf(
 					/* translators: %s: shortcode */
-					esc_html__( 'Add the finder to any page with the %s shortcode (works in the block editor, Classic Editor and Elementor\'s Shortcode widget).', 'kanzoo-live-qibla-finder' ),
+					esc_html__( 'Add the finder with the "Qibla Finder" block, or anywhere else with the %s shortcode (Classic Editor, Elementor\'s Shortcode widget, theme templates).', 'kanzoo-live-qibla-finder' ),
 					'<code>[qibla_finder]</code>'
 				);
 				?>

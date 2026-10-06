@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "kanzoo/qibla-finder",
+	"version": "1.2.0",
+	"title": "Qibla Finder",
+	"category": "widgets",
+	"description": "Live Qibla compass that shows visitors the direction of the Kaaba from their location.",
+	"keywords": [ "qibla", "kaaba", "compass", "prayer", "makkah", "mecca", "direction" ],
+	"textdomain": "kanzoo-live-qibla-finder",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"showHeader": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"spacing": {
+			"margin": true
+		}
+	},
+	"example": {
+		"attributes": {
+			"showHeader": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "kzqf"
+}

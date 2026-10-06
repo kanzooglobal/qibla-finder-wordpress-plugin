@@ -1,6 +1,6 @@
 <?php
 /**
- * [qibla_finder] shortcode and conditional asset loading.
+ * [qibla_finder] shortcode, the shared finder renderer and conditional asset loading.
  *
  * @package KanzooGlobal\LiveQiblaFinder
  */
@@ -10,7 +10,8 @@ namespace KanzooGlobal\LiveQiblaFinder;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Registers the shortcode and enqueues assets only where it is used.
+ * Registers the shortcode, renders finders (for the shortcode and the block) and enqueues
+ * assets only where a finder is used.
  */
 final class Shortcode {
 
@@ -21,12 +22,13 @@ final class Shortcode {
 	 */
 	public static function init(): void {
 		add_shortcode( self::TAG, array( self::class, 'render' ) );
-		add_action( 'wp_enqueue_scripts', array( self::class, 'register_assets' ) );
+		// Registered on init so the block editor can use the stylesheet for its preview.
+		add_action( 'init', array( self::class, 'register_assets' ) );
+		add_action( 'wp_enqueue_scripts', array( self::class, 'enqueue_early' ) );
 	}
 
 	/**
-	 * Register assets everywhere, enqueue early only when the current post visibly contains the shortcode.
-	 * Pages built with Elementor (or template files) are covered by enqueueing inside render().
+	 * Register the stylesheet and scripts. They are enqueued only where a finder is rendered.
 	 */
 	public static function register_assets(): void {
 		$css = 'assets/css/qibla-finder.css';
@@ -51,9 +53,15 @@ final class Shortcode {
 				)
 			);
 		}
+	}
 
+	/**
+	 * Enqueue in the page head when the current post visibly contains the shortcode or block.
+	 * Anything else (Elementor, widgets, template files) is covered by enqueueing in finder().
+	 */
+	public static function enqueue_early(): void {
 		$post = get_post();
-		if ( is_singular() && $post instanceof \WP_Post && has_shortcode( $post->post_content, self::TAG ) ) {
+		if ( is_singular() && $post instanceof \WP_Post && ( has_shortcode( $post->post_content, self::TAG ) || has_block( Block::NAME, $post ) ) ) {
 			self::enqueue();
 		}
 	}
@@ -179,11 +187,61 @@ final class Shortcode {
 	}
 
 	/**
-	 * Render the shortcode.
+	 * Replace the dial's N/E/S/W letters with the translated compass points.
 	 *
+	 * @param string $svg Compass SVG markup.
+	 */
+	private static function localize_compass( string $svg ): string {
+		$points = array(
+			'N' => _x( 'N', 'compass point on the dial: north, one letter', 'kanzoo-live-qibla-finder' ),
+			'E' => _x( 'E', 'compass point on the dial: east, one letter', 'kanzoo-live-qibla-finder' ),
+			'S' => _x( 'S', 'compass point on the dial: south, one letter', 'kanzoo-live-qibla-finder' ),
+			'W' => _x( 'W', 'compass point on the dial: west, one letter', 'kanzoo-live-qibla-finder' ),
+		);
+		foreach ( $points as $letter => $label ) {
+			$svg = (string) preg_replace_callback(
+				'#(<text class="kzqf-svg__cardinal[^"]*"[^>]*>)' . $letter . '(</text>)#',
+				static function ( array $m ) use ( $label ): string {
+					return $m[1] . esc_html( $label ) . $m[2];
+				},
+				$svg,
+				1
+			);
+		}
+		return $svg;
+	}
+
+	/**
+	 * Render the shortcode: [qibla_finder title="..." header="no"].
+	 *
+	 * @param array<string, string>|string $atts Shortcode attributes ('' when none are given).
 	 * @return string
 	 */
-	public static function render(): string {
+	public static function render( $atts = array() ): string {
+		$atts = shortcode_atts(
+			array(
+				'title'  => '',
+				'header' => 'yes',
+			),
+			is_array( $atts ) ? $atts : array(),
+			self::TAG
+		);
+
+		return self::finder(
+			array(
+				'title'       => sanitize_text_field( (string) $atts['title'] ),
+				'show_header' => ! in_array( strtolower( trim( (string) $atts['header'] ) ), array( 'no', 'false', '0', 'off', 'hide' ), true ),
+			)
+		);
+	}
+
+	/**
+	 * Render one finder. Used by the shortcode and the block.
+	 *
+	 * @param array{title?: string, show_header?: bool} $args Title override ('' = default) and whether to show the header.
+	 * @return string
+	 */
+	public static function finder( array $args = array() ): string {
 		// Every call renders a complete, independent finder (unique element IDs, one JS
 		// controller per element). A "first call only" limit would let any earlier
 		// do_shortcode()/the_content pass in the same request (SEO descriptions,
@@ -193,11 +251,13 @@ final class Shortcode {
 		}
 		self::enqueue();
 
-		$config   = self::config();
-		$settings = Settings::get();
-		$uid      = wp_unique_id( 'kzqf-' );
-		$svg_file = Plugin::path( 'assets/images/compass.svg' );
-		$svg      = is_readable( $svg_file ) ? (string) file_get_contents( $svg_file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$config      = self::config();
+		$settings    = Settings::get();
+		$uid         = wp_unique_id( 'kzqf-' );
+		$title       = isset( $args['title'] ) && '' !== trim( (string) $args['title'] ) ? trim( (string) $args['title'] ) : __( 'Qibla Finder', 'kanzoo-live-qibla-finder' );
+		$show_header = ! isset( $args['show_header'] ) || (bool) $args['show_header'];
+		$svg_file    = Plugin::path( 'assets/images/compass.svg' );
+		$svg         = is_readable( $svg_file ) ? self::localize_compass( (string) file_get_contents( $svg_file ) ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 
 		ob_start();
 		include Plugin::path( 'templates/qibla-finder.php' );

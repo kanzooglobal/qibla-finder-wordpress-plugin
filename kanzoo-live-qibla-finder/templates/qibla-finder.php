@@ -2,19 +2,21 @@
 /**
  * Qibla Finder markup.
  *
- * Available variables (from Shortcode::render): $config, $settings, $uid, $svg.
+ * Available variables (from Shortcode::finder): $config, $settings, $uid, $svg, $title, $show_header.
  *
  * @package KanzooGlobal\LiveQiblaFinder
  */
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<div class="kzqf" id="<?php echo esc_attr( $uid ); ?>" data-kzqf-config="<?php echo esc_attr( (string) wp_json_encode( $config ) ); ?>" data-state="idle">
+<div class="kzqf" id="<?php echo esc_attr( $uid ); ?>" role="region" <?php echo $show_header ? 'aria-labelledby="' . esc_attr( $uid ) . '-title"' : 'aria-label="' . esc_attr( $title ) . '"'; ?> data-kzqf-config="<?php echo esc_attr( (string) wp_json_encode( $config ) ); ?>" data-state="idle">
 	<div class="kzqf__card">
-		<header class="kzqf__header">
-			<h2 class="kzqf__title"><?php esc_html_e( 'Qibla Finder', 'kanzoo-live-qibla-finder' ); ?></h2>
-			<p class="kzqf__lead"><?php esc_html_e( 'Find the direction of the Kaaba from your current location.', 'kanzoo-live-qibla-finder' ); ?></p>
-		</header>
+		<?php if ( $show_header ) : ?>
+			<header class="kzqf__header">
+				<h2 class="kzqf__title" id="<?php echo esc_attr( $uid ); ?>-title"><?php echo esc_html( $title ); ?></h2>
+				<p class="kzqf__lead"><?php esc_html_e( 'Find the direction of the Kaaba from your current location.', 'kanzoo-live-qibla-finder' ); ?></p>
+			</header>
+		<?php endif; ?>
 
 		<p class="kzqf__status kzqf-sr-only" role="status" aria-live="polite" aria-atomic="true" data-kzqf="status"></p>
 

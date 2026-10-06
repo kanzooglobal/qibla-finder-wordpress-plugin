@@ -35,6 +35,7 @@ final class Plugin {
 		Settings::init();
 		Analytics::init();
 		Shortcode::init();
+		Block::init();
 
 		if ( is_admin() ) {
 			Admin::init();

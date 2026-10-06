@@ -32,11 +32,12 @@ const NYC = { latitude: 40.7128, longitude: -74.006, accuracy: 20 };
 const ALPHA_FACING_QIBLA = 360 - 71;
 
 const finders = {};
-function finderHtml(count) {
-	if (!finders[count]) {
-		finders[count] = execFileSync('php', [path.join(__dirname, 'render-shortcode.php'), String(count)], { encoding: 'utf8' });
+function finderHtml(count, atts = '') {
+	const key = count + '?' + atts;
+	if (!finders[key]) {
+		finders[key] = execFileSync('php', [path.join(__dirname, 'render-shortcode.php'), String(count), atts], { encoding: 'utf8' });
 	}
-	return finders[count];
+	return finders[key];
 }
 
 const events = [];
@@ -49,7 +50,7 @@ const server = http.createServer((req, res) => {
 		res.writeHead(200, { 'Content-Type': `text/html; charset=${charset}` });
 		res.end(`<!doctype html><html><head><meta name="viewport" content="width=device-width">
 <link rel="stylesheet" href="/plugin/assets/css/qibla-finder.css"></head>
-<body><a id="away" href="/other">away</a>${finderHtml(Number(url.searchParams.get('n') || 1))}${scripts}</body></html>`);
+<body><a id="away" href="/other">away</a>${finderHtml(Number(url.searchParams.get('n') || 1), url.searchParams.get('atts') || '')}${scripts}</body></html>`);
 	} else if (url.pathname === '/other') {
 		res.writeHead(200, { 'Content-Type': 'text/html' });
 		res.end('<p>other page</p>');
@@ -263,6 +264,16 @@ const tests = {
 		await page.click(`#${ids[1]} [data-kzqf-action="start"]`);
 		await page.waitForFunction((id) => document.getElementById(id).dataset.state !== 'idle', ids[1]);
 		assert.strictEqual(await page.evaluate((id) => document.getElementById(id).dataset.state, ids[0]), 'idle');
+	},
+
+	async 'shortcode options: custom title, hidden header'() {
+		let page = await open('android', { query: '?atts=' + encodeURIComponent('title=Find the Qibla') });
+		assert.strictEqual(await page.textContent('.kzqf__title'), 'Find the Qibla');
+		assert.strictEqual(await page.getAttribute('.kzqf', 'aria-labelledby'), (await page.getAttribute('.kzqf', 'id')) + '-title');
+		page = await open('android', { query: '?atts=' + encodeURIComponent('header=no') });
+		assert.strictEqual(await page.locator('.kzqf__header').count(), 0);
+		assert.strictEqual(await page.getAttribute('.kzqf', 'aria-label'), 'Qibla Finder');
+		await startLive(page);
 	},
 
 	async 'works when the page is not UTF-8'() {

@@ -3,7 +3,9 @@
  * Renders [qibla_finder] outside WordPress for the browser tests, using minimal stubs
  * for the WordPress functions the shortcode needs.
  *
- * Usage: php tests/render-shortcode.php [count]   (count = number of finders, default 1)
+ * Usage: php tests/render-shortcode.php [count] [query]
+ *   count: number of finders (default 1)
+ *   query: shortcode attributes as a URL query, e.g. 'title=Find+the+Qibla&header=no'
  *
  * @package KanzooGlobal\LiveQiblaFinder
  */
@@ -27,8 +29,26 @@ namespace {
 	function get_option( $name, $fallback = false ) {
 		return $fallback;
 	}
+	function _x( $text ) {
+		return $text;
+	}
 	function __( $text ) {
 		return $text;
+	}
+	function esc_html( $text ) {
+		return htmlspecialchars( (string) $text, ENT_QUOTES );
+	}
+	function esc_html__( $text ) {
+		return esc_html( $text );
+	}
+	function sanitize_text_field( $text ) {
+		return trim( wp_strip_all_tags( (string) $text ) );
+	}
+	function wp_strip_all_tags( $text ) {
+		return strip_tags( $text ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags
+	}
+	function shortcode_atts( $pairs, $atts ) {
+		return array_merge( $pairs, array_intersect_key( (array) $atts, $pairs ) );
 	}
 	function esc_html_e( $text ) {
 		echo htmlspecialchars( $text, ENT_QUOTES );
@@ -72,9 +92,12 @@ namespace {
 	require $dir . 'class-analytics.php';
 	require $dir . 'class-plugin.php';
 	require $dir . 'class-shortcode.php';
+	require $dir . 'class-block.php';
 
 	$count = max( 1, (int) ( $argv[1] ?? 1 ) );
+	$atts  = array();
+	parse_str( $argv[2] ?? '', $atts );
 	for ( $n = 0; $n < $count; $n++ ) {
-		echo \KanzooGlobal\LiveQiblaFinder\Shortcode::render(), "\n";
+		echo \KanzooGlobal\LiveQiblaFinder\Shortcode::render( $atts ), "\n";
 	}
 }
