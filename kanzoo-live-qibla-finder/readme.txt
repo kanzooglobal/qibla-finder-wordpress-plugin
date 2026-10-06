@@ -1,5 +1,5 @@
 === Live Qibla Finder ===
-Contributors: shariahboard
+Contributors: kanzooglobal
 Tags: qibla, compass, kaaba, direction, islamic
 Requires at least: 6.0
 Tested up to: 7.1
@@ -8,7 +8,7 @@ Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Live Qibla compass for the Shariah Board of America. Finds the direction of the Kaaba from the visitor's location using GPS and the phone's compass.
+Live Qibla compass by Kanzoo Global. Finds the direction of the Kaaba from the visitor's location using GPS and the phone's compass.
 
 == Description ==
 
@@ -29,14 +29,14 @@ Features:
 * Clear aligned state, calibration guidance, and a fallback when no compass is available.
 * Anonymous aggregate statistics for administrators.
 * Accessible: keyboard operable, screen-reader announcements, visible focus, reduced-motion support, and status is never shown by colour alone.
-* Styled to match the Shariah Board website.
+* Warm, neutral design that fits most themes. Every colour is a CSS custom property (`--kzqf-*`) you can override from your theme.
 
 Not included: prayer times, Hijri calendar, Quran, duas, maps, mosque finder or user accounts.
 
 == Installation ==
 
 1. Back up the site.
-2. In WordPress go to **Plugins › Add New › Upload Plugin**, choose `shariah-live-qibla-finder.zip`, then click **Install Now** and **Activate**.
+2. In WordPress go to **Plugins › Add New › Upload Plugin**, choose `kanzoo-live-qibla-finder.zip`, then click **Install Now** and **Activate**.
 3. Create a page (for example "Qibla Finder") and add the shortcode:
 
     [qibla_finder]
@@ -63,7 +63,7 @@ Only one finder is shown per page. CSS and JavaScript load only on pages that di
 
 The same page shows the statistics cards (last 30 days, last 7 days, all retained data), device and browser breakdowns, and a **Reset statistics** button.
 
-Developer filter: `slqf_heading_reference` sets whether each browser heading source reports magnetic or true north. The default is `array( 'ios' => 'magnetic', 'absolute' => 'magnetic' )`. Change it only if physical-device testing shows a platform already reports true north. Declination is added only to sources marked `magnetic`, so it is never applied twice.
+Developer filter: `kzqf_heading_reference` sets whether each browser heading source reports magnetic or true north. The default is `array( 'ios' => 'magnetic', 'absolute' => 'magnetic' )`. Change it only if physical-device testing shows a platform already reports true north. Declination is added only to sources marked `magnetic`, so it is never applied twice.
 
 == Privacy ==
 
@@ -72,7 +72,7 @@ Suggested privacy-policy text: "Our Qibla Finder uses your location only to calc
 * Location and compass readings are used only in the visitor's browser. They are never sent to this website and never stored.
 * No cookies, accounts, fingerprinting or visitor profiles.
 * Analytics: the browser sends only an event name (for example `tool_start`), at most once per event per page view. The server adds 1 to a daily counter. Stored columns: date, metric name and count. No IP address, user ID, user-agent string, coordinates or headings are stored. For "tool start" the server derives a coarse device type (mobile, tablet or desktop) and browser family from the request, counts those too, then discards the user agent.
-* The analytics endpoint (`POST /wp-json/slqf/v1/event`) is public by design. It accepts only a fixed list of six event names, rejects requests sent from other websites' pages, and caps each counter per day to limit abuse. It sets no cookies and needs no nonce, so it keeps working with page caching.
+* The analytics endpoint (`POST /wp-json/kzqf/v1/event`) is public by design. It accepts only a fixed list of six event names, rejects requests sent from other websites' pages, and caps each counter per day to limit abuse. It sets no cookies and needs no nonce, so it keeps working with page caching.
 * OpenStreetMap Nominatim (only if enabled): when a visitor types a place that is not in the built-in list and submits it, the visitor's browser sends the typed text to `nominatim.openstreetmap.org` (operated by the OpenStreetMap Foundation; see https://osmfoundation.org/wiki/Privacy_Policy). Requests are made only on submit (never while typing), at most one per 1.1 seconds, without cookies. Results are not cached or stored. Attribution "© OpenStreetMap contributors" is shown under the form. For high-traffic sites, review the Nominatim usage policy: https://operations.osmfoundation.org/policies/nominatim/
 * Uninstalling the plugin deletes its settings and statistics.
 
@@ -89,7 +89,7 @@ Suggested privacy-policy text: "Our Qibla Finder uses your location only to calc
 
 * Phone compasses are approximate and are affected by metal, magnets, cases and electronics. The plugin shows calibration guidance when readings are unstable, but it cannot calibrate the sensor and does not claim 100% accuracy.
 * The live compass assumes the phone is held flat. A hint appears when it is tilted more than 45°. Portrait use is recommended; screen rotation is compensated, but landscape behaviour should be confirmed on physical devices.
-* Heading conventions were implemented from browser documentation and verified in simulated tests only. They **must** be confirmed on physical iPhone and Android devices (see the checklist below). If a platform turns out to report true north, use the `slqf_heading_reference` filter rather than editing code.
+* Heading conventions were implemented from browser documentation and verified in simulated tests only. They **must** be confirmed on physical iPhone and Android devices (see the checklist below). If a platform turns out to report true north, use the `kzqf_heading_reference` filter rather than editing code.
 * The World Magnetic Model 2025 is valid from 2025.0 to 2030.0. Accuracy degrades slowly after 2030; update the coefficients in `assets/js/compass.js` when NOAA publishes WMM2030.
 * Very close to the Kaaba (under 1 km) a compass direction is not meaningful. The finder shows a note.
 * The built-in city list covers major cities. Smaller places need GPS, typed coordinates, or the optional Nominatim search.
@@ -113,7 +113,7 @@ Compass
 [ ] iPhone: Motion & Orientation prompt appears; Allow → live compass. Deny → fallback with true and magnetic bearings.
 [ ] Android: live compass starts without a prompt.
 [ ] **Direction check:** turn until "You are facing Qibla". The top of the phone must point to the known Qibla direction, and agree within a few degrees with the phone's compass app set to True North at the shown Qibla value.
-[ ] **Declination check (important):** in a high-declination area (for example the US West Coast or the Northeast), "facing Qibla" must agree with a true-north compass, not differ by about 10–15°. If it differs by the declination amount, report which platform; the fix is the `slqf_heading_reference` filter.
+[ ] **Declination check (important):** in a high-declination area (for example the US West Coast or the Northeast), "facing Qibla" must agree with a true-north compass, not differ by about 10–15°. If it differs by the declination amount, report which platform; the fix is the `kzqf_heading_reference` filter.
 [ ] Turn guidance: "Turn X° right" when the Qibla is clockwise, "Turn X° left" when counter-clockwise.
 [ ] Slow and fast rotation: dial moves smoothly; crossing north (359° → 0°) never spins the long way round.
 [ ] Alignment achieved and lost: message, green ring and (Android) short vibration; no flicker at the edge.
@@ -125,14 +125,14 @@ Compass
 [ ] Desktop/laptop (Chrome, Edge, Safari, Firefox): only the "Open on your mobile phone" message shows; no location prompt. A phone in browser responsive/device mode shows the normal finder.
 
 General
-[ ] Page looks native to shariahboard.org (fonts, colours, buttons); no theme CSS conflicts.
+[ ] Page looks native to the site (fonts, colours, buttons); no theme CSS conflicts.
 [ ] Keyboard only: all buttons and the form reachable, visible focus.
 [ ] Screen reader (VoiceOver or TalkBack): status changes are announced.
 [ ] OS "Reduce motion" on: no spinner animation; compass still updates.
 [ ] Elementor: works in a Shortcode widget, in the editor preview and on the live page.
 [ ] Only pages with the shortcode load `qibla-finder.css` / `qibla-finder.js` (check page source).
 [ ] Settings › Qibla Finder: counters increase after a test run; Reset statistics works; settings save and validate.
-[ ] No location data appears anywhere in WordPress admin or the database (`wp_slqf_stats` only has date, metric and count).
+[ ] No location data appears anywhere in WordPress admin or the database (`wp_kzqf_stats` only has date, metric and count).
 
 == Frequently Asked Questions ==
 

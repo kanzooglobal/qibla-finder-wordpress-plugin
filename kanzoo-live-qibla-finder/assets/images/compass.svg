@@ -1,0 +1,18 @@
+<svg class="kzqf-svg" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+	<circle class="kzqf-svg__face" cx="120" cy="120" r="108"/>
+	<g class="kzqf-svg__dial" transform="rotate(0 120 120)">
+		<circle class="kzqf-svg__ticks" cx="120" cy="120" r="101" pathLength="360" stroke-dasharray="0.5 4.5" stroke-dashoffset="0.25"/>
+		<circle class="kzqf-svg__ticks kzqf-svg__ticks--major" cx="120" cy="120" r="100" pathLength="360" stroke-dasharray="1.2 28.8" stroke-dashoffset="0.6"/>
+		<text class="kzqf-svg__cardinal kzqf-svg__cardinal--north" x="120" y="62">N</text>
+		<text class="kzqf-svg__cardinal" x="180" y="122">E</text>
+		<text class="kzqf-svg__cardinal" x="120" y="182">S</text>
+		<text class="kzqf-svg__cardinal" x="60" y="122">W</text>
+		<g class="kzqf-svg__qibla" transform="rotate(0 120 120)">
+			<line class="kzqf-svg__pointer" x1="120" y1="120" x2="120" y2="52"/>
+			<rect class="kzqf-svg__kaaba" x="109" y="26" width="22" height="22" rx="2"/>
+			<rect class="kzqf-svg__kaaba-band" x="109" y="31" width="22" height="3"/>
+		</g>
+	</g>
+	<polygon class="kzqf-svg__index" points="120,3 111,19 129,19"/>
+	<circle class="kzqf-svg__hub" cx="120" cy="120" r="6"/>
+</svg>

@@ -2,10 +2,10 @@
 /**
  * Plugin settings (WordPress Settings API).
  *
- * @package ShariahBoard\LiveQiblaFinder
+ * @package KanzooGlobal\LiveQiblaFinder
  */
 
-namespace ShariahBoard\LiveQiblaFinder;
+namespace KanzooGlobal\LiveQiblaFinder;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -14,9 +14,9 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Settings {
 
-	public const OPTION = 'slqf_settings';
-	public const GROUP  = 'slqf_settings_group';
-	public const PAGE   = 'slqf';
+	public const OPTION = 'kzqf_settings';
+	public const GROUP  = 'kzqf_settings_group';
+	public const PAGE   = 'kzqf';
 
 	/**
 	 * Hook registration.
@@ -68,24 +68,24 @@ final class Settings {
 			)
 		);
 
-		add_settings_section( 'slqf_main', __( 'Qibla settings', 'shariah-live-qibla-finder' ), '__return_false', self::PAGE );
-		add_settings_section( 'slqf_privacy', __( 'Location search and analytics', 'shariah-live-qibla-finder' ), '__return_false', self::PAGE );
+		add_settings_section( 'kzqf_main', __( 'Qibla settings', 'kanzoo-live-qibla-finder' ), '__return_false', self::PAGE );
+		add_settings_section( 'kzqf_privacy', __( 'Location search and analytics', 'kanzoo-live-qibla-finder' ), '__return_false', self::PAGE );
 
 		$fields = array(
-			'kaaba_lat'        => array( 'slqf_main', __( 'Kaaba latitude', 'shariah-live-qibla-finder' ), 'number', array( 'min' => -90, 'max' => 90, 'step' => '0.0001' ) ),
-			'kaaba_lng'        => array( 'slqf_main', __( 'Kaaba longitude', 'shariah-live-qibla-finder' ), 'number', array( 'min' => -180, 'max' => 180, 'step' => '0.0001' ) ),
-			'tolerance'        => array( 'slqf_main', __( 'Alignment tolerance (degrees)', 'shariah-live-qibla-finder' ), 'number', array( 'min' => 1, 'max' => 20, 'step' => '1' ) ),
-			'show_heading'     => array( 'slqf_main', __( 'Show current heading', 'shariah-live-qibla-finder' ), 'checkbox', array() ),
-			'show_bearing'     => array( 'slqf_main', __( 'Show Qibla bearing', 'shariah-live-qibla-finder' ), 'checkbox', array() ),
-			'show_calibration' => array( 'slqf_main', __( 'Show calibration guidance', 'shariah-live-qibla-finder' ), 'checkbox', array() ),
-			'nominatim'        => array( 'slqf_privacy', __( 'OpenStreetMap place search', 'shariah-live-qibla-finder' ), 'checkbox', array( 'desc' => __( 'When a typed place is not in the built-in city list, look it up with OpenStreetMap Nominatim. The typed text is sent from the visitor\'s browser to nominatim.openstreetmap.org. Off by default.', 'shariah-live-qibla-finder' ) ) ),
-			'analytics'        => array( 'slqf_privacy', __( 'Anonymous analytics', 'shariah-live-qibla-finder' ), 'checkbox', array( 'desc' => __( 'Daily aggregate counters only. No IP addresses, locations, headings or identifiers are stored.', 'shariah-live-qibla-finder' ) ) ),
-			'retention_days'   => array( 'slqf_privacy', __( 'Analytics retention (days)', 'shariah-live-qibla-finder' ), 'number', array( 'min' => 7, 'max' => 730, 'step' => '1' ) ),
+			'kaaba_lat'        => array( 'kzqf_main', __( 'Kaaba latitude', 'kanzoo-live-qibla-finder' ), 'number', array( 'min' => -90, 'max' => 90, 'step' => '0.0001' ) ),
+			'kaaba_lng'        => array( 'kzqf_main', __( 'Kaaba longitude', 'kanzoo-live-qibla-finder' ), 'number', array( 'min' => -180, 'max' => 180, 'step' => '0.0001' ) ),
+			'tolerance'        => array( 'kzqf_main', __( 'Alignment tolerance (degrees)', 'kanzoo-live-qibla-finder' ), 'number', array( 'min' => 1, 'max' => 20, 'step' => '1' ) ),
+			'show_heading'     => array( 'kzqf_main', __( 'Show current heading', 'kanzoo-live-qibla-finder' ), 'checkbox', array() ),
+			'show_bearing'     => array( 'kzqf_main', __( 'Show Qibla bearing', 'kanzoo-live-qibla-finder' ), 'checkbox', array() ),
+			'show_calibration' => array( 'kzqf_main', __( 'Show calibration guidance', 'kanzoo-live-qibla-finder' ), 'checkbox', array() ),
+			'nominatim'        => array( 'kzqf_privacy', __( 'OpenStreetMap place search', 'kanzoo-live-qibla-finder' ), 'checkbox', array( 'desc' => __( 'When a typed place is not in the built-in city list, look it up with OpenStreetMap Nominatim. The typed text is sent from the visitor\'s browser to nominatim.openstreetmap.org. Off by default.', 'kanzoo-live-qibla-finder' ) ) ),
+			'analytics'        => array( 'kzqf_privacy', __( 'Anonymous analytics', 'kanzoo-live-qibla-finder' ), 'checkbox', array( 'desc' => __( 'Daily aggregate counters only. No IP addresses, locations, headings or identifiers are stored.', 'kanzoo-live-qibla-finder' ) ) ),
+			'retention_days'   => array( 'kzqf_privacy', __( 'Analytics retention (days)', 'kanzoo-live-qibla-finder' ), 'number', array( 'min' => 7, 'max' => 730, 'step' => '1' ) ),
 		);
 
 		foreach ( $fields as $key => $field ) {
 			add_settings_field(
-				'slqf_' . $key,
+				'kzqf_' . $key,
 				$field[1],
 				array( self::class, 'render_field' ),
 				self::PAGE,
@@ -95,7 +95,7 @@ final class Settings {
 					array(
 						'key'       => $key,
 						'type'      => $field[2],
-						'label_for' => 'slqf_' . $key,
+						'label_for' => 'kzqf_' . $key,
 					)
 				)
 			);
@@ -111,7 +111,7 @@ final class Settings {
 		$settings = self::get();
 		$key      = (string) $args['key'];
 		$name     = self::OPTION . '[' . $key . ']';
-		$id       = 'slqf_' . $key;
+		$id       = 'kzqf_' . $key;
 
 		if ( 'checkbox' === $args['type'] ) {
 			printf(
@@ -156,7 +156,7 @@ final class Settings {
 		foreach ( $floats as $key => $range ) {
 			$value = isset( $input[ $key ] ) ? filter_var( wp_unslash( $input[ $key ] ), FILTER_VALIDATE_FLOAT ) : false;
 			if ( false === $value || $value < $range[0] || $value > $range[1] ) {
-				add_settings_error( self::OPTION, 'slqf_' . $key, __( 'Kaaba coordinates must be valid latitude/longitude values. The previous value was kept.', 'shariah-live-qibla-finder' ) );
+				add_settings_error( self::OPTION, 'kzqf_' . $key, __( 'Kaaba coordinates must be valid latitude/longitude values. The previous value was kept.', 'kanzoo-live-qibla-finder' ) );
 				$value = $current[ $key ];
 			}
 			$clean[ $key ] = round( (float) $value, 6 );

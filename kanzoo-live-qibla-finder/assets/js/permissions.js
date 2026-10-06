@@ -6,7 +6,7 @@
 (function (root) {
 	'use strict';
 
-	var SLQF = root.SLQF = root.SLQF || {};
+	var KZQF = root.KZQF = root.KZQF || {};
 
 	/** True when the browser requires an explicit motion/orientation permission (iOS 13+). */
 	function orientationNeedsPermission() {
@@ -57,7 +57,7 @@
 		}
 	}
 
-	SLQF.permissions = {
+	KZQF.permissions = {
 		orientationNeedsPermission: orientationNeedsPermission,
 		requestOrientation: requestOrientation,
 		geolocationState: geolocationState

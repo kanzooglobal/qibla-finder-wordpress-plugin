@@ -2,10 +2,10 @@
 /**
  * Plugin bootstrap.
  *
- * @package ShariahBoard\LiveQiblaFinder
+ * @package KanzooGlobal\LiveQiblaFinder
  */
 
-namespace ShariahBoard\LiveQiblaFinder;
+namespace KanzooGlobal\LiveQiblaFinder;
 
 defined( 'ABSPATH' ) || exit;
 

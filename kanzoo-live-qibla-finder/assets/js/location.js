@@ -8,7 +8,7 @@
 (function (root) {
 	'use strict';
 
-	var SLQF = root.SLQF = root.SLQF || {};
+	var KZQF = root.KZQF = root.KZQF || {};
 
 	/* ------------------------------------------------------------------ */
 	/* GPS                                                                 */
@@ -311,7 +311,7 @@
 		return result;
 	}
 
-	SLQF.location = {
+	KZQF.location = {
 		getPosition: getPosition,
 		findCity: findCity,
 		parseCoordinates: parseCoordinates,

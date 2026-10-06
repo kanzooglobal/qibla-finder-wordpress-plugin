@@ -7,11 +7,11 @@
 (function (root) {
 	'use strict';
 
-	var SLQF = root.SLQF = root.SLQF || {};
+	var KZQF = root.KZQF = root.KZQF || {};
 
 	/** Whole degrees in [0, 359]. */
 	function deg(value) {
-		return Math.round(SLQF.compass.normalize(value)) % 360;
+		return Math.round(KZQF.compass.normalize(value)) % 360;
 	}
 
 	function UI(el, config) {
@@ -27,12 +27,12 @@
 			'aligned', 'guidance', 'bearing', 'heading', 'row-bearing', 'row-heading', 'hint', 'warning', 'fallback',
 			'fallback-reason', 'fallback-true', 'fallback-magnetic', 'calibration', 'location', 'error-text'
 		].forEach(function (name) {
-			self.refs[name] = el.querySelector('[data-slqf="' + name + '"]');
+			self.refs[name] = el.querySelector('[data-kzqf="' + name + '"]');
 		});
-		this.panels = Array.prototype.slice.call(el.querySelectorAll('[data-slqf-panel]'));
-		this.enableButton = el.querySelector('[data-slqf-action="enable-compass"]');
-		this.dial = el.querySelector('.slqf-svg__dial');
-		this.qibla = el.querySelector('.slqf-svg__qibla');
+		this.panels = Array.prototype.slice.call(el.querySelectorAll('[data-kzqf-panel]'));
+		this.enableButton = el.querySelector('[data-kzqf-action="enable-compass"]');
+		this.dial = el.querySelector('.kzqf-svg__dial');
+		this.qibla = el.querySelector('.kzqf-svg__qibla');
 		this.announceTimer = null;
 	}
 
@@ -75,7 +75,7 @@
 
 	UI.prototype.showPanel = function (name) {
 		this.panels.forEach(function (panel) {
-			var visible = panel.getAttribute('data-slqf-panel') === name;
+			var visible = panel.getAttribute('data-kzqf-panel') === name;
 			if (panel.hidden === visible) {
 				panel.hidden = !visible;
 			}
@@ -197,7 +197,7 @@
 
 	/** The badge keeps its space at all times (CSS visibility), so the compass never shifts. */
 	UI.prototype.setAligned = function (aligned) {
-		this.el.classList.toggle('slqf--aligned', aligned);
+		this.el.classList.toggle('kzqf--aligned', aligned);
 	};
 
 	UI.prototype.setWarning = function (text) {
@@ -233,11 +233,11 @@
 	};
 
 	UI.prototype.focusAction = function (action) {
-		var button = this.el.querySelector('[data-slqf-action="' + action + '"]:not([hidden])');
+		var button = this.el.querySelector('[data-kzqf-action="' + action + '"]:not([hidden])');
 		if (button && button.offsetParent !== null) {
 			button.focus();
 		}
 	};
 
-	SLQF.UI = UI;
+	KZQF.UI = UI;
 }(window));

@@ -7,14 +7,14 @@
 (function (root) {
 	'use strict';
 
-	var SLQF = root.SLQF;
-	if (!SLQF || !SLQF.compass || !SLQF.location || !SLQF.permissions || !SLQF.UI) {
+	var KZQF = root.KZQF;
+	if (!KZQF || !KZQF.compass || !KZQF.location || !KZQF.permissions || !KZQF.UI) {
 		return;
 	}
 
-	var C = SLQF.compass;
-	var L = SLQF.location;
-	var P = SLQF.permissions;
+	var C = KZQF.compass;
+	var L = KZQF.location;
+	var P = KZQF.permissions;
 	var doc = root.document;
 	var reducedMotion = typeof root.matchMedia === 'function' ? root.matchMedia('(prefers-reduced-motion: reduce)') : null;
 
@@ -57,7 +57,7 @@
 		this.el = el;
 		this.cfg = cfg;
 		this.desktop = false;
-		this.ui = new SLQF.UI(el, cfg);
+		this.ui = new KZQF.UI(el, cfg);
 		this.state = 'idle';
 		this.run = 0;
 		this.loc = null;
@@ -103,11 +103,11 @@
 			if (self.desktop) {
 				return;
 			}
-			var button = e.target.closest ? e.target.closest('[data-slqf-action]') : null;
+			var button = e.target.closest ? e.target.closest('[data-kzqf-action]') : null;
 			if (!button || !self.el.contains(button)) {
 				return;
 			}
-			var action = button.getAttribute('data-slqf-action');
+			var action = button.getAttribute('data-kzqf-action');
 			if (action === 'start') {
 				self.start();
 			} else if (action === 'restart') {
@@ -127,7 +127,7 @@
 				e.preventDefault();
 				return;
 			}
-			if (e.target && e.target.getAttribute('data-slqf') === 'manual-form') {
+			if (e.target && e.target.getAttribute('data-kzqf') === 'manual-form') {
 				e.preventDefault();
 				self.submitManual();
 			}
@@ -166,7 +166,7 @@
 		this.el.removeEventListener('submit', this.onSubmit);
 		doc.removeEventListener('visibilitychange', this.onVisibility);
 		root.removeEventListener('pagehide', this.onPageHide);
-		this.el.removeAttribute('data-slqf-ready');
+		this.el.removeAttribute('data-kzqf-ready');
 	};
 
 	/* ---------------------------------------------------------------- */
@@ -542,15 +542,15 @@
 	/* ---------------------------------------------------------------- */
 
 	function init(scope) {
-		var nodes = (scope || doc).querySelectorAll('.slqf[data-slqf-config]:not([data-slqf-ready])');
+		var nodes = (scope || doc).querySelectorAll('.kzqf[data-kzqf-config]:not([data-kzqf-ready])');
 		Array.prototype.forEach.call(nodes, function (node) {
 			var cfg;
 			try {
-				cfg = JSON.parse(node.getAttribute('data-slqf-config') || '');
+				cfg = JSON.parse(node.getAttribute('data-kzqf-config') || '');
 			} catch (e) {
 				cfg = null;
 			}
-			node.setAttribute('data-slqf-ready', '1');
+			node.setAttribute('data-kzqf-ready', '1');
 			if (!cfg || !cfg.kaaba || !cfg.i18n) {
 				return;
 			}

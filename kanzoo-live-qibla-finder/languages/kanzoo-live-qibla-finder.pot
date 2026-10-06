@@ -12,7 +12,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: \n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"X-Domain: shariah-live-qibla-finder\n"
+"X-Domain: kanzoo-live-qibla-finder\n"
 
 #. Plugin Name of the plugin
 msgid "Live Qibla Finder"

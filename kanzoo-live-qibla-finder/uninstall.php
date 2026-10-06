@@ -2,7 +2,7 @@
 /**
  * Uninstall: remove settings, statistics table and scheduled events.
  *
- * @package ShariahBoard\LiveQiblaFinder
+ * @package KanzooGlobal\LiveQiblaFinder
  */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
@@ -10,24 +10,25 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 /**
  * Remove plugin data for the current site.
  */
-function slqf_uninstall_site(): void {
+function kzqf_uninstall_site(): void {
 	global $wpdb;
 
-	delete_option( 'slqf_settings' );
-	delete_option( 'slqf_db_version' );
-	wp_clear_scheduled_hook( 'slqf_prune_analytics' );
+	delete_option( 'kzqf_settings' );
+	delete_option( 'kzqf_db_version' );
+	delete_option( 'kzqf_legacy_migrated' );
+	wp_clear_scheduled_hook( 'kzqf_prune_analytics' );
 
-	$table = $wpdb->prefix . 'slqf_stats';
+	$table = $wpdb->prefix . 'kzqf_stats';
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.SchemaChange
 	$wpdb->query( "DROP TABLE IF EXISTS {$table}" );
 }
 
 if ( is_multisite() ) {
-	foreach ( get_sites( array( 'fields' => 'ids', 'number' => 0 ) ) as $slqf_site_id ) {
-		switch_to_blog( (int) $slqf_site_id );
-		slqf_uninstall_site();
+	foreach ( get_sites( array( 'fields' => 'ids', 'number' => 0 ) ) as $kzqf_site_id ) {
+		switch_to_blog( (int) $kzqf_site_id );
+		kzqf_uninstall_site();
 		restore_current_blog();
 	}
 } else {
-	slqf_uninstall_site();
+	kzqf_uninstall_site();
 }

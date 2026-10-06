@@ -5,10 +5,10 @@
  * Stores daily counters only: (day, metric) => count. No IP address, user ID,
  * coordinates, headings, user agent string or any per-visitor record is stored.
  *
- * @package ShariahBoard\LiveQiblaFinder
+ * @package KanzooGlobal\LiveQiblaFinder
  */
 
-namespace ShariahBoard\LiveQiblaFinder;
+namespace KanzooGlobal\LiveQiblaFinder;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -18,9 +18,12 @@ defined( 'ABSPATH' ) || exit;
 final class Analytics {
 
 	public const DB_VERSION     = '1';
-	public const DB_OPTION      = 'slqf_db_version';
-	public const CRON_HOOK      = 'slqf_prune_analytics';
-	public const REST_NAMESPACE = 'slqf/v1';
+	public const DB_OPTION      = 'kzqf_db_version';
+	public const CRON_HOOK      = 'kzqf_prune_analytics';
+	public const REST_NAMESPACE = 'kzqf/v1';
+
+	/** Set once the 1.0.x (slqf_) settings and statistics have been imported. */
+	public const MIGRATED_OPTION = 'kzqf_legacy_migrated';
 
 	/** Upper bound per metric per day, limits counter inflation by scripted abuse. */
 	public const DAILY_CAP = 50000;
@@ -44,7 +47,7 @@ final class Analytics {
 	 */
 	public static function table(): string {
 		global $wpdb;
-		return $wpdb->prefix . 'slqf_stats';
+		return $wpdb->prefix . 'kzqf_stats';
 	}
 
 	/**
@@ -91,11 +94,42 @@ final class Analytics {
 			) {$charset};"
 		);
 
-		update_option( self::DB_OPTION, self::DB_VERSION, false );
+		// Autoloaded: maybe_install() reads it on every request.
+		update_option( self::DB_OPTION, self::DB_VERSION, true );
+
+		self::migrate_legacy();
 
 		if ( ! wp_next_scheduled( self::CRON_HOOK ) ) {
 			wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', self::CRON_HOOK );
 		}
+	}
+
+	/**
+	 * One-time import from the 1.0.x release (plugin folder "shariah-live-qibla-finder",
+	 * slqf_ prefix). Data is copied, not moved, so deleting the old plugin afterwards
+	 * (its uninstaller drops its own option and table) never touches this plugin's data.
+	 */
+	private static function migrate_legacy(): void {
+		global $wpdb;
+
+		if ( get_option( self::MIGRATED_OPTION ) ) {
+			return;
+		}
+
+		$legacy_settings = get_option( 'slqf_settings' );
+		if ( is_array( $legacy_settings ) && false === get_option( Settings::OPTION ) ) {
+			add_option( Settings::OPTION, array_intersect_key( $legacy_settings, Settings::defaults() ) );
+		}
+
+		$legacy_table = $wpdb->prefix . 'slqf_stats';
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $legacy_table ) ) ) === $legacy_table ) {
+			$table = self::table();
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$wpdb->query( "INSERT IGNORE INTO {$table} (day, metric, count) SELECT day, metric, count FROM {$legacy_table}" );
+		}
+
+		update_option( self::MIGRATED_OPTION, 1, false );
 	}
 
 	/**

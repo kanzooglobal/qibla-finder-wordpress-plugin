@@ -10,7 +10,7 @@
 (function (root) {
 	'use strict';
 
-	var SLQF = root.SLQF = root.SLQF || {};
+	var KZQF = root.KZQF = root.KZQF || {};
 	var D2R = Math.PI / 180;
 	var R2D = 180 / Math.PI;
 
@@ -351,7 +351,7 @@
 		return Math.sqrt(sx * sx + sy * sy) / s.length < 0.5;
 	};
 
-	SLQF.compass = {
+	KZQF.compass = {
 		normalize: normalize,
 		diff: diff,
 		smooth: smooth,

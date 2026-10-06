@@ -1,0 +1,642 @@
+/**
+ * Live Qibla Finder by Kanzoo Global
+ * Warm neutral default theme (brown primary #4a3c2f, 16px cards, 44px controls).
+ * Override any --kzqf-* custom property in your theme to restyle the finder.
+ * Everything is scoped under .kzqf to avoid theme conflicts.
+ */
+
+.kzqf {
+	--kzqf-primary: #4a3c2f;
+	--kzqf-primary-dark: #382e24;
+	--kzqf-on-primary: #fff;
+	--kzqf-accent: #179fd3;
+	--kzqf-bg: #faf8f4;
+	--kzqf-surface: #fff;
+	--kzqf-surface-2: #f5efe7;
+	--kzqf-border: #e7ded2;
+	--kzqf-border-strong: #d8ccbb;
+	--kzqf-text: #2b2723;
+	--kzqf-text-secondary: #574c40;
+	--kzqf-text-muted: #6b5d4f;
+	--kzqf-success: #2f6b46;
+	--kzqf-success-bg: #e7f1ea;
+	--kzqf-warning: #8a5a1a;
+	--kzqf-warning-bg: #f7eeda;
+	--kzqf-info: #3a5a74;
+	--kzqf-info-bg: #eaf0f5;
+	--kzqf-error: #9b2c2c;
+	--kzqf-error-bg: #f6e7e7;
+	--kzqf-kaaba: #1f1a16;
+	--kzqf-gold: #c9a227;
+	--kzqf-radius-sm: 8px;
+	--kzqf-radius: 12px;
+	--kzqf-radius-lg: 16px;
+	--kzqf-shadow: 0 6px 20px rgba(43, 39, 35, 0.08);
+	--kzqf-ring: 0 0 0 3px rgba(74, 60, 47, 0.28);
+	--kzqf-control-h: 44px;
+	--kzqf-dur: 200ms;
+	--kzqf-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 520px;
+	margin: 0 auto;
+	color: var(--kzqf-text);
+	font-family: inherit;
+	font-size: 15px;
+	line-height: 1.55;
+	text-align: center;
+}
+
+.kzqf *,
+.kzqf *::before,
+.kzqf *::after {
+	box-sizing: inherit;
+}
+
+.kzqf [hidden] {
+	display: none !important;
+}
+
+.kzqf__card {
+	background: var(--kzqf-bg);
+	border: 1px solid var(--kzqf-border);
+	border-radius: var(--kzqf-radius-lg);
+	box-shadow: var(--kzqf-shadow);
+	padding: 24px 16px;
+}
+
+.kzqf__header {
+	margin-bottom: 16px;
+}
+
+.kzqf .kzqf__title {
+	margin: 0 0 4px;
+	padding: 0;
+	color: var(--kzqf-primary);
+	font-family: inherit;
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.kzqf .kzqf__lead {
+	margin: 0;
+	color: var(--kzqf-text-secondary);
+}
+
+.kzqf p {
+	margin: 0 0 12px;
+}
+
+.kzqf__panel > :last-child {
+	margin-bottom: 0;
+}
+
+/* Buttons */
+
+.kzqf .kzqf-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: var(--kzqf-control-h);
+	min-width: 44px;
+	margin: 0;
+	padding: 0 18px;
+	border: 1px solid var(--kzqf-border-strong);
+	border-radius: var(--kzqf-radius-sm);
+	background: var(--kzqf-surface);
+	color: var(--kzqf-primary-dark);
+	box-shadow: none;
+	font-family: inherit;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.2;
+	letter-spacing: 0;
+	text-decoration: none;
+	text-transform: none;
+	white-space: normal;
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+	transition: background-color var(--kzqf-dur) var(--kzqf-ease), border-color var(--kzqf-dur) var(--kzqf-ease), color var(--kzqf-dur) var(--kzqf-ease);
+}
+
+.kzqf .kzqf-btn:hover {
+	background: var(--kzqf-surface-2);
+	color: var(--kzqf-primary-dark);
+}
+
+.kzqf .kzqf-btn--primary {
+	background: var(--kzqf-primary);
+	border-color: var(--kzqf-primary);
+	color: var(--kzqf-on-primary);
+}
+
+.kzqf .kzqf-btn--primary:hover {
+	background: var(--kzqf-primary-dark);
+	border-color: var(--kzqf-primary-dark);
+	color: var(--kzqf-on-primary);
+}
+
+.kzqf .kzqf-btn--large {
+	width: 100%;
+	max-width: 320px;
+	min-height: 52px;
+	font-size: 17px;
+}
+
+.kzqf .kzqf-btn:disabled {
+	opacity: 0.6;
+	cursor: wait;
+}
+
+.kzqf .kzqf-btn:focus-visible,
+.kzqf .kzqf__input:focus-visible,
+.kzqf summary:focus-visible,
+.kzqf a:focus-visible {
+	outline: 2px solid transparent;
+	box-shadow: var(--kzqf-ring);
+}
+
+.kzqf__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+/* Text */
+
+.kzqf .kzqf__note,
+.kzqf .kzqf__help,
+.kzqf .kzqf__location,
+.kzqf .kzqf__attribution {
+	color: var(--kzqf-text-muted);
+	font-size: 13px;
+}
+
+.kzqf .kzqf__note {
+	margin: 16px 0 0;
+}
+
+.kzqf .kzqf__attribution {
+	margin: 12px 0 0;
+}
+
+.kzqf .kzqf__attribution a {
+	color: var(--kzqf-primary);
+	text-decoration: underline;
+}
+
+.kzqf .kzqf__alert {
+	padding: 10px 12px;
+	border-radius: var(--kzqf-radius-sm);
+	background: var(--kzqf-info-bg);
+	color: var(--kzqf-info);
+	text-align: start;
+}
+
+.kzqf .kzqf__warning {
+	padding: 8px 12px;
+	border-radius: var(--kzqf-radius-sm);
+	background: var(--kzqf-warning-bg);
+	color: var(--kzqf-warning);
+	font-size: 14px;
+}
+
+.kzqf-sr-only {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Desktop / laptop: mobile-use message */
+
+.kzqf[data-state="desktop"] .kzqf__lead {
+	display: none;
+}
+
+.kzqf__panel--desktop {
+	padding: 8px 0 4px;
+}
+
+.kzqf__device-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 64px;
+	height: 64px;
+	margin-bottom: 12px;
+	border: 1px solid var(--kzqf-border);
+	border-radius: 50%;
+	background: var(--kzqf-surface-2);
+}
+
+.kzqf__device-icon svg {
+	width: 30px;
+	height: 30px;
+	fill: none;
+	stroke: var(--kzqf-primary);
+	stroke-width: 1.6;
+	stroke-linecap: round;
+}
+
+.kzqf .kzqf__desktop-title {
+	margin: 0 0 8px;
+	padding: 0;
+	color: var(--kzqf-primary);
+	font-family: inherit;
+	font-size: 18px;
+	font-weight: 700;
+	line-height: 1.3;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.kzqf .kzqf__desktop-text {
+	max-width: 400px;
+	margin: 0 auto 16px;
+	color: var(--kzqf-text-secondary);
+}
+
+.kzqf .kzqf__desktop-cta {
+	display: inline-block;
+	margin: 0;
+	padding: 10px 16px;
+	border: 1px solid var(--kzqf-border);
+	border-radius: var(--kzqf-radius-sm);
+	background: var(--kzqf-surface);
+	color: var(--kzqf-primary-dark);
+	font-weight: 600;
+}
+
+/* Busy */
+
+.kzqf__panel--busy {
+	padding: 24px 0;
+}
+
+.kzqf__spinner {
+	display: inline-block;
+	width: 32px;
+	height: 32px;
+	margin-bottom: 12px;
+	border: 3px solid var(--kzqf-border);
+	border-top-color: var(--kzqf-primary);
+	border-radius: 50%;
+	animation: kzqf-spin 0.9s linear infinite;
+}
+
+@keyframes kzqf-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.kzqf .kzqf__busy-text {
+	color: var(--kzqf-text-secondary);
+}
+
+/* Manual location form */
+
+.kzqf__form {
+	text-align: start;
+}
+
+.kzqf .kzqf__label {
+	display: block;
+	margin-bottom: 6px;
+	color: var(--kzqf-text);
+	font-weight: 600;
+}
+
+.kzqf .kzqf__input {
+	display: block;
+	width: 100%;
+	min-height: var(--kzqf-control-h);
+	margin: 0 0 6px;
+	padding: 8px 12px;
+	border: 1px solid var(--kzqf-border-strong);
+	border-radius: var(--kzqf-radius-sm);
+	background: var(--kzqf-surface);
+	color: var(--kzqf-text);
+	box-shadow: none;
+	font-family: inherit;
+	font-size: 16px; /* prevents iOS zoom on focus */
+	line-height: 1.3;
+}
+
+.kzqf .kzqf__input[aria-invalid="true"] {
+	border-color: var(--kzqf-error);
+}
+
+.kzqf .kzqf__field-error {
+	margin: 0 0 8px;
+	color: var(--kzqf-error);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.kzqf .kzqf__field-error::before {
+	content: "! ";
+}
+
+.kzqf__form .kzqf__actions {
+	justify-content: flex-start;
+}
+
+/* Result */
+
+/*
+ * The badge always occupies its space in the live view and is only made visible
+ * when aligned, so the compass below it never moves up or down.
+ */
+.kzqf .kzqf__aligned {
+	visibility: hidden;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 12px;
+	padding: 8px 16px;
+	border-radius: 999px;
+	background: var(--kzqf-success-bg);
+	color: var(--kzqf-success);
+	font-weight: 700;
+}
+
+.kzqf.kzqf--aligned .kzqf__aligned {
+	visibility: visible;
+}
+
+.kzqf:not([data-state="live"]) .kzqf__aligned {
+	display: none;
+}
+
+.kzqf__check {
+	font-size: 18px;
+	line-height: 1;
+}
+
+.kzqf__compass {
+	width: min(78vw, 300px);
+	margin: 0 auto 12px;
+}
+
+.kzqf-svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+/*
+ * Rotation is set by JavaScript as an SVG transform attribute, rotate(angle 120 120),
+ * i.e. around the exact centre of the 240x240 viewBox. CSS transform-origin and
+ * transform-box also apply to that attribute, so theme rules such as
+ * "svg * { transform-origin: center; transform-box: fill-box }" would move the pivot
+ * and make the dial orbit. Pin the SVG defaults, and block theme transitions and
+ * transforms that would otherwise fight the JavaScript-driven rotation.
+ */
+.kzqf .kzqf-svg,
+.kzqf .kzqf-svg * {
+	transform-origin: 0 0 !important;
+	transform-box: view-box !important;
+	translate: none !important;
+	rotate: none !important;
+	scale: none !important;
+	animation: none !important;
+	transition-property: stroke, stroke-width, fill !important;
+}
+
+.kzqf .kzqf-svg {
+	transform: none !important;
+}
+
+.kzqf-svg__face {
+	fill: var(--kzqf-surface);
+	stroke: var(--kzqf-border-strong);
+	stroke-width: 2;
+	transition: stroke var(--kzqf-dur) var(--kzqf-ease);
+}
+
+.kzqf-svg__ticks {
+	fill: none;
+	stroke: var(--kzqf-border-strong);
+	stroke-width: 6;
+}
+
+.kzqf-svg__ticks--major {
+	stroke: var(--kzqf-text-muted);
+	stroke-width: 10;
+}
+
+.kzqf-svg__cardinal {
+	fill: var(--kzqf-text-muted);
+	font-family: inherit;
+	font-size: 16px;
+	font-weight: 700;
+	text-anchor: middle;
+	dominant-baseline: central;
+}
+
+.kzqf-svg__cardinal--north {
+	fill: var(--kzqf-error);
+}
+
+.kzqf-svg__pointer {
+	stroke: var(--kzqf-primary);
+	stroke-width: 4;
+	stroke-linecap: round;
+}
+
+.kzqf-svg__kaaba {
+	fill: var(--kzqf-kaaba);
+}
+
+.kzqf-svg__kaaba-band {
+	fill: var(--kzqf-gold);
+}
+
+.kzqf-svg__index {
+	fill: var(--kzqf-primary);
+}
+
+.kzqf-svg__hub {
+	fill: var(--kzqf-primary);
+}
+
+/* Without a live heading the dial is a static north-up view: no "phone direction" marker. */
+.kzqf[data-state="fallback"] .kzqf-svg__index,
+.kzqf[data-state="permission"] .kzqf-svg__index {
+	display: none;
+}
+
+.kzqf--aligned .kzqf-svg__face {
+	stroke: var(--kzqf-success);
+	stroke-width: 6;
+}
+
+.kzqf--aligned .kzqf-svg__index,
+.kzqf--aligned .kzqf-svg__pointer {
+	fill: var(--kzqf-success);
+	stroke: var(--kzqf-success);
+}
+
+.kzqf--aligned .kzqf-svg__index {
+	stroke: none;
+}
+
+.kzqf .kzqf__guidance {
+	margin: 0 0 8px;
+	color: var(--kzqf-primary);
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1.25;
+}
+
+.kzqf__readouts {
+	display: flex;
+	justify-content: center;
+	gap: 12px;
+	margin: 0 0 12px;
+	padding: 0;
+}
+
+.kzqf__readout {
+	min-width: 112px;
+	padding: 8px 12px;
+	border: 1px solid var(--kzqf-border);
+	border-radius: var(--kzqf-radius);
+	background: var(--kzqf-surface);
+}
+
+.kzqf__readout dt {
+	margin: 0;
+	color: var(--kzqf-text-muted);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.kzqf__readout dd {
+	margin: 0;
+	color: var(--kzqf-text);
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.2;
+	font-variant-numeric: tabular-nums;
+}
+
+.kzqf .kzqf__hint {
+	color: var(--kzqf-text-secondary);
+}
+
+.kzqf__fallback {
+	margin: 0 0 12px;
+	padding: 12px 14px;
+	border: 1px solid var(--kzqf-border);
+	border-radius: var(--kzqf-radius);
+	background: var(--kzqf-surface);
+	text-align: start;
+}
+
+.kzqf .kzqf__steps {
+	margin: 8px 0 0;
+	padding-inline-start: 20px;
+	color: var(--kzqf-text-secondary);
+	font-size: 14px;
+}
+
+.kzqf__steps li {
+	margin: 0 0 4px;
+}
+
+.kzqf__calibration {
+	margin: 0 0 12px;
+	padding: 10px 14px;
+	border: 1px solid var(--kzqf-border);
+	border-radius: var(--kzqf-radius);
+	background: var(--kzqf-surface-2);
+	text-align: start;
+	font-size: 14px;
+}
+
+.kzqf__calibration summary {
+	min-height: 24px;
+	color: var(--kzqf-primary);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.kzqf__calibration ul {
+	margin: 8px 0;
+	padding-inline-start: 20px;
+}
+
+.kzqf__calibration li {
+	margin: 0 0 4px;
+}
+
+.kzqf__calibration p {
+	margin: 0;
+	color: var(--kzqf-text-muted);
+}
+
+/* Larger screens */
+
+@media (min-width: 600px) {
+	.kzqf__card {
+		padding: 32px 28px;
+	}
+
+	.kzqf .kzqf__title {
+		font-size: 26px;
+	}
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+	.kzqf *,
+	.kzqf *::before,
+	.kzqf *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+
+	.kzqf__spinner {
+		animation: none;
+		border-top-color: var(--kzqf-border);
+	}
+}
+
+/* Windows high contrast */
+
+@media (forced-colors: active) {
+	.kzqf .kzqf-btn {
+		border: 1px solid ButtonText;
+	}
+
+	.kzqf-svg__kaaba,
+	.kzqf-svg__index,
+	.kzqf-svg__hub {
+		fill: CanvasText;
+	}
+
+	.kzqf-svg__pointer {
+		stroke: CanvasText;
+	}
+}
