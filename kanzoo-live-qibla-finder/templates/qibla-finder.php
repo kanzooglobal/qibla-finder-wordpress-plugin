@@ -32,11 +32,15 @@ defined( 'ABSPATH' ) || exit;
 			<h3 class="kzqf__desktop-title"><?php esc_html_e( 'Open on your mobile phone', 'kanzoo-live-qibla-finder' ); ?></h3>
 			<p class="kzqf__desktop-text"><?php esc_html_e( 'For the best Qibla experience, please open this Qibla Finder on your mobile phone. Your phone\'s compass and location sensors are required to accurately determine the direction of the Qibla.', 'kanzoo-live-qibla-finder' ); ?></p>
 			<p class="kzqf__desktop-cta"><?php esc_html_e( 'Please open this page on your mobile device.', 'kanzoo-live-qibla-finder' ); ?></p>
+			<div class="kzqf__actions">
+				<button type="button" class="kzqf-btn kzqf-btn--secondary" data-kzqf-action="desktop-manual"><?php esc_html_e( 'Calculate the direction for a city instead', 'kanzoo-live-qibla-finder' ); ?></button>
+			</div>
 		</div>
 
 		<div class="kzqf__panel kzqf__panel--busy" data-kzqf-panel="busy" hidden>
 			<span class="kzqf__spinner" aria-hidden="true"></span>
 			<p class="kzqf__busy-text" data-kzqf="busy-text"></p>
+			<button type="button" class="kzqf-btn kzqf-btn--secondary" data-kzqf-action="manual" hidden><?php esc_html_e( 'Enter a city instead', 'kanzoo-live-qibla-finder' ); ?></button>
 		</div>
 
 		<div class="kzqf__panel kzqf__panel--manual" data-kzqf-panel="manual" hidden>

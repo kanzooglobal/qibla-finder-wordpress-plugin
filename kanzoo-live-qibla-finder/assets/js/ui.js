@@ -31,6 +31,7 @@
 		});
 		this.panels = Array.prototype.slice.call(el.querySelectorAll('[data-kzqf-panel]'));
 		this.enableButton = el.querySelector('[data-kzqf-action="enable-compass"]');
+		this.skipButton = el.querySelector('[data-kzqf-action="manual"]');
 		this.dial = el.querySelector('.kzqf-svg__dial');
 		this.qibla = el.querySelector('.kzqf-svg__qibla');
 		this.announceTimer = null;
@@ -86,6 +87,11 @@
 		this.showPanel('busy');
 		this.setText(this.refs['busy-text'], text);
 		this.announce(text);
+	};
+
+	/** "Enter a city instead" while GPS is slow to answer. */
+	UI.prototype.showSkip = function (visible) {
+		this.toggle(this.skipButton, visible);
 	};
 
 	UI.prototype.fillCities = function (labels) {

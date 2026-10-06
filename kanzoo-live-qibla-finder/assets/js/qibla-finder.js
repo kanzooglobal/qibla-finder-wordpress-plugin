@@ -26,6 +26,9 @@
 		unsupported: 'errUnsupported'
 	};
 
+	/** Offer "Enter a city instead" if GPS has not answered after this long. */
+	var SKIP_GPS_AFTER_MS = 5000;
+
 	/**
 	 * Desktop/laptop detection. Anything that looks like a phone or tablet keeps the
 	 * normal Qibla Finder; only clearly non-mobile browsers get the "open on your phone" message.
@@ -73,7 +76,7 @@
 		this.orientation = null;
 		this.orientationResult = null;
 		this.searching = false;
-		this.resumeOnVisible = false;
+		this.paused = false;
 		this.frame = this.frame.bind(this);
 		this.sensor = new C.Sensor({
 			onReading: this.onReading.bind(this),
@@ -90,6 +93,7 @@
 	Finder.prototype.setState = function (state) {
 		this.state = state;
 		this.ui.setState(state);
+		this.ui.showSkip(false);
 	};
 
 	/* ---------------------------------------------------------------- */
@@ -100,19 +104,23 @@
 		var self = this;
 
 		this.onClick = function (e) {
-			if (self.desktop) {
-				return;
-			}
 			var button = e.target.closest ? e.target.closest('[data-kzqf-action]') : null;
 			if (!button || !self.el.contains(button)) {
 				return;
 			}
 			var action = button.getAttribute('data-kzqf-action');
+			if (self.desktop && (action === 'start' || action === 'enable-compass')) {
+				// Desktop never requests location or sensor access.
+				return;
+			}
 			if (action === 'start') {
 				self.start();
 			} else if (action === 'restart') {
 				self.restart();
-			} else if (action === 'change-location') {
+			} else if (action === 'change-location' || action === 'manual' || action === 'desktop-manual') {
+				if (action === 'desktop-manual') {
+					self.track('tool_start');
+				}
 				self.stopCompass();
 				self.run++;
 				self.showManual('');
@@ -123,10 +131,6 @@
 		};
 
 		this.onSubmit = function (e) {
-			if (self.desktop) {
-				e.preventDefault();
-				return;
-			}
 			if (e.target && e.target.getAttribute('data-kzqf') === 'manual-form') {
 				e.preventDefault();
 				self.submitManual();
@@ -135,28 +139,30 @@
 
 		this.onVisibility = function () {
 			if (doc.hidden) {
-				if (self.state === 'live') {
-					self.resumeOnVisible = true;
-					self.sensor.stop();
-					self.stopLoop();
-				}
-			} else if (self.resumeOnVisible) {
-				self.resumeOnVisible = false;
-				if (self.state === 'live') {
-					self.sensor.start();
-					self.startLoop();
-				}
+				self.pause();
+			} else {
+				self.resume();
 			}
 		};
 
+		// Leaving the page may only freeze it in the back/forward cache, so pause instead of
+		// stopping: the compass then resumes when the page is shown again. Browsers differ in
+		// whether visibilitychange or pagehide fires first; pause() and resume() allow either order.
 		this.onPageHide = function () {
-			self.stopCompass();
+			self.pause();
+		};
+
+		this.onPageShow = function (e) {
+			if (e.persisted && !doc.hidden) {
+				self.resume();
+			}
 		};
 
 		this.el.addEventListener('click', this.onClick);
 		this.el.addEventListener('submit', this.onSubmit);
 		doc.addEventListener('visibilitychange', this.onVisibility);
 		root.addEventListener('pagehide', this.onPageHide);
+		root.addEventListener('pageshow', this.onPageShow);
 	};
 
 	/** Remove every listener (used when the element leaves the page, e.g. in the Elementor editor). */
@@ -166,6 +172,7 @@
 		this.el.removeEventListener('submit', this.onSubmit);
 		doc.removeEventListener('visibilitychange', this.onVisibility);
 		root.removeEventListener('pagehide', this.onPageHide);
+		root.removeEventListener('pageshow', this.onPageShow);
 		this.el.removeAttribute('data-kzqf-ready');
 	};
 
@@ -207,6 +214,12 @@
 		this.setState('location');
 		this.ui.busy(this.t('locating'));
 
+		root.setTimeout(function () {
+			if (run === self.run && self.state === 'location') {
+				self.ui.showSkip(true);
+			}
+		}, SKIP_GPS_AFTER_MS);
+
 		P.geolocationState().then(function (state) {
 			if (run === self.run && self.state === 'location' && state === 'prompt') {
 				self.ui.busy(self.t('locatingPrompt'));
@@ -228,9 +241,13 @@
 		});
 	};
 
-	/** Desktop/laptop: show only the mobile-use message; no location or sensor access is ever requested. */
+	/**
+	 * Desktop/laptop: show the mobile-use message, with a city calculator as a secondary option.
+	 * No location or sensor access is ever requested.
+	 */
 	Finder.prototype.showDesktop = function () {
 		this.desktop = true;
+		this.el.classList.add('kzqf--desktop');
 		this.run++;
 		this.setState('desktop');
 		this.ui.showPanel('desktop');
@@ -239,6 +256,11 @@
 	Finder.prototype.restart = function () {
 		this.stopCompass();
 		this.run++;
+		if (this.desktop) {
+			this.showDesktop();
+			this.ui.focusAction('desktop-manual');
+			return;
+		}
 		this.setState('idle');
 		this.ui.showPanel('idle');
 		this.ui.focusAction('start');
@@ -260,7 +282,9 @@
 			return;
 		}
 
-		this.requestOrientation(false);
+		if (!this.desktop) {
+			this.requestOrientation(false);
+		}
 
 		var found = L.parseCoordinates(value) || L.findCity(value);
 		if (found) {
@@ -337,6 +361,10 @@
 		var run = this.run;
 
 		if (this.bearing === null) {
+			return;
+		}
+		if (this.desktop) {
+			this.showFallback(this.t('desktopFallback'));
 			return;
 		}
 		if (!C.Sensor.isSupported()) {
@@ -446,6 +474,31 @@
 		}
 	};
 
+	/** Stop the sensor and rendering while the page is hidden or cached; resume() restarts them. */
+	Finder.prototype.pause = function () {
+		if (!this.paused && this.sensor.isRunning()) {
+			this.paused = true;
+			this.sensor.stop();
+			this.stopLoop();
+		}
+	};
+
+	Finder.prototype.resume = function () {
+		if (!this.paused) {
+			return;
+		}
+		this.paused = false;
+		if (this.state === 'live' || this.state === 'permission') {
+			// Wait for a fresh reading instead of animating from the stale heading.
+			this.target = null;
+			this.display = null;
+			this.sensor.start();
+			if (this.state === 'live') {
+				this.startLoop();
+			}
+		}
+	};
+
 	Finder.prototype.stopLoop = function () {
 		if (this.raf !== null) {
 			root.cancelAnimationFrame(this.raf);
@@ -506,7 +559,7 @@
 	Finder.prototype.stopCompass = function () {
 		this.sensor.stop();
 		this.stopLoop();
-		this.resumeOnVisible = false;
+		this.paused = false;
 		this.target = null;
 		this.display = null;
 		if (this.aligned) {

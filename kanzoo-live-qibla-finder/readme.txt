@@ -4,7 +4,7 @@ Tags: qibla, compass, kaaba, direction, islamic
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,7 +22,8 @@ Live Qibla Finder does one thing: it shows visitors the direction of the Kaaba.
 
 Features:
 
-* GPS first, with a built-in list of 322 cities (mostly US and Canada, plus major world cities) as a manual fallback. Visitors can also type coordinates such as `40.71, -74.01`.
+* GPS first, with a built-in list of 322 cities (mostly US and Canada, plus major world cities) as a manual fallback. It understands common names and abbreviations ("NYC", "LA", "Mecca", "Portland, Oregon", "London, England"). Visitors can also type coordinates such as `40.71, -74.01` or `40.71N 74.01W`.
+* If GPS is slow, an "Enter a city instead" button appears after 5 seconds.
 * Optional OpenStreetMap Nominatim lookup for places not in the list. Disabled by default.
 * Live compass on iPhone (Safari, Chrome) and Android (Chrome, Samsung Internet, Firefox).
 * Magnetic declination correction using the World Magnetic Model 2025, calculated in the browser. Phone compasses point to magnetic north; the Qibla bearing is measured from true north. In parts of the US the difference is more than 15°.
@@ -36,7 +37,7 @@ Not included: prayer times, Hijri calendar, Quran, duas, maps, mosque finder or 
 == Installation ==
 
 1. Back up the site.
-2. In WordPress go to **Plugins › Add New › Upload Plugin**, choose `kanzoo-live-qibla-finder.zip`, then click **Install Now** and **Activate**.
+2. In WordPress go to **Plugins › Add New › Upload Plugin**, choose the plugin zip (`kanzoo-live-qibla-finder-1.1.0.zip`), then click **Install Now** and **Activate**.
 3. Create a page (for example "Qibla Finder") and add the shortcode:
 
     [qibla_finder]
@@ -48,7 +49,11 @@ Not included: prayer times, Hijri calendar, Quran, duas, maps, mosque finder or 
 4. Optional: review **Settings › Qibla Finder**.
 5. Publish, then test on a real phone. The site must use **HTTPS**: browsers only allow location and compass access on secure pages.
 
-Only one finder is shown per page. CSS and JavaScript load only on pages that display the shortcode.
+CSS and JavaScript load only on pages that display the shortcode.
+
+= Upgrading from 1.0.x =
+
+Versions 1.0.0–1.0.2 were installed in the folder `shariah-live-qibla-finder`. Version 1.1.0 is installed as a separate plugin (`kanzoo-live-qibla-finder`); on first run it copies the old settings and statistics. Install and activate 1.1.0, then deactivate and delete the old copy (a notice reminds you while both are active). The `[qibla_finder]` shortcode is unchanged, so pages need no edits. If you used the `slqf_heading_reference` filter, rename it to `kzqf_heading_reference`.
 
 == Configuration ==
 
@@ -81,7 +86,7 @@ Suggested privacy-policy text: "Our Qibla Finder uses your location only to calc
 * iPhone, Safari and Chrome (iOS 13+): live compass via `webkitCompassHeading`. iOS asks for "Motion & Orientation Access" when the visitor taps Find My Qibla. If iOS rejects that first request, an **Enable live compass** button appears for a second tap.
 * Android, Chrome, Samsung Internet and Edge: live compass via `deviceorientationabsolute`.
 * Android, Firefox: live compass via absolute `deviceorientation` where the device provides it.
-* Desktop and laptop browsers: an "Open on your mobile phone" message is shown instead of the finder, and no location or sensor permission is requested. Phones and tablets (including iPads and Android "Desktop site" mode) get the normal finder.
+* Desktop and laptop browsers: an "Open on your mobile phone" message is shown, with a **Calculate the direction for a city instead** button that gives the Qibla bearing and compass instructions. No location or sensor permission is ever requested on desktop. Phones and tablets (including iPads and Android "Desktop site" mode) get the normal finder.
 * Phones or tablets without a working compass: the Qibla bearing is shown with instructions (fallback). The finder waits 3 seconds for compass readings before showing the fallback.
 * Location and compass need HTTPS (or `localhost`).
 
@@ -90,7 +95,7 @@ Suggested privacy-policy text: "Our Qibla Finder uses your location only to calc
 * Phone compasses are approximate and are affected by metal, magnets, cases and electronics. The plugin shows calibration guidance when readings are unstable, but it cannot calibrate the sensor and does not claim 100% accuracy.
 * The live compass assumes the phone is held flat. A hint appears when it is tilted more than 45°. Portrait use is recommended; screen rotation is compensated, but landscape behaviour should be confirmed on physical devices.
 * Heading conventions were implemented from browser documentation and verified in simulated tests only. They **must** be confirmed on physical iPhone and Android devices (see the checklist below). If a platform turns out to report true north, use the `kzqf_heading_reference` filter rather than editing code.
-* The World Magnetic Model 2025 is valid from 2025.0 to 2030.0. Accuracy degrades slowly after 2030; update the coefficients in `assets/js/compass.js` when NOAA publishes WMM2030.
+* The World Magnetic Model 2025 is valid from 2025.0 to 2030.0. Accuracy degrades slowly after 2030; update the coefficients in `assets/js/compass.js` when NOAA publishes WMM2030. From 2030 the plugin shows an admin notice as a reminder.
 * Very close to the Kaaba (under 1 km) a compass direction is not meaningful. The finder shows a note.
 * The built-in city list covers major cities. Smaller places need GPS, typed coordinates, or the optional Nominatim search.
 * Statistics are counts per page view, not unique people.
@@ -106,7 +111,8 @@ Location
 [ ] Allow → correct Qibla bearing (US: roughly 20–60°; New York ≈ 58°, Chicago ≈ 49°, Los Angeles ≈ 24°).
 [ ] Deny → manual city form with an explanation; "Try GPS again" works after re-enabling location in browser settings.
 [ ] Location services off / airplane mode → timeout or unavailable message → manual form.
-[ ] Manual: "Chicago", "chicago, il", "London, ON", "40.71, -74.01" give results; an unknown place shows an error.
+[ ] Slow GPS (indoors): "Enter a city instead" appears after about 5 seconds and opens the manual form.
+[ ] Manual: "Chicago", "chicago, il", "London, ON", "NYC", "Portland, Oregon", "40.71, -74.01" give results; an unknown place shows an error.
 [ ] Nominatim enabled: unknown place resolves; attribution visible; fast repeated submits don't send more than 1 request per second (browser dev tools › Network).
 
 Compass
@@ -121,8 +127,9 @@ Compass
 [ ] Landscape: rotate the phone → heading still correct, or the portrait hint shows. Record the result per device.
 [ ] Near a laptop or magnet → "readings look unstable" hint and calibration tips open.
 [ ] Switch tabs or lock the screen, then return → compass resumes; no duplicated listeners (heading isn't jittery).
+[ ] Tap a link away from the live compass, then press Back → compass resumes (not frozen).
 [ ] Refresh the page → returns to the start screen; no prompts until tap.
-[ ] Desktop/laptop (Chrome, Edge, Safari, Firefox): only the "Open on your mobile phone" message shows; no location prompt. A phone in browser responsive/device mode shows the normal finder.
+[ ] Desktop/laptop (Chrome, Edge, Safari, Firefox): the "Open on your mobile phone" message shows; no location prompt. "Calculate the direction for a city instead" gives the bearing for a typed city. A phone in browser responsive/device mode shows the normal finder.
 
 General
 [ ] Page looks native to the site (fonts, colours, buttons); no theme CSS conflicts.
@@ -136,8 +143,11 @@ General
 
 == Frequently Asked Questions ==
 
-= Why does the live compass not start on my computer? =
-Most computers have no compass sensor. The finder shows the Qibla bearing with instructions instead.
+= Why does my computer ask me to open the page on a phone? =
+Computers have no compass sensor, so the live compass only works on phones and tablets. On a computer, use **Calculate the direction for a city instead** to get the Qibla bearing for use with a compass.
+
+= Can I put the finder on more than one page, or twice on one page? =
+Yes. Each `[qibla_finder]` shortcode renders its own independent finder.
 
 = The compass seems wrong. =
 Move away from metal and electronics, remove magnetic cases, hold the phone flat and move it in a figure-8 a few times. Confirm with a second compass or a known Qibla direction.
@@ -146,6 +156,18 @@ Move away from metal and electronics, remove magnetic cases, hold the phone flat
 Magnetic north and true north differ by the local magnetic declination. Use the magnetic number with a magnetic compass, or set your compass app to True North and use the Qibla bearing.
 
 == Changelog ==
+
+= 1.1.0 =
+* Rebranded as a Kanzoo Global product. New plugin folder and text domain `kanzoo-live-qibla-finder`; settings and statistics from 1.0.x are copied automatically. See "Upgrading from 1.0.x".
+* Fix: after leaving the page and pressing Back, the live compass resumed instead of staying frozen on the old heading.
+* Fix: the finder no longer stops working if a server or optimization plugin serves its JavaScript with a non-UTF-8 character set.
+* Fix: the finder is no longer replaced by an HTML comment when another plugin or the theme renders the page content earlier in the same request. Multiple finders per page are now allowed.
+* New: desktop visitors can calculate the Qibla direction for a city.
+* New: "Enter a city instead" while GPS is slow; GPS now gives up after 20 seconds instead of 35.
+* Improved city search: common names and abbreviations (NYC, LA, Mecca, Medina, Bombay…), full state and country names ("Portland, Oregon", "London, England"), whole-word matching (so "Windsor, CA" no longer finds Windsor, Ontario), and larger cities first for ambiguous names.
+* Improved coordinate input: N/S/E/W letters and decimal commas ("40,71 -74,01"). A lone "40,71" is no longer read as 40°, 71°.
+* Clearer message when motion access is denied on iPhone.
+* One less database query per page load.
 
 = 1.0.2 =
 * New: on desktop and laptop computers the finder shows an "Open on your mobile phone" message instead of the compass, and never requests location or sensor permissions. Detection runs in the browser (safe with page caching); phones and tablets, including iPads and Android "Desktop site" mode, keep the normal Qibla Finder.
@@ -157,6 +179,9 @@ Magnetic north and true north differ by the local magnetic declination. Use the 
 * Initial release: GPS and manual location, local Qibla calculation, live compass for iOS and Android, WMM2025 declination correction, fallback and calibration guidance, admin settings, anonymous aggregate analytics, shortcode with Elementor support.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Installs as a new plugin folder (kanzoo-live-qibla-finder) and copies your settings and statistics. Delete the old 1.0.x copy afterwards.
 
 = 1.0.2 =
 Desktop and laptop visitors now see an "Open on your mobile phone" message.

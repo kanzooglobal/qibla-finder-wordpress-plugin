@@ -32,8 +32,8 @@
 			}
 
 			var attempts = [
-				{ enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 },
-				{ enableHighAccuracy: false, timeout: 20000, maximumAge: 300000 }
+				{ enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 },
+				{ enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 }
 			];
 
 			function attempt(index) {
@@ -98,16 +98,16 @@
 		['Laredo, TX, USA', 27.5306, -99.4803], ['Lubbock, TX, USA', 33.5779, -101.8552], ['Madison, WI, USA', 43.0731, -89.4012],
 		['Gilbert, AZ, USA', 33.3528, -111.7890], ['Reno, NV, USA', 39.5296, -119.8138], ['Glendale, AZ, USA', 33.5387, -112.1860],
 		['Boise, ID, USA', 43.6150, -116.2023], ['Richmond, VA, USA', 37.5407, -77.4360], ['Spokane, WA, USA', 47.6588, -117.4260],
-		['Des Moines, IA, USA', 41.5868, -93.6250], ['Birmingham, AL, USA', 33.5186, -86.8104], ['Rochester, NY, USA', 43.1566, -77.6088],
+		['Des Moines, IA, USA', 41.5868, -93.6250], ['Birmingham, UK', 52.4862, -1.8904], ['Rochester, NY, USA', 43.1566, -77.6088],
 		['Salt Lake City, UT, USA', 40.7608, -111.8910], ['Baton Rouge, LA, USA', 30.4515, -91.1871], ['Grand Rapids, MI, USA', 42.9634, -85.6681],
 		['Little Rock, AR, USA', 34.7465, -92.2896], ['Knoxville, TN, USA', 35.9606, -83.9207], ['Providence, RI, USA', 41.8240, -71.4128],
 		['Hartford, CT, USA', 41.7658, -72.6734], ['Jackson, MS, USA', 32.2988, -90.1848], ['Columbia, SC, USA', 34.0007, -81.0348],
 		['Charleston, SC, USA', 32.7765, -79.9311], ['Savannah, GA, USA', 32.0809, -81.0912], ['Dearborn, MI, USA', 42.3223, -83.1763],
 		['Paterson, NJ, USA', 40.9168, -74.1718], ['Albany, NY, USA', 42.6526, -73.7562], ['Syracuse, NY, USA', 43.0481, -76.1474],
 		['Allentown, PA, USA', 40.6023, -75.4714], ['Harrisburg, PA, USA', 40.2732, -76.8867], ['Worcester, MA, USA', 42.2626, -71.8023],
-		['Springfield, MA, USA', 42.1015, -72.5898], ['Portland, ME, USA', 43.6591, -70.2568], ['Burlington, VT, USA', 44.4759, -73.2121],
-		['Manchester, NH, USA', 42.9956, -71.4548], ['Wilmington, DE, USA', 39.7391, -75.5398], ['Norfolk, VA, USA', 36.8508, -76.2859],
-		['Alexandria, VA, USA', 38.8048, -77.0469], ['Silver Spring, MD, USA', 38.9907, -77.0261], ['Akron, OH, USA', 41.0814, -81.5190],
+		['Springfield, MO, USA', 37.2090, -93.2923], ['Portland, ME, USA', 43.6591, -70.2568], ['Burlington, VT, USA', 44.4759, -73.2121],
+		['Manchester, UK', 53.4808, -2.2426], ['Wilmington, NC, USA', 34.2104, -77.8868], ['Norfolk, VA, USA', 36.8508, -76.2859],
+		['Alexandria, Egypt', 31.2001, 29.9187], ['Silver Spring, MD, USA', 38.9907, -77.0261], ['Akron, OH, USA', 41.0814, -81.5190],
 		['Dayton, OH, USA', 39.7589, -84.1916], ['Ann Arbor, MI, USA', 42.2808, -83.7430], ['Lansing, MI, USA', 42.7325, -84.5555],
 		['Green Bay, WI, USA', 44.5133, -88.0133], ['St. Paul, MN, USA', 44.9537, -93.0900], ['Rochester, MN, USA', 44.0121, -92.4802],
 		['Fargo, ND, USA', 46.8772, -96.7898], ['Sioux Falls, SD, USA', 43.5446, -96.7311], ['Bismarck, ND, USA', 46.8083, -100.7837],
@@ -126,13 +126,13 @@
 		['Hilo, HI, USA', 19.7241, -155.0868], ['Santa Ana, CA, USA', 33.7455, -117.8677], ['Fremont, CA, USA', 37.5485, -121.9886],
 		['Santa Clara, CA, USA', 37.3541, -121.9552], ['San Bernardino, CA, USA', 34.1083, -117.2898], ['Modesto, CA, USA', 37.6391, -120.9969],
 		['Santa Barbara, CA, USA', 34.4208, -119.6982], ['Topeka, KS, USA', 39.0473, -95.6752], ['Overland Park, KS, USA', 38.9822, -94.6708],
-		['Springfield, MO, USA', 37.2090, -93.2923], ['Columbia, MO, USA', 38.9517, -92.3341], ['Iowa City, IA, USA', 41.6611, -91.5302],
+		['Springfield, MA, USA', 42.1015, -72.5898], ['Columbia, MO, USA', 38.9517, -92.3341], ['Iowa City, IA, USA', 41.6611, -91.5302],
 		['Cedar Rapids, IA, USA', 41.9779, -91.6656], ['Charleston, WV, USA', 38.3498, -81.6326], ['Morgantown, WV, USA', 39.6295, -79.9559],
 		['Trenton, NJ, USA', 40.2206, -74.7597], ['New Haven, CT, USA', 41.3083, -72.9279], ['Stamford, CT, USA', 41.0534, -73.5387],
 		['Yonkers, NY, USA', 40.9312, -73.8988], ['Brooklyn, NY, USA', 40.6782, -73.9442], ['Bronx, NY, USA', 40.8448, -73.8648],
 		['Queens, NY, USA', 40.7282, -73.7949], ['Annapolis, MD, USA', 38.9784, -76.4922], ['Augusta, GA, USA', 33.4735, -82.0105],
 		['Macon, GA, USA', 32.8407, -83.6324], ['Asheville, NC, USA', 35.5951, -82.5515], ['Greenville, SC, USA', 34.8526, -82.3940],
-		['Wilmington, NC, USA', 34.2104, -77.8868], ['Dover, DE, USA', 39.1582, -75.5244], ['Concord, NH, USA', 43.2081, -71.5376],
+		['Wilmington, DE, USA', 39.7391, -75.5398], ['Dover, DE, USA', 39.1582, -75.5244], ['Concord, NH, USA', 43.2081, -71.5376],
 		['Carson City, NV, USA', 39.1638, -119.7674], ['Helena, MT, USA', 46.5891, -112.0391], ['San Juan, Puerto Rico', 18.4655, -66.1057],
 		['Toronto, ON, Canada', 43.6532, -79.3832], ['Montreal, QC, Canada', 45.5019, -73.5674], ['Vancouver, BC, Canada', 49.2827, -123.1207],
 		['Calgary, AB, Canada', 51.0447, -114.0719], ['Edmonton, AB, Canada', 53.5461, -113.4938], ['Ottawa, ON, Canada', 45.4215, -75.6972],
@@ -140,8 +140,8 @@
 		['Halifax, NS, Canada', 44.6488, -63.5752], ['Hamilton, ON, Canada', 43.2557, -79.8711], ['Windsor, ON, Canada', 42.3149, -83.0364],
 		['Saskatoon, SK, Canada', 52.1332, -106.6700], ['Regina, SK, Canada', 50.4452, -104.6189], ['Mexico City, Mexico', 19.4326, -99.1332],
 		['Guadalajara, Mexico', 20.6597, -103.3496], ['Monterrey, Mexico', 25.6866, -100.3161], ['Tijuana, Mexico', 32.5149, -117.0382],
-		['London, UK', 51.5074, -0.1278], ['London, ON, Canada', 42.9849, -81.2453], ['Birmingham, UK', 52.4862, -1.8904],
-		['Manchester, UK', 53.4808, -2.2426], ['Glasgow, UK', 55.8642, -4.2518], ['Dublin, Ireland', 53.3498, -6.2603],
+		['London, UK', 51.5074, -0.1278], ['London, ON, Canada', 42.9849, -81.2453], ['Birmingham, AL, USA', 33.5186, -86.8104],
+		['Manchester, NH, USA', 42.9956, -71.4548], ['Glasgow, UK', 55.8642, -4.2518], ['Dublin, Ireland', 53.3498, -6.2603],
 		['Paris, France', 48.8566, 2.3522], ['Berlin, Germany', 52.5200, 13.4050], ['Madrid, Spain', 40.4168, -3.7038],
 		['Rome, Italy', 41.9028, 12.4964], ['Amsterdam, Netherlands', 52.3676, 4.9041], ['Brussels, Belgium', 50.8503, 4.3517],
 		['Vienna, Austria', 48.2082, 16.3738], ['Zurich, Switzerland', 47.3769, 8.5417], ['Stockholm, Sweden', 59.3293, 18.0686],
@@ -154,7 +154,7 @@
 		['Kuwait City, Kuwait', 29.3759, 47.9774], ['Manama, Bahrain', 26.2285, 50.5860], ['Muscat, Oman', 23.5880, 58.3829],
 		['Amman, Jordan', 31.9454, 35.9284], ['Jerusalem', 31.7683, 35.2137], ['Beirut, Lebanon', 33.8938, 35.5018],
 		['Damascus, Syria', 33.5138, 36.2765], ['Baghdad, Iraq', 33.3152, 44.3661], ['Tehran, Iran', 35.6892, 51.3890],
-		['Cairo, Egypt', 30.0444, 31.2357], ['Alexandria, Egypt', 31.2001, 29.9187], ['Khartoum, Sudan', 15.5007, 32.5599],
+		['Cairo, Egypt', 30.0444, 31.2357], ['Alexandria, VA, USA', 38.8048, -77.0469], ['Khartoum, Sudan', 15.5007, 32.5599],
 		['Casablanca, Morocco', 33.5731, -7.5898], ['Rabat, Morocco', 34.0209, -6.8416], ['Algiers, Algeria', 36.7538, 3.0588],
 		['Tunis, Tunisia', 36.8065, 10.1815], ['Tripoli, Libya', 32.8872, 13.1913], ['Lagos, Nigeria', 6.5244, 3.3792],
 		['Abuja, Nigeria', 9.0765, 7.3986], ['Kano, Nigeria', 12.0022, 8.5920], ['Accra, Ghana', 5.6037, -0.1870],
@@ -179,26 +179,90 @@
 		['Kingston, Jamaica', 17.9714, -76.7936]
 	];
 
-	/** Lowercase, strip accents and punctuation, collapse spaces. */
+	/** Lowercase, strip accents and punctuation, collapse spaces ("D.C." -> "dc", "Sao Paulo" with accents -> "sao paulo"). */
 	function normalizeText(text) {
 		var s = String(text || '').toLowerCase();
 		if (s.normalize) {
-			s = s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+			// Combining diacritical marks, escaped so the file stays plain ASCII.
+			s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 		}
-		return s.replace(/[.,;:()'"]/g, ' ').replace(/\s+/g, ' ').trim();
+		return s.replace(/\./g, '').replace(/[,;:()'"\-]/g, ' ').replace(/\s+/g, ' ').trim();
+	}
+
+	/** Other names for listed cities, applied to the start of the query: alias -> city name in CITIES (normalized). */
+	var CITY_ALIASES = {
+		'nyc': 'new york', 'new york city': 'new york', 'manhattan': 'new york', 'la': 'los angeles', 'sf': 'san francisco',
+		'philly': 'philadelphia', 'vegas': 'las vegas', 'saint': 'st', 'ft': 'fort', 'mecca': 'makkah', 'makka': 'makkah',
+		'medina': 'madinah', 'madina': 'madinah', 'al madinah': 'madinah', 'new delhi': 'delhi', 'bombay': 'mumbai',
+		'calcutta': 'kolkata', 'madras': 'chennai', 'bangalore': 'bengaluru', 'kiev': 'kyiv', 'jiddah': 'jeddah',
+		'al quds': 'jerusalem', 'sao paolo': 'sao paulo'
+	};
+
+	/**
+	 * Region and country names typed after the city -> the abbreviation used in CITIES labels.
+	 * Multi-word names are matched before shorter ones.
+	 */
+	var REGION_ALIASES = {
+		'alabama': 'al', 'alaska': 'ak', 'arizona': 'az', 'arkansas': 'ar', 'california': 'ca', 'colorado': 'co', 'connecticut': 'ct',
+		'delaware': 'de', 'district of columbia': 'dc', 'florida': 'fl', 'georgia': 'ga', 'hawaii': 'hi', 'idaho': 'id', 'illinois': 'il',
+		'indiana': 'in', 'iowa': 'ia', 'kansas': 'ks', 'kentucky': 'ky', 'louisiana': 'la', 'maine': 'me', 'maryland': 'md',
+		'massachusetts': 'ma', 'michigan': 'mi', 'minnesota': 'mn', 'mississippi': 'ms', 'missouri': 'mo', 'montana': 'mt',
+		'nebraska': 'ne', 'nevada': 'nv', 'new hampshire': 'nh', 'new jersey': 'nj', 'new mexico': 'nm', 'new york': 'ny',
+		'north carolina': 'nc', 'north dakota': 'nd', 'ohio': 'oh', 'oklahoma': 'ok', 'oregon': 'or', 'pennsylvania': 'pa',
+		'rhode island': 'ri', 'south carolina': 'sc', 'south dakota': 'sd', 'tennessee': 'tn', 'texas': 'tx', 'utah': 'ut',
+		'vermont': 'vt', 'virginia': 'va', 'washington': 'wa', 'west virginia': 'wv', 'wisconsin': 'wi', 'wyoming': 'wy',
+		'ontario': 'on', 'quebec': 'qc', 'british columbia': 'bc', 'alberta': 'ab', 'manitoba': 'mb', 'saskatchewan': 'sk',
+		'nova scotia': 'ns', 'united states of america': 'usa', 'united states': 'usa', 'america': 'usa', 'us': 'usa',
+		'united kingdom': 'uk', 'great britain': 'uk', 'britain': 'uk', 'england': 'uk', 'scotland': 'uk', 'wales': 'uk', 'gb': 'uk',
+		'united arab emirates': 'uae', 'emirates': 'uae', 'ksa': 'saudi arabia', 'turkiye': 'turkey', 'holland': 'netherlands'
+	};
+	var REGION_KEYS = Object.keys(REGION_ALIASES).sort(function (a, b) { return b.length - a.length; });
+
+	/** Replace region names in the text after the city with label abbreviations; drop postal codes. */
+	function regionTokens(text) {
+		var s = ' ' + text + ' ';
+		REGION_KEYS.forEach(function (key) {
+			s = s.split(' ' + key + ' ').join(' ' + REGION_ALIASES[key] + ' ');
+		});
+		return s.trim().split(' ').filter(function (token) {
+			return token && !/^\d+$/.test(token);
+		});
+	}
+
+	/** Apply CITY_ALIASES to the start of a normalized query. */
+	function expandAlias(q) {
+		var keys = Object.keys(CITY_ALIASES).sort(function (a, b) { return b.length - a.length; });
+		for (var i = 0; i < keys.length; i++) {
+			if (q === keys[i] || q.indexOf(keys[i] + ' ') === 0) {
+				return CITY_ALIASES[keys[i]] + q.slice(keys[i].length);
+			}
+		}
+		return q;
 	}
 
 	var index = null;
 
 	function buildIndex() {
 		index = CITIES.map(function (row) {
-			return { label: row[0], lat: row[1], lng: row[2], full: normalizeText(row[0]), city: normalizeText(row[0].split(',')[0]) };
+			var full = normalizeText(row[0]);
+			return { label: row[0], lat: row[1], lng: row[2], full: full, tokens: full.split(' '), city: normalizeText(row[0].split(',')[0]) };
 		});
 	}
 
-	/** Find a city in the built-in list. Returns {lat, lng, label} or null. */
+	/** Every token in `tail` is a whole word of the city's label ("windsor ca" must not match "windsor on canada"). */
+	function tailMatches(c, tail) {
+		var tokens = regionTokens(tail);
+		return tokens.length > 0 && tokens.every(function (token) {
+			return c.tokens.indexOf(token) !== -1;
+		});
+	}
+
+	/**
+	 * Find a city in the built-in list. Returns {lat, lng, label} or null.
+	 * CITIES is ordered so that the larger city wins when a bare name is ambiguous.
+	 */
 	function findCity(query) {
-		var q = normalizeText(query);
+		var q = expandAlias(normalizeText(query));
 		if (!q) {
 			return null;
 		}
@@ -208,8 +272,9 @@
 		var tests = [
 			function (c) { return c.full === q; },
 			function (c) { return c.city === q; },
-			function (c) { return c.full.indexOf(q) === 0; },
-			function (c) { return q.indexOf(c.city + ' ') === 0 && c.full.indexOf(q.slice(c.city.length + 1).split(' ')[0]) !== -1; }
+			function (c) { return q.indexOf(c.city + ' ') === 0 && tailMatches(c, q.slice(c.city.length + 1)); },
+			// Unfinished names ("chic"); three letters minimum so "la" or "me" never pick an arbitrary city.
+			function (c) { return q.length >= 3 && c.full.indexOf(q) === 0; }
 		];
 		for (var t = 0; t < tests.length; t++) {
 			for (var i = 0; i < index.length; i++) {
@@ -221,14 +286,40 @@
 		return null;
 	}
 
-	/** Parse "lat, lng" typed by the user. Returns {lat, lng, label} or null. */
+	/**
+	 * Parse coordinates typed by the user. Returns {lat, lng, label} or null.
+	 *
+	 * Accepts "40.71, -74.01", "40.71 -74.01", "40.71N 74.01W" (degree signs are ignored), and decimal
+	 * commas separated by a space or semicolon ("40,71 -74,01", "40,71; -74,01"). A bare "40,71" is
+	 * rejected: it is most likely one number written with a decimal comma, not two coordinates.
+	 */
 	function parseCoordinates(text) {
-		var m = String(text || '').trim().match(/^(-?\d{1,2}(?:\.\d+)?)\s*[,\s]\s*(-?\d{1,3}(?:\.\d+)?)$/);
-		if (!m) {
+		var s = String(text || '').trim().toUpperCase().replace(/\u00b0/g, ' ').replace(/\s+/g, ' ');
+		var num = '([+-]?\\d{1,3}(?:\\.\\d+)?)';
+		var dotted = s.match(new RegExp('^' + num + ' ?([NS]?)( ?[,;] ?| )' + num + ' ?([EW]?)$'));
+		var m = dotted;
+
+		if (dotted && dotted[3] === ',' && /^\d+$/.test(dotted[1]) && /^\d+$/.test(dotted[4])) {
 			return null;
 		}
+		if (!m) {
+			var comma = '([+-]?\\d{1,3},\\d+)';
+			m = s.match(new RegExp('^' + comma + ' ?([NS]?)( ?; ?| )' + comma + ' ?([EW]?)$'));
+			if (!m) {
+				return null;
+			}
+			m[1] = m[1].replace(',', '.');
+			m[4] = m[4].replace(',', '.');
+		}
+
 		var lat = parseFloat(m[1]);
-		var lng = parseFloat(m[2]);
+		var lng = parseFloat(m[4]);
+		if (m[2]) {
+			lat = m[2] === 'S' ? -Math.abs(lat) : Math.abs(lat);
+		}
+		if (m[5]) {
+			lng = m[5] === 'W' ? -Math.abs(lng) : Math.abs(lng);
+		}
 		return isValid(lat, lng) ? { lat: lat, lng: lng, label: lat.toFixed(4) + ', ' + lng.toFixed(4) } : null;
 	}
 

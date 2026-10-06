@@ -17,13 +17,6 @@ final class Shortcode {
 	public const TAG = 'qibla_finder';
 
 	/**
-	 * Whether the finder was already rendered on this request (one instance per page).
-	 *
-	 * @var bool
-	 */
-	private static bool $rendered = false;
-
-	/**
 	 * Hook registration.
 	 */
 	public static function init(): void {
@@ -165,7 +158,8 @@ final class Shortcode {
 			'errSearch'          => __( 'Place search is unavailable right now. Try a nearby larger city from the list.', 'kanzoo-live-qibla-finder' ),
 			'errGeneric'         => __( 'Something went wrong. Please try again.', 'kanzoo-live-qibla-finder' ),
 			'noSensor'           => __( 'Your device or browser does not provide compass readings.', 'kanzoo-live-qibla-finder' ),
-			'sensorDenied'       => __( 'Motion and orientation access was denied. Reload the page and tap Allow to use the live compass.', 'kanzoo-live-qibla-finder' ),
+			'sensorDenied'       => __( 'Motion and orientation access was denied. To use the live compass, reload the page and tap Allow. If you are not asked again, close and reopen your browser first.', 'kanzoo-live-qibla-finder' ),
+			'desktopFallback'    => __( 'Use the direction below with a compass, or open this page on your phone for the live compass.', 'kanzoo-live-qibla-finder' ),
 			'sensorNeedsTap'     => __( 'Tap "Enable live compass" to allow compass access.', 'kanzoo-live-qibla-finder' ),
 			'noReadings'         => __( 'No compass readings were received from this device.', 'kanzoo-live-qibla-finder' ),
 			/* translators: %d: degrees */
@@ -190,11 +184,10 @@ final class Shortcode {
 	 * @return string
 	 */
 	public static function render(): string {
-		if ( self::$rendered ) {
-			return '<!-- Live Qibla Finder: only one finder is shown per page. -->';
-		}
-		self::$rendered = true;
-
+		// Every call renders a complete, independent finder (unique element IDs, one JS
+		// controller per element). A "first call only" limit would let any earlier
+		// do_shortcode()/the_content pass in the same request (SEO descriptions,
+		// related posts, page builders) swallow the visible finder.
 		if ( ! wp_script_is( 'kzqf', 'registered' ) ) {
 			self::register_assets();
 		}

@@ -281,6 +281,11 @@
 	font-weight: 600;
 }
 
+/* Desktop has no GPS: the manual form offers no "Try GPS again". */
+.kzqf--desktop .kzqf__panel--manual [data-kzqf-action="start"] {
+	display: none;
+}
+
 /* Busy */
 
 .kzqf__panel--busy {
@@ -306,6 +311,10 @@
 
 .kzqf .kzqf__busy-text {
 	color: var(--kzqf-text-secondary);
+}
+
+.kzqf__panel--busy .kzqf-btn {
+	margin-top: 4px;
 }
 
 /* Manual location form */
