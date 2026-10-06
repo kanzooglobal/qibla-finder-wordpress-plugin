@@ -123,7 +123,15 @@ final class Admin {
 
 		Analytics::reset();
 
-		wp_safe_redirect( add_query_arg( array( 'page' => Settings::PAGE, 'kzqf_reset' => '1' ), admin_url( 'options-general.php' ) ) );
+		wp_safe_redirect(
+			add_query_arg(
+				array(
+					'page'       => Settings::PAGE,
+					'kzqf_reset' => '1',
+				),
+				admin_url( 'options-general.php' )
+			)
+		);
 		exit;
 	}
 

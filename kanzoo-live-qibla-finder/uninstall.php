@@ -24,7 +24,12 @@ function kzqf_uninstall_site(): void {
 }
 
 if ( is_multisite() ) {
-	foreach ( get_sites( array( 'fields' => 'ids', 'number' => 0 ) ) as $kzqf_site_id ) {
+	foreach ( get_sites(
+		array(
+			'fields' => 'ids',
+			'number' => 0,
+		)
+	) as $kzqf_site_id ) {
 		switch_to_blog( (int) $kzqf_site_id );
 		kzqf_uninstall_site();
 		restore_current_blog();

@@ -72,15 +72,51 @@ final class Settings {
 		add_settings_section( 'kzqf_privacy', __( 'Location search and analytics', 'kanzoo-live-qibla-finder' ), '__return_false', self::PAGE );
 
 		$fields = array(
-			'kaaba_lat'        => array( 'kzqf_main', __( 'Kaaba latitude', 'kanzoo-live-qibla-finder' ), 'number', array( 'min' => -90, 'max' => 90, 'step' => '0.0001' ) ),
-			'kaaba_lng'        => array( 'kzqf_main', __( 'Kaaba longitude', 'kanzoo-live-qibla-finder' ), 'number', array( 'min' => -180, 'max' => 180, 'step' => '0.0001' ) ),
-			'tolerance'        => array( 'kzqf_main', __( 'Alignment tolerance (degrees)', 'kanzoo-live-qibla-finder' ), 'number', array( 'min' => 1, 'max' => 20, 'step' => '1' ) ),
+			'kaaba_lat'        => array(
+				'kzqf_main',
+				__( 'Kaaba latitude', 'kanzoo-live-qibla-finder' ),
+				'number',
+				array(
+					'min'  => -90,
+					'max'  => 90,
+					'step' => '0.0001',
+				),
+			),
+			'kaaba_lng'        => array(
+				'kzqf_main',
+				__( 'Kaaba longitude', 'kanzoo-live-qibla-finder' ),
+				'number',
+				array(
+					'min'  => -180,
+					'max'  => 180,
+					'step' => '0.0001',
+				),
+			),
+			'tolerance'        => array(
+				'kzqf_main',
+				__( 'Alignment tolerance (degrees)', 'kanzoo-live-qibla-finder' ),
+				'number',
+				array(
+					'min'  => 1,
+					'max'  => 20,
+					'step' => '1',
+				),
+			),
 			'show_heading'     => array( 'kzqf_main', __( 'Show current heading', 'kanzoo-live-qibla-finder' ), 'checkbox', array() ),
 			'show_bearing'     => array( 'kzqf_main', __( 'Show Qibla bearing', 'kanzoo-live-qibla-finder' ), 'checkbox', array() ),
 			'show_calibration' => array( 'kzqf_main', __( 'Show calibration guidance', 'kanzoo-live-qibla-finder' ), 'checkbox', array() ),
 			'nominatim'        => array( 'kzqf_privacy', __( 'OpenStreetMap place search', 'kanzoo-live-qibla-finder' ), 'checkbox', array( 'desc' => __( 'When a typed place is not in the built-in city list, look it up with OpenStreetMap Nominatim. The typed text is sent from the visitor\'s browser to nominatim.openstreetmap.org. Off by default.', 'kanzoo-live-qibla-finder' ) ) ),
 			'analytics'        => array( 'kzqf_privacy', __( 'Anonymous analytics', 'kanzoo-live-qibla-finder' ), 'checkbox', array( 'desc' => __( 'Daily aggregate counters only. No IP addresses, locations, headings or identifiers are stored.', 'kanzoo-live-qibla-finder' ) ) ),
-			'retention_days'   => array( 'kzqf_privacy', __( 'Analytics retention (days)', 'kanzoo-live-qibla-finder' ), 'number', array( 'min' => 7, 'max' => 730, 'step' => '1' ) ),
+			'retention_days'   => array(
+				'kzqf_privacy',
+				__( 'Analytics retention (days)', 'kanzoo-live-qibla-finder' ),
+				'number',
+				array(
+					'min'  => 7,
+					'max'  => 730,
+					'step' => '1',
+				),
+			),
 		);
 
 		foreach ( $fields as $key => $field ) {

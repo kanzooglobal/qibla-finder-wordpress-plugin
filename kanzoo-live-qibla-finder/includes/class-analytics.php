@@ -196,9 +196,10 @@ final class Analytics {
 		global $wpdb;
 		$table = self::table();
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$wpdb->query(
 			$wpdb->prepare(
+				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $table is the plugin's own table name.
 				"INSERT INTO {$table} (day, metric, count) VALUES (%s, %s, 1) ON DUPLICATE KEY UPDATE count = IF(count < %d, count + 1, count)",
 				current_time( 'Y-m-d' ),
 				substr( sanitize_key( $metric ), 0, 40 ),
