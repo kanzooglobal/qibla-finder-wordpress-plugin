@@ -1,0 +1,602 @@
+# Live Qibla Finder - Arabic translation.
+# Copyright (C) Kanzoo Global. Distributed under the GPL-2.0-or-later.
+# AI-assisted draft: please have a native speaker review before release.
+msgid ""
+msgstr ""
+"Project-Id-Version: Live Qibla Finder 1.2.0\n"
+"Report-Msgid-Bugs-To: https://github.com/kanzooglobal/qibla-finder-wordpress-plugin/issues\n"
+"POT-Creation-Date: 2026-10-06T09:16:18+00:00\n"
+"PO-Revision-Date: 2026-10-06 09:13+0000\n"
+"Last-Translator: Kanzoo Global\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n == 0) ? 0 : ((n == 1) ? 1 : ((n == 2) ? 2 : ((n % 100 >= 3 && n % 100 <= 10) ? 3 : ((n % 100 >= 11 && n % 100 <= 99) ? 4 : 5))));\n"
+"X-Domain: kanzoo-live-qibla-finder\n"
+
+#. Plugin Name of the plugin
+#: kanzoo-live-qibla-finder.php includes/class-admin.php:75 includes/class-admin.php:177
+msgid "Live Qibla Finder"
+msgstr "Live Qibla Finder"
+
+#. Plugin URI of the plugin
+#: kanzoo-live-qibla-finder.php
+msgid "https://github.com/kanzooglobal/qibla-finder-wordpress-plugin"
+msgstr "https://github.com/kanzooglobal/qibla-finder-wordpress-plugin"
+
+#. Description of the plugin
+#: kanzoo-live-qibla-finder.php
+msgid "Live Qibla compass by Kanzoo Global. Finds the direction of the Kaaba from the visitor's location using GPS and the device compass. Add the Qibla Finder block or the [qibla_finder] shortcode."
+msgstr "بوصلة قبلة مباشرة من Kanzoo Global. تحدد اتجاه الكعبة من موقع الزائر باستخدام GPS وبوصلة الجهاز. أضف مكوّن «محدد اتجاه القبلة» أو الرمز المختصر [qibla_finder]."
+
+#. Author of the plugin
+#: kanzoo-live-qibla-finder.php
+msgid "Kanzoo Global"
+msgstr "Kanzoo Global"
+
+#. Author URI of the plugin
+#: kanzoo-live-qibla-finder.php
+msgid "https://github.com/kanzooglobal"
+msgstr "https://github.com/kanzooglobal"
+
+#: includes/class-admin.php:50
+msgid "Live Qibla Finder: an older copy of this plugin (version 1.0.x, folder \"shariah-live-qibla-finder\") is still active. Its settings and statistics have been copied into this version. Please deactivate and delete the older copy; while both are active, the [qibla_finder] shortcode is handled by the older one."
+msgstr "Live Qibla Finder: لا تزال نسخة أقدم من هذه الإضافة (الإصدار 1.0.x، المجلد «shariah-live-qibla-finder») مفعّلة. تم نسخ إعداداتها وإحصاءاتها إلى هذا الإصدار. يرجى تعطيل النسخة الأقدم وحذفها؛ فما دامت النسختان مفعّلتين، تتولى النسخة الأقدم معالجة الرمز المختصر [qibla_finder]."
+
+#. translators: %d: year
+#: includes/class-admin.php:62
+#, php-format
+msgid "Live Qibla Finder: the World Magnetic Model bundled with this version expired at the start of %d, so compass corrections may drift by a degree or more. Please update the plugin."
+msgstr "Live Qibla Finder: انتهت صلاحية النموذج المغناطيسي العالمي المضمّن في هذا الإصدار مع بداية عام %d، لذا قد تنحرف تصحيحات البوصلة بدرجة أو أكثر. يرجى تحديث الإضافة."
+
+#: includes/class-admin.php:76 includes/class-shortcode.php:257 blocks/qibla-finder/index.js:55
+msgid "Qibla Finder"
+msgstr "محدد اتجاه القبلة"
+
+#: includes/class-admin.php:111
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: includes/class-admin.php:120
+msgid "You are not allowed to do this."
+msgstr "ليس لديك صلاحية للقيام بهذا الإجراء."
+
+#: includes/class-admin.php:152
+msgid "Tool starts"
+msgstr "تشغيل الأداة"
+
+#: includes/class-admin.php:153
+msgid "Location found"
+msgstr "تحديد الموقع بنجاح"
+
+#: includes/class-admin.php:154
+msgid "Location failed"
+msgstr "فشل تحديد الموقع"
+
+#: includes/class-admin.php:155
+msgid "Live compass started"
+msgstr "تشغيل البوصلة المباشرة"
+
+#: includes/class-admin.php:156
+msgid "Fallback used"
+msgstr "استخدام الطريقة البديلة"
+
+#: includes/class-admin.php:157
+msgid "Qibla alignment reached"
+msgstr "الوصول إلى اتجاه القبلة"
+
+#: includes/class-admin.php:161
+msgid "Device"
+msgstr "الجهاز"
+
+#: includes/class-admin.php:162
+msgid "Mobile"
+msgstr "الجوال"
+
+#: includes/class-admin.php:163
+msgid "Tablet"
+msgstr "جهاز لوحي"
+
+#: includes/class-admin.php:164
+msgid "Desktop"
+msgstr "حاسوب مكتبي"
+
+#: includes/class-admin.php:166
+msgid "Browser"
+msgstr "المتصفح"
+
+#: includes/class-admin.php:172
+msgid "Other"
+msgstr "أخرى"
+
+#. translators: %s: shortcode
+#: includes/class-admin.php:182
+#, php-format
+msgid "Add the finder with the \"Qibla Finder\" block, or anywhere else with the %s shortcode (Classic Editor, Elementor's Shortcode widget, theme templates)."
+msgstr "أضف أداة تحديد القبلة باستخدام مكوّن «محدد اتجاه القبلة»، أو في أي مكان آخر باستخدام الرمز المختصر %s (المحرر الكلاسيكي، أو عنصر الرمز المختصر في Elementor، أو ملفات القالب)."
+
+#: includes/class-admin.php:189
+msgid "Statistics were reset."
+msgstr "تمت إعادة تعيين الإحصاءات."
+
+#: includes/class-admin.php:192
+msgid "Anonymous statistics"
+msgstr "إحصاءات مجهولة الهوية"
+
+#: includes/class-admin.php:194
+msgid "Analytics are currently disabled. No new events are being counted."
+msgstr "التحليلات معطّلة حاليًا. لا يتم احتساب أي أحداث جديدة."
+
+#. translators: %d: number of days
+#: includes/class-admin.php:200
+#, php-format
+msgid "Aggregate daily counts only. No IP addresses, locations, headings or visitor identifiers are stored. Data older than %d days is deleted automatically."
+msgstr "أعداد يومية إجمالية فقط. لا يتم تخزين عناوين IP أو المواقع أو اتجاهات الأجهزة أو معرّفات الزوار. تُحذف البيانات الأقدم من %d يومًا تلقائيًا."
+
+#. translators: 1: count for last 7 days, 2: count for all retained data
+#: includes/class-admin.php:215
+#, php-format
+msgid "Last 30 days · 7 days: %1$s · all: %2$s"
+msgstr "آخر 30 يومًا · 7 أيام: %1$s · الكل: %2$s"
+
+#: includes/class-admin.php:230
+msgid "Last 30 days"
+msgstr "آخر 30 يومًا"
+
+#: includes/class-admin.php:231
+msgid "All retained"
+msgstr "كل البيانات المحفوظة"
+
+#: includes/class-admin.php:249
+msgid "Reset statistics"
+msgstr "إعادة تعيين الإحصاءات"
+
+#: includes/class-admin.php:249
+msgid "Delete all Qibla Finder statistics?"
+msgstr "هل تريد حذف جميع إحصاءات محدد اتجاه القبلة؟"
+
+#: includes/class-settings.php:71
+msgid "Qibla settings"
+msgstr "إعدادات القبلة"
+
+#: includes/class-settings.php:72
+msgid "Location search and analytics"
+msgstr "البحث عن الموقع والتحليلات"
+
+#: includes/class-settings.php:77
+msgid "Kaaba latitude"
+msgstr "خط عرض الكعبة"
+
+#: includes/class-settings.php:87
+msgid "Kaaba longitude"
+msgstr "خط طول الكعبة"
+
+#: includes/class-settings.php:97
+msgid "Alignment tolerance (degrees)"
+msgstr "هامش المحاذاة (بالدرجات)"
+
+#: includes/class-settings.php:105
+msgid "Show current heading"
+msgstr "إظهار الاتجاه الحالي للهاتف"
+
+#: includes/class-settings.php:106
+msgid "Show Qibla bearing"
+msgstr "إظهار زاوية اتجاه القبلة"
+
+#: includes/class-settings.php:107
+msgid "Show calibration guidance"
+msgstr "إظهار إرشادات المعايرة"
+
+#: includes/class-settings.php:108
+msgid "OpenStreetMap place search"
+msgstr "البحث عن الأماكن عبر OpenStreetMap"
+
+#: includes/class-settings.php:108
+msgid "When a typed place is not in the built-in city list, look it up with OpenStreetMap Nominatim. The typed text is sent from the visitor's browser to nominatim.openstreetmap.org. Off by default."
+msgstr "عندما لا يكون المكان المكتوب ضمن قائمة المدن المدمجة، يتم البحث عنه عبر OpenStreetMap Nominatim. يُرسَل النص المكتوب من متصفح الزائر إلى nominatim.openstreetmap.org. معطّل افتراضيًا."
+
+#: includes/class-settings.php:109
+msgid "Anonymous analytics"
+msgstr "تحليلات مجهولة الهوية"
+
+#: includes/class-settings.php:109
+msgid "Daily aggregate counters only. No IP addresses, locations, headings or identifiers are stored."
+msgstr "عدّادات يومية إجمالية فقط. لا يتم تخزين عناوين IP أو المواقع أو اتجاهات الأجهزة أو المعرّفات."
+
+#: includes/class-settings.php:112
+msgid "Analytics retention (days)"
+msgstr "مدة الاحتفاظ بالتحليلات (بالأيام)"
+
+#: includes/class-settings.php:195
+msgid "Kaaba coordinates must be valid latitude/longitude values. The previous value was kept."
+msgstr "يجب أن تكون إحداثيات الكعبة قيمًا صحيحة لخطَّي العرض والطول. تم الإبقاء على القيمة السابقة."
+
+#. translators: %d: degrees
+#: includes/class-shortcode.php:144
+#, php-format
+msgid "Turn %d° right"
+msgstr "استدر %d° إلى اليمين"
+
+#. translators: %d: degrees
+#: includes/class-shortcode.php:146
+#, php-format
+msgid "Turn %d° left"
+msgstr "استدر %d° إلى اليسار"
+
+#: includes/class-shortcode.php:147 templates/qibla-finder.php:72
+msgid "You are facing Qibla"
+msgstr "أنت الآن باتجاه القبلة"
+
+#: includes/class-shortcode.php:148
+msgid "No longer facing Qibla"
+msgstr "لم تعد باتجاه القبلة"
+
+#: includes/class-shortcode.php:149
+msgid "Hold steady"
+msgstr "ثبّت هاتفك"
+
+#. translators: %d: degrees
+#: includes/class-shortcode.php:151
+#, php-format
+msgid "%d°"
+msgstr "%d°"
+
+#: includes/class-shortcode.php:152
+msgid "Finding your location…"
+msgstr "جارٍ تحديد موقعك…"
+
+#: includes/class-shortcode.php:153
+msgid "Please allow location access when your browser asks."
+msgstr "يرجى السماح بالوصول إلى موقعك عندما يطلب متصفحك ذلك."
+
+#: includes/class-shortcode.php:154
+msgid "Calculating Qibla direction…"
+msgstr "جارٍ حساب اتجاه القبلة…"
+
+#: includes/class-shortcode.php:155
+msgid "Starting compass…"
+msgstr "جارٍ تشغيل البوصلة…"
+
+#: includes/class-shortcode.php:156
+msgid "Searching for your location…"
+msgstr "جارٍ البحث عن موقعك…"
+
+#: includes/class-shortcode.php:157
+msgid "Live compass started. Hold your phone flat and follow the arrow."
+msgstr "تم تشغيل البوصلة المباشرة. أمسك هاتفك بشكل مستوٍ واتبع السهم."
+
+#: includes/class-shortcode.php:158
+msgid "Qibla direction calculated. Live compass is not available."
+msgstr "تم حساب اتجاه القبلة. البوصلة المباشرة غير متاحة."
+
+#: includes/class-shortcode.php:159
+msgid "Location access was denied. You can allow it in your browser settings and try again, or enter your city below."
+msgstr "تم رفض الوصول إلى الموقع. يمكنك السماح به من إعدادات المتصفح ثم المحاولة مرة أخرى، أو إدخال مدينتك أدناه."
+
+#: includes/class-shortcode.php:160
+msgid "Your location is currently unavailable. Enter your city below."
+msgstr "موقعك غير متاح حاليًا. أدخل مدينتك أدناه."
+
+#: includes/class-shortcode.php:161
+msgid "Finding your location took too long. Enter your city below or try again."
+msgstr "استغرق تحديد موقعك وقتًا طويلًا. أدخل مدينتك أدناه أو حاول مرة أخرى."
+
+#: includes/class-shortcode.php:162
+msgid "Location needs a secure (HTTPS) connection. Enter your city below."
+msgstr "يتطلب تحديد الموقع اتصالًا آمنًا (HTTPS). أدخل مدينتك أدناه."
+
+#: includes/class-shortcode.php:163
+msgid "Your browser does not support location. Enter your city below."
+msgstr "متصفحك لا يدعم تحديد الموقع. أدخل مدينتك أدناه."
+
+#: includes/class-shortcode.php:164
+msgid "Please enter a city or location."
+msgstr "يرجى إدخال مدينة أو موقع."
+
+#: includes/class-shortcode.php:165
+msgid "We could not find that place. Try a nearby larger city, or type \"City, Country\"."
+msgstr "لم نتمكن من العثور على هذا المكان. جرّب مدينة أكبر قريبة منك، أو اكتب «المدينة، الدولة»."
+
+#: includes/class-shortcode.php:166
+msgid "Place search is unavailable right now. Try a nearby larger city from the list."
+msgstr "البحث عن الأماكن غير متاح الآن. جرّب مدينة أكبر قريبة منك من القائمة."
+
+#: includes/class-shortcode.php:167
+msgid "Something went wrong. Please try again."
+msgstr "حدث خطأ ما. يرجى المحاولة مرة أخرى."
+
+#: includes/class-shortcode.php:168
+msgid "Your device or browser does not provide compass readings."
+msgstr "جهازك أو متصفحك لا يوفّر قراءات البوصلة."
+
+#: includes/class-shortcode.php:169
+msgid "Motion and orientation access was denied. To use the live compass, reload the page and tap Allow. If you are not asked again, close and reopen your browser first."
+msgstr "تم رفض الوصول إلى مستشعرات الحركة والاتجاه. لاستخدام البوصلة المباشرة، أعد تحميل الصفحة واضغط على «سماح». وإذا لم يُطلب منك ذلك مجددًا، فأغلق المتصفح وأعد فتحه أولًا."
+
+#: includes/class-shortcode.php:170
+msgid "Use the direction below with a compass, or open this page on your phone for the live compass."
+msgstr "استخدم الاتجاه الموضّح أدناه مع بوصلة، أو افتح هذه الصفحة على هاتفك لاستخدام البوصلة المباشرة."
+
+#: includes/class-shortcode.php:171
+msgid "Tap \"Enable live compass\" to allow compass access."
+msgstr "اضغط على «فعّل البوصلة المباشرة» للسماح بالوصول إلى البوصلة."
+
+#: includes/class-shortcode.php:172
+msgid "No compass readings were received from this device."
+msgstr "لم تصل أي قراءات للبوصلة من هذا الجهاز."
+
+#. translators: %d: degrees
+#: includes/class-shortcode.php:174
+#, php-format
+msgid "Your Qibla direction is %d° from true north."
+msgstr "اتجاه القبلة من موقعك هو %d° من الشمال الجغرافي."
+
+#. translators: %d: degrees
+#: includes/class-shortcode.php:176
+#, php-format
+msgid "On a magnetic compass (or a compass app set to magnetic north), align to about %d°."
+msgstr "إذا كنت تستخدم بوصلة مغناطيسية (أو تطبيق بوصلة مضبوطًا على الشمال المغناطيسي)، فاتجه إلى %d° تقريبًا."
+
+#: includes/class-shortcode.php:177
+msgid "Using your current location."
+msgstr "يتم استخدام موقعك الحالي."
+
+#. translators: %s: place name
+#: includes/class-shortcode.php:179
+#, php-format
+msgid "Using: %s"
+msgstr "الموقع المستخدم: %s"
+
+#. translators: %d: kilometres
+#: includes/class-shortcode.php:181
+#, php-format
+msgid "Your location is approximate (about %d km). The direction is still close, but GPS gives the best result."
+msgstr "موقعك تقريبي (بدقة تقارب %d كم). يبقى الاتجاه قريبًا من الصحيح، لكن GPS يعطي أفضل نتيجة."
+
+#: includes/class-shortcode.php:182
+msgid "You are very close to the Kaaba, so a compass direction may not be meaningful here."
+msgstr "موقعك قريب جدًا من الكعبة المشرفة، لذا قد لا يكون لاتجاه البوصلة معنى هنا."
+
+#: includes/class-shortcode.php:183
+msgid "Hold your phone flat for an accurate reading."
+msgstr "أمسك هاتفك بشكل مستوٍ للحصول على قراءة دقيقة."
+
+#: includes/class-shortcode.php:184
+msgid "Compass readings look unstable. Move away from metal objects and electronics, then move your phone in a figure-8 motion."
+msgstr "تبدو قراءات البوصلة غير مستقرة. ابتعد عن الأجسام المعدنية والأجهزة الإلكترونية، ثم حرّك هاتفك على شكل الرقم 8."
+
+#: includes/class-shortcode.php:185
+msgid "For best results, hold your phone upright in portrait mode, lying flat."
+msgstr "للحصول على أفضل النتائج، أمسك هاتفك بشكل مستوٍ في الوضع الطولي."
+
+#: includes/class-shortcode.php:196
+msgctxt "compass point on the dial: north, one letter"
+msgid "N"
+msgstr "ش"
+
+#: includes/class-shortcode.php:197
+msgctxt "compass point on the dial: east, one letter"
+msgid "E"
+msgstr "ق"
+
+#: includes/class-shortcode.php:198
+msgctxt "compass point on the dial: south, one letter"
+msgid "S"
+msgstr "ج"
+
+#: includes/class-shortcode.php:199
+msgctxt "compass point on the dial: west, one letter"
+msgid "W"
+msgstr "غ"
+
+#: templates/qibla-finder.php:17
+msgid "Find the direction of the Kaaba from your current location."
+msgstr "اعرف اتجاه الكعبة المشرفة من موقعك الحالي."
+
+#: templates/qibla-finder.php:23
+msgid "Please enable JavaScript to use the Qibla Finder."
+msgstr "يرجى تفعيل JavaScript لاستخدام محدد اتجاه القبلة."
+
+#: templates/qibla-finder.php:26
+msgid "Find My Qibla"
+msgstr "حدد اتجاه القبلة"
+
+#: templates/qibla-finder.php:27
+msgid "Your location is used only to calculate the Qibla direction. This tool does not require an account and does not store your precise location."
+msgstr "يُستخدم موقعك فقط لحساب اتجاه القبلة. لا تتطلب هذه الأداة إنشاء حساب، ولا تحفظ موقعك الدقيق."
+
+#: templates/qibla-finder.php:34
+msgid "Open on your mobile phone"
+msgstr "افتح الصفحة على هاتفك الجوال"
+
+#: templates/qibla-finder.php:35
+msgid "For the best Qibla experience, please open this Qibla Finder on your mobile phone. Your phone's compass and location sensors are required to accurately determine the direction of the Qibla."
+msgstr "للحصول على أفضل تجربة، يرجى فتح محدد اتجاه القبلة على هاتفك الجوال. فمستشعرات البوصلة والموقع في هاتفك ضرورية لتحديد اتجاه القبلة بدقة."
+
+#: templates/qibla-finder.php:36
+msgid "Please open this page on your mobile device."
+msgstr "يرجى فتح هذه الصفحة على جهازك المحمول."
+
+#: templates/qibla-finder.php:38
+msgid "Calculate the direction for a city instead"
+msgstr "احسب الاتجاه لمدينة معيّنة بدلًا من ذلك"
+
+#: templates/qibla-finder.php:45
+msgid "Enter a city instead"
+msgstr "أدخل مدينة بدلًا من ذلك"
+
+#: templates/qibla-finder.php:51
+msgid "Enter your city or location:"
+msgstr "أدخل مدينتك أو موقعك:"
+
+#: templates/qibla-finder.php:54
+msgid "For example: Chicago, IL or London, UK."
+msgstr "مثال: Cairo, Egypt أو London, UK."
+
+#: templates/qibla-finder.php:57
+msgid "Calculate Qibla"
+msgstr "احسب اتجاه القبلة"
+
+#: templates/qibla-finder.php:58
+msgid "Try GPS again"
+msgstr "أعد المحاولة عبر GPS"
+
+#: templates/qibla-finder.php:62
+msgid "Places not in our list are looked up with OpenStreetMap Nominatim."
+msgstr "يتم البحث عن الأماكن غير الموجودة في قائمتنا عبر OpenStreetMap Nominatim."
+
+#: templates/qibla-finder.php:63
+msgid "© OpenStreetMap contributors"
+msgstr "© مساهمو OpenStreetMap"
+
+#: templates/qibla-finder.php:75
+msgid "Compass showing the Qibla direction. The marker at the top shows where your phone is pointing."
+msgstr "بوصلة تُظهر اتجاه القبلة. توضّح العلامة في الأعلى الاتجاه الذي يشير إليه هاتفك."
+
+#: templates/qibla-finder.php:83
+msgid "Qibla"
+msgstr "القبلة"
+
+#: templates/qibla-finder.php:87
+msgid "Heading"
+msgstr "اتجاه الهاتف"
+
+#: templates/qibla-finder.php:92
+msgid "Hold your phone flat and follow the arrow."
+msgstr "أمسك هاتفك بشكل مستوٍ واتبع السهم."
+
+#: templates/qibla-finder.php:96
+msgid "Live compass isn't available on this device."
+msgstr "البوصلة المباشرة غير متاحة على هذا الجهاز."
+
+#: templates/qibla-finder.php:100
+msgid "Open your phone's built-in compass app (on iPhone, set it to True North in Settings › Compass)."
+msgstr "افتح تطبيق البوصلة المدمج في هاتفك (على iPhone، اضبطه على الشمال الجغرافي «الشمال الحقيقي» من الإعدادات › البوصلة)."
+
+#: templates/qibla-finder.php:101
+msgid "Hold the phone flat and turn until the compass shows the number above."
+msgstr "أمسك الهاتف بشكل مستوٍ واستدر حتى تُظهر البوصلة الرقم الموضّح أعلاه."
+
+#: templates/qibla-finder.php:102
+msgid "The top of your phone now points toward the Qibla."
+msgstr "الجزء العلوي من هاتفك يشير الآن نحو القبلة."
+
+#: templates/qibla-finder.php:108
+msgid "Compass not accurate?"
+msgstr "البوصلة غير دقيقة؟"
+
+#: templates/qibla-finder.php:110
+msgid "Move your phone slowly in a figure-8 motion a few times."
+msgstr "حرّك هاتفك ببطء على شكل الرقم 8 عدة مرات."
+
+#: templates/qibla-finder.php:111
+msgid "Keep away from metal, magnets, cars and electronic devices."
+msgstr "ابتعد عن المعادن والمغناطيسات والسيارات والأجهزة الإلكترونية."
+
+#: templates/qibla-finder.php:112
+msgid "Remove magnetic phone cases or mounts."
+msgstr "انزع أغطية الهاتف أو حوامله المغناطيسية."
+
+#: templates/qibla-finder.php:113
+msgid "Hold the phone flat, screen facing up."
+msgstr "أمسك الهاتف بشكل مستوٍ والشاشة متجهة إلى الأعلى."
+
+#: templates/qibla-finder.php:115
+msgid "Phone compasses are approximate. If in doubt, confirm with a second compass or a known Qibla direction such as a local mosque."
+msgstr "بوصلات الهواتف تقريبية. إذا ساورك الشك، فتأكد باستخدام بوصلة أخرى أو اتجاه قبلة معروف، مثل قبلة مسجد قريب منك."
+
+#: templates/qibla-finder.php:122
+msgid "Enable live compass"
+msgstr "فعّل البوصلة المباشرة"
+
+#: templates/qibla-finder.php:123
+msgid "Change location"
+msgstr "غيّر الموقع"
+
+#: templates/qibla-finder.php:124
+msgid "Start again"
+msgstr "ابدأ من جديد"
+
+#: templates/qibla-finder.php:130
+msgid "Try again"
+msgstr "حاول مرة أخرى"
+
+#: blocks/qibla-finder/index.js:43
+msgctxt "block settings panel for the title above the finder"
+msgid "Heading"
+msgstr "الترويسة"
+
+#: blocks/qibla-finder/index.js:45
+msgid "Show title and introduction"
+msgstr "إظهار العنوان والمقدمة"
+
+#: blocks/qibla-finder/index.js:46
+msgid "Turn off if the page already has its own heading."
+msgstr "عطّل هذا الخيار إذا كان للصفحة عنوان خاص بها."
+
+#: blocks/qibla-finder/index.js:52
+msgid "Title"
+msgstr "العنوان"
+
+#: blocks/qibla-finder/index.js:53
+msgid "Leave empty to use the default title."
+msgstr "اتركه فارغًا لاستخدام العنوان الافتراضي."
+
+#: blocks/qibla-finder/index.js:61
+msgid "Site-wide settings"
+msgstr "إعدادات عامة للموقع"
+
+#: blocks/qibla-finder/index.js:62
+msgid "Alignment tolerance, readouts, calibration tips, place search and statistics apply to every finder on the site."
+msgstr "تنطبق إعدادات هامش المحاذاة والقراءات المعروضة ونصائح المعايرة والبحث عن الأماكن والإحصاءات على جميع أدوات تحديد القبلة في الموقع."
+
+#: blocks/qibla-finder/index.js:63
+msgid "Open Qibla Finder settings"
+msgstr "فتح إعدادات محدد اتجاه القبلة"
+
+#: blocks/qibla-finder/block.json
+msgctxt "block title"
+msgid "Qibla Finder"
+msgstr "محدد اتجاه القبلة"
+
+#: blocks/qibla-finder/block.json
+msgctxt "block description"
+msgid "Live Qibla compass that shows visitors the direction of the Kaaba from their location."
+msgstr "بوصلة قبلة مباشرة تُظهر للزوار اتجاه الكعبة من مواقعهم."
+
+#: blocks/qibla-finder/block.json
+msgctxt "block keyword"
+msgid "qibla"
+msgstr "قبلة"
+
+#: blocks/qibla-finder/block.json
+msgctxt "block keyword"
+msgid "kaaba"
+msgstr "الكعبة"
+
+#: blocks/qibla-finder/block.json
+msgctxt "block keyword"
+msgid "compass"
+msgstr "البوصلة"
+
+#: blocks/qibla-finder/block.json
+msgctxt "block keyword"
+msgid "prayer"
+msgstr "الصلاة"
+
+#: blocks/qibla-finder/block.json
+msgctxt "block keyword"
+msgid "makkah"
+msgstr "مكة"
+
+#: blocks/qibla-finder/block.json
+msgctxt "block keyword"
+msgid "mecca"
+msgstr "مكة المكرمة"
+
+#: blocks/qibla-finder/block.json
+msgctxt "block keyword"
+msgid "direction"
+msgstr "اتجاه"

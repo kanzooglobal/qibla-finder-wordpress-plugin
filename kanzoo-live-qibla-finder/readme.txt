@@ -1,10 +1,10 @@
 === Live Qibla Finder ===
 Contributors: kanzooglobal
-Tags: qibla, compass, kaaba, direction, islamic
+Tags: qibla, compass, kaaba, block, islamic
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,6 +30,8 @@ Features:
 * Clear aligned state, calibration guidance, and a fallback when no compass is available.
 * Anonymous aggregate statistics for administrators.
 * Accessible: keyboard operable, screen-reader announcements, visible focus, reduced-motion support, and status is never shown by colour alone.
+* **Qibla Finder block** for the block editor (search "qibla" in the inserter), with a live preview and options for the title. The `[qibla_finder]` shortcode works everywhere else (Classic Editor, Elementor, widgets, theme templates).
+* Translated into Arabic, Bengali, French, Indonesian, Malay, Turkish and Urdu, including the block editor. Arabic and Urdu sites display right to left.
 * Warm, neutral design that fits most themes. Every colour is a CSS custom property (`--kzqf-*`) you can override from your theme.
 
 Not included: prayer times, Hijri calendar, Quran, duas, maps, mosque finder or user accounts.
@@ -37,19 +39,28 @@ Not included: prayer times, Hijri calendar, Quran, duas, maps, mosque finder or 
 == Installation ==
 
 1. Back up the site.
-2. In WordPress go to **Plugins › Add New › Upload Plugin**, choose the plugin zip (`kanzoo-live-qibla-finder-1.1.0.zip`), then click **Install Now** and **Activate**.
-3. Create a page (for example "Qibla Finder") and add the shortcode:
+2. In WordPress go to **Plugins › Add New › Upload Plugin**, choose the plugin zip (`kanzoo-live-qibla-finder-1.2.0.zip`), then click **Install Now** and **Activate**.
+3. Create a page (for example "Qibla Finder") and add the finder:
+
+   * Block editor: add the **Qibla Finder** block (type "qibla" in the block inserter).
+   * Anywhere else, use the shortcode:
 
     [qibla_finder]
 
-   * Block editor: add a **Shortcode** block.
    * Classic Editor: paste the shortcode into the content.
    * Elementor: drag the **Shortcode** widget onto the page and paste the shortcode.
    * Theme template files: `<?php echo do_shortcode( '[qibla_finder]' ); ?>`
 4. Optional: review **Settings › Qibla Finder**.
 5. Publish, then test on a real phone. The site must use **HTTPS**: browsers only allow location and compass access on secure pages.
 
-CSS and JavaScript load only on pages that display the shortcode.
+CSS and JavaScript load only on pages that display the finder. A page can show more than one finder.
+
+= Block and shortcode options =
+
+* **Title**: replaces the default "Qibla Finder" heading. Block: *Heading › Title*. Shortcode: `[qibla_finder title="Find the Qibla"]`.
+* **Show title and introduction**: turn off when the page already has its own heading. Block: *Heading › Show title and introduction*. Shortcode: `[qibla_finder header="no"]`.
+
+Pasting a `[qibla_finder]` shortcode into the block editor creates the block automatically, and an existing Shortcode block containing it can be converted with *Transform to › Qibla Finder*.
 
 = Upgrading from 1.0.x =
 
@@ -69,6 +80,12 @@ Versions 1.0.0–1.0.2 were installed in the folder `shariah-live-qibla-finder`.
 The same page shows the statistics cards (last 30 days, last 7 days, all retained data), device and browser breakdowns, and a **Reset statistics** button.
 
 Developer filter: `kzqf_heading_reference` sets whether each browser heading source reports magnetic or true north. The default is `array( 'ios' => 'magnetic', 'absolute' => 'magnetic' )`. Change it only if physical-device testing shows a platform already reports true north. Declination is added only to sources marked `magnetic`, so it is never applied twice.
+
+= Languages =
+
+The plugin includes translations for Arabic (`ar`), Bengali (`bn_BD`), French (`fr_FR`), Indonesian (`id_ID`), Malay (`ms_MY`), Turkish (`tr_TR`) and Urdu (`ur`). The finder uses the site language (**Settings › General › Site Language**), or the user's own language in the admin and block editor. Right-to-left layout for Arabic and Urdu comes from WordPress, which installs its own language pack when you choose the site language.
+
+To change a translation, edit `languages/kanzoo-live-qibla-finder-{locale}.po` (for example with Poedit or Loco Translate), then compile it as described in the repository README. Translations in `wp-content/languages/plugins/` take priority over the bundled ones.
 
 == Privacy ==
 
@@ -137,6 +154,8 @@ General
 [ ] Screen reader (VoiceOver or TalkBack): status changes are announced.
 [ ] OS "Reduce motion" on: no spinner animation; compass still updates.
 [ ] Elementor: works in a Shortcode widget, in the editor preview and on the live page.
+[ ] Block editor: the Qibla Finder block appears when searching "qibla", shows a preview, and the title options apply on the live page. Pasting `[qibla_finder]` creates the block.
+[ ] Languages: with the site language set to Arabic and to another included language, the finder, settings page and block show translated text; Arabic reads right to left.
 [ ] Only pages with the shortcode load `qibla-finder.css` / `qibla-finder.js` (check page source).
 [ ] Settings › Qibla Finder: counters increase after a test run; Reset statistics works; settings save and validate.
 [ ] No location data appears anywhere in WordPress admin or the database (`wp_kzqf_stats` only has date, metric and count).
@@ -156,6 +175,12 @@ Move away from metal and electronics, remove magnetic cases, hold the phone flat
 Magnetic north and true north differ by the local magnetic declination. Use the magnetic number with a magnetic compass, or set your compass app to True North and use the Qibla bearing.
 
 == Changelog ==
+
+= 1.2.0 =
+* New: **Qibla Finder block** for the block editor, with a live preview, title options and automatic conversion of pasted or existing `[qibla_finder]` shortcodes.
+* New: shortcode options `title="..."` and `header="no"`.
+* New: translations for Arabic, Bengali, French, Indonesian, Malay, Turkish and Urdu (front end, settings page and block editor).
+* The finder is now a labelled page region for screen readers, also when its heading is hidden.
 
 = 1.1.0 =
 * Rebranded as a Kanzoo Global product. New plugin folder and text domain `kanzoo-live-qibla-finder`; settings and statistics from 1.0.x are copied automatically. See "Upgrading from 1.0.x".
@@ -179,6 +204,9 @@ Magnetic north and true north differ by the local magnetic declination. Use the 
 * Initial release: GPS and manual location, local Qibla calculation, live compass for iOS and Android, WMM2025 declination correction, fallback and calibration guidance, admin settings, anonymous aggregate analytics, shortcode with Elementor support.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Adds the Qibla Finder block and seven translations. Existing shortcodes keep working.
 
 = 1.1.0 =
 Installs as a new plugin folder (kanzoo-live-qibla-finder) and copies your settings and statistics. Delete the old 1.0.x copy afterwards.

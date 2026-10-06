@@ -179,14 +179,14 @@
 		['Kingston, Jamaica', 17.9714, -76.7936]
 	];
 
-	/** Lowercase, strip accents and punctuation, collapse spaces ("D.C." -> "dc", "Sao Paulo" with accents -> "sao paulo"). */
+	/** Lowercase, strip accents and punctuation (including the Arabic comma and semicolon), collapse spaces ("D.C." -> "dc", "Sao Paulo" with accents -> "sao paulo"). */
 	function normalizeText(text) {
 		var s = String(text || '').toLowerCase();
 		if (s.normalize) {
 			// Combining diacritical marks, escaped so the file stays plain ASCII.
 			s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 		}
-		return s.replace(/\./g, '').replace(/[,;:()'"\-]/g, ' ').replace(/\s+/g, ' ').trim();
+		return s.replace(/\./g, '').replace(/[,;:()'"\-\u060c\u061b]/g, ' ').replace(/\s+/g, ' ').trim();
 	}
 
 	/** Other names for listed cities, applied to the start of the query: alias -> city name in CITIES (normalized). */

@@ -143,6 +143,7 @@ test('city search', () => {
 		'São Paulo': 'Sao Paulo, Brazil',
 		'Dubai, United Arab Emirates': 'Dubai, UAE',
 		'Kuala Lumpur': 'Kuala Lumpur, Malaysia',
+		'Cairo، Egypt': 'Cairo, Egypt',
 		'Windsor, CA': null,
 		'Paris, Texas': null,
 		'Kansas City, KS': null,
@@ -178,6 +179,71 @@ test('coordinate parsing', () => {
 		const r = L.parseCoordinates(q);
 		const got = r ? [r.lat, r.lng] : null;
 		assert.deepStrictEqual(got, cases[q], `parseCoordinates(${JSON.stringify(q)})`);
+	});
+});
+
+/* ---------------------------------------------------------------------- */
+/* Bundled translations                                                    */
+/* ---------------------------------------------------------------------- */
+
+const LANG_DIR = path.join(ROOT, 'kanzoo-live-qibla-finder', 'languages');
+const DOMAIN = 'kanzoo-live-qibla-finder';
+const LOCALES = ['ar', 'bn_BD', 'fr_FR', 'id_ID', 'ms_MY', 'tr_TR', 'ur'];
+// Product names and technical terms that must appear unchanged in every translation.
+const PROTECTED = ['[qibla_finder]', 'Live Qibla Finder', 'GPS', 'HTTPS', 'OpenStreetMap', 'Nominatim',
+	'nominatim.openstreetmap.org', 'Elementor', 'WordPress', 'Kanzoo Global', 'shariah-live-qibla-finder'];
+
+/** Minimal .po reader: [{ctx, id, str}] (no plurals are used by this plugin). */
+function readPo(file) {
+	const entries = [];
+	let cur = null;
+	let field = null;
+	const unquote = (s) => JSON.parse(s.replace(/\\(?!["\\nt])/g, '\\\\'));
+	fs.readFileSync(file, 'utf8').split('\n').forEach((line) => {
+		const m = line.match(/^(msgctxt|msgid|msgstr) (".*")$/);
+		if (m) {
+			if (m[1] !== 'msgstr' && (!cur || cur.str !== undefined)) {
+				cur = { ctx: '' };
+				entries.push(cur);
+			}
+			field = { msgctxt: 'ctx', msgid: 'id', msgstr: 'str' }[m[1]];
+			cur[field] = unquote(m[2]);
+		} else if (/^".*"$/.test(line) && cur) {
+			cur[field] += unquote(line);
+		} else if (!line.trim()) {
+			field = null;
+		}
+	});
+	return entries.filter((e) => e.id !== '');
+}
+
+const placeholders = (s) => (s.match(/%(\d+\$)?[sd]/g) || []).sort().join(' ');
+const count = (s, sub) => s.split(sub).length - 1;
+
+test('translations: every locale is complete, compiled, and keeps placeholders and product terms', () => {
+	const pot = readPo(path.join(LANG_DIR, DOMAIN + '.pot'));
+	assert.ok(pot.length > 100, 'POT has the plugin strings');
+	const blockScriptHash = require('crypto').createHash('md5').update('blocks/qibla-finder/index.js').digest('hex');
+	LOCALES.forEach((locale) => {
+		const base = path.join(LANG_DIR, `${DOMAIN}-${locale}`);
+		['.po', '.mo', '.l10n.php', `-${blockScriptHash}.json`].forEach((ext) =>
+			assert.ok(fs.existsSync(base + ext), `${locale}: missing ${path.basename(base + ext)}`));
+		const po = new Map(readPo(base + '.po').map((e) => [e.ctx + '\u0004' + e.id, e.str]));
+		pot.forEach((src) => {
+			const where = `${locale}: ${JSON.stringify(src.id.slice(0, 50))}`;
+			const str = po.get(src.ctx + '\u0004' + src.id);
+			assert.ok(str, `${where} is untranslated`);
+			assert.strictEqual(placeholders(str), placeholders(src.id), `${where} placeholders`);
+			assert.strictEqual(count(str, '\u203a'), count(src.id, '\u203a'), `${where} menu separators`);
+			if (src.id.endsWith('\u2026')) {
+				assert.ok(str.endsWith('\u2026'), `${where} keeps the ellipsis`);
+			}
+			PROTECTED.forEach((term) => {
+				if (src.id.includes(term)) {
+					assert.ok(str.includes(term), `${where} keeps "${term}"`);
+				}
+			});
+		});
 	});
 });
 
