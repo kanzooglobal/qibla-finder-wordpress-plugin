@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<ruleset name="Live Qibla Finder">
+	<description>WordPress Coding Standards and PHP 8.0+ compatibility for the plugin.</description>
+
+	<file>kanzoo-live-qibla-finder</file>
+	<arg name="extensions" value="php"/>
+	<arg value="s"/>
+
+	<config name="testVersion" value="8.0-"/>
+	<config name="minimum_wp_version" value="6.0"/>
+
+	<rule ref="WordPress"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="kanzoo-live-qibla-finder"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

@@ -1,0 +1,14 @@
+{
+  "name": "kanzoo-live-qibla-finder",
+  "private": true,
+  "description": "Development tooling for the Live Qibla Finder WordPress plugin by Kanzoo Global.",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "test": "node tests/unit.js",
+    "test:e2e": "node tests/e2e.js",
+    "build": "bash bin/build-zip.sh"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.0"
+  }
+}
