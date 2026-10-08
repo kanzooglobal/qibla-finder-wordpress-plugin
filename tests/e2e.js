@@ -76,10 +76,10 @@ const server = http.createServer((req, res) => {
 let browser;
 let base;
 
-async function open(device, { query = '', geolocation = NYC, init } = {}) {
+async function open(device, { query = '', geolocation = NYC, init, timing, userAgent } = {}) {
 	const phone = device === 'android' || device === 'iphone';
 	const ctx = await browser.newContext(phone ? {
-		userAgent: device === 'android' ? ANDROID : IPHONE,
+		userAgent: userAgent || (device === 'android' ? ANDROID : IPHONE),
 		isMobile: true,
 		hasTouch: true,
 		viewport: { width: 390, height: 844 },
@@ -96,6 +96,10 @@ async function open(device, { query = '', geolocation = NYC, init } = {}) {
 			return window.__hangGps ? undefined : original(...args);
 		};
 	});
+	if (timing) {
+		// Shorter compass timings (KZQF.timing is read by compass.js).
+		await ctx.addInitScript((t) => { window.KZQF = { timing: t }; }, timing);
+	}
 	if (init) {
 		await ctx.addInitScript(init);
 	}
@@ -128,6 +132,12 @@ async function turnTo(page, alpha, beta = 0) {
 		await page.waitForTimeout(20);
 	}
 }
+
+const text = (page, name) => page.evaluate((n) => document.querySelector(`.kzqf [data-kzqf="${n}"]`).textContent, name);
+const waitState = (page, wanted) => page.waitForFunction((w) => document.querySelector('.kzqf').dataset.state === w, wanted, { timeout: 10000 });
+
+/** Safari has no absolute-orientation event; Chromium adds it to secure pages after init scripts run. */
+const likeSafari = (page) => page.evaluate(() => { delete window.ondeviceorientationabsolute; });
 
 async function startLive(page) {
 	await page.click('[data-kzqf-action="start"]');
@@ -274,6 +284,126 @@ const tests = {
 		assert.strictEqual(await page.locator('.kzqf__header').count(), 0);
 		assert.strictEqual(await page.getAttribute('.kzqf', 'aria-label'), 'Qibla Finder');
 		await startLive(page);
+	},
+
+	async 'slow compass: explains while waiting, then starts when readings arrive'() {
+		const page = await open('android', { timing: { slowAfter: 300, giveUpAfter: 3000 } });
+		await page.click('[data-kzqf-action="start"]');
+		await waitState(page, 'permission');
+		await page.waitForTimeout(600);
+		assert.match(await text(page, 'busy-text'), /^Waiting for the compass/);
+		await turnTo(page, ALPHA_FACING_QIBLA);
+		assert.strictEqual((await state(page)).state, 'live');
+	},
+
+	async 'no readings at first: fallback keeps listening and switches to live later'() {
+		const page = await open('android', { timing: { slowAfter: 200, giveUpAfter: 600 } });
+		await page.click('[data-kzqf-action="start"]');
+		await waitState(page, 'fallback');
+		const reason = await text(page, 'fallback-reason');
+		assert.ok(reason.includes('No compass readings were received') && reason.includes('will start by itself'), reason);
+		await turnTo(page, ALPHA_FACING_QIBLA);
+		const s = await state(page);
+		assert.strictEqual(s.state, 'live', 'late readings start the live compass');
+		assert.ok(s.aligned);
+	},
+
+	async 'orientation data without a compass heading: calibration hint, then explanation'() {
+		const page = await open('android', { timing: { slowAfter: 300, giveUpAfter: 900 } });
+		await page.click('[data-kzqf-action="start"]');
+		await waitState(page, 'permission');
+		const relative = setInterval(() => page.evaluate(() => window.dispatchEvent(new DeviceOrientationEvent('deviceorientation', { alpha: 10, beta: 0, gamma: 0, absolute: false }))).catch(() => {}), 50);
+		try {
+			await page.waitForTimeout(550);
+			assert.match(await text(page, 'busy-text'), /has not given a direction yet/);
+			await waitState(page, 'fallback');
+			assert.match(await text(page, 'fallback-reason'), /did not report a compass direction/);
+		} finally {
+			clearInterval(relative);
+		}
+	},
+
+	async 'readings that stop while live are re-subscribed'() {
+		const page = await open('android', {
+			timing: { stallAfter: 300 },
+			init: () => {
+				window.__subscriptions = 0;
+				const add = window.addEventListener;
+				window.addEventListener = function (type, ...rest) {
+					if (type === 'deviceorientationabsolute') {
+						window.__subscriptions++;
+					}
+					return add.call(this, type, ...rest);
+				};
+			}
+		});
+		await startLive(page);
+		const before = await page.evaluate(() => window.__subscriptions);
+		await page.waitForTimeout(1200);
+		assert.ok(await page.evaluate(() => window.__subscriptions) > before, 're-subscribed after the readings stopped');
+		// A 90 degree turn is animated smoothly, so give it time to settle.
+		await turnTo(page, ALPHA_FACING_QIBLA - 90);
+		await turnTo(page, ALPHA_FACING_QIBLA - 90);
+		const s = await state(page);
+		assert.strictEqual(s.state, 'live');
+		assert.strictEqual(s.heading, '149°');
+	},
+
+	async 'iphone: location is requested only after the motion prompt is answered'() {
+		const page = await open('iphone', {
+			init: () => {
+				DeviceOrientationEvent.requestPermission = () => new Promise((resolve) => setTimeout(() => resolve('granted'), 1200));
+			}
+		});
+		await likeSafari(page);
+		await page.click('[data-kzqf-action="start"]');
+		await page.waitForTimeout(600);
+		assert.strictEqual((await state(page)).geoCalls, 0, 'no location prompt while the motion prompt is open');
+		await waitState(page, 'permission');
+		assert.strictEqual((await state(page)).geoCalls, 1);
+	},
+
+	async 'iphone: a motion request that never answers shows the Enable button'() {
+		const page = await open('iphone', {
+			timing: { promptWait: 300, permissionWait: 600 },
+			init: () => {
+				DeviceOrientationEvent.requestPermission = () => new Promise(() => {});
+			}
+		});
+		await likeSafari(page);
+		await page.click('[data-kzqf-action="start"]');
+		await page.waitForSelector('[data-kzqf-action="enable-compass"]:not([hidden])', { timeout: 5000 });
+		assert.strictEqual((await state(page)).bearing, '58°');
+	},
+
+	async 'opened inside another app: the fallback suggests Safari or Chrome'() {
+		const page = await open('android', { timing: { slowAfter: 100, giveUpAfter: 300 }, userAgent: ANDROID + ' [FB_IAB/FB4A;FBAV/450.0.0.0;]' });
+		await page.click('[data-kzqf-action="start"]');
+		await waitState(page, 'fallback');
+		assert.match(await text(page, 'fallback-reason'), /open it in Safari or Chrome instead/);
+	},
+
+	async 'http page: explains that the compass needs https'() {
+		const page = await open('android', { init: () => { Object.defineProperty(window, 'isSecureContext', { get: () => false }); } });
+		await page.click('[data-kzqf-action="start"]');
+		await waitState(page, 'manual');
+		await page.fill('[data-kzqf="manual-input"]', 'Chicago');
+		await page.click('[data-kzqf="manual-submit"]');
+		await waitState(page, 'fallback');
+		assert.match(await text(page, 'fallback-reason'), /secure https:\/\/ address/);
+	},
+
+	async 'diagnostics panel only with ?kzqf-debug=1'() {
+		let page = await open('android');
+		assert.strictEqual(await page.locator('.kzqf__debug').count(), 0);
+		page = await open('android', { query: '?kzqf-debug=1' });
+		await startLive(page);
+		await page.waitForTimeout(600);
+		const panel = await page.textContent('.kzqf__debug');
+		assert.match(panel, /state: live/);
+		assert.match(panel, /listening: deviceorientationabsolute \|/);
+		assert.match(panel, /with heading: [1-9]/);
+		assert.doesNotMatch(panel, /40\.71|-74\.0/, 'no coordinates in the diagnostics');
 	},
 
 	async 'works when the page is not UTF-8'() {

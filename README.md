@@ -38,7 +38,8 @@ npm run build                 # -> dist/kanzoo-live-qibla-finder-<version>.zip
 ```
 
 The browser tests check the plugin's own logic (state flow, declination, alignment, desktop mode,
-back/forward cache, multiple finders, charset robustness). They do not replace testing on real
+back/forward cache, slow or silent compass sensors, iPhone permission order, multiple finders,
+charset robustness). They do not replace testing on real
 iPhone and Android devices; see the checklist in `readme.txt`.
 
 ## Releasing

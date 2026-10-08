@@ -170,6 +170,12 @@ final class Shortcode {
 			'desktopFallback'  => __( 'Use the direction below with a compass, or open this page on your phone for the live compass.', 'kanzoo-live-qibla-finder' ),
 			'sensorNeedsTap'   => __( 'Tap "Enable live compass" to allow compass access.', 'kanzoo-live-qibla-finder' ),
 			'noReadings'       => __( 'No compass readings were received from this device.', 'kanzoo-live-qibla-finder' ),
+			'noHeading'        => __( 'Your phone did not report a compass direction. Moving it slowly in a figure-8 motion can help.', 'kanzoo-live-qibla-finder' ),
+			'keepTrying'       => __( 'The live compass will start by itself if readings arrive.', 'kanzoo-live-qibla-finder' ),
+			'compassSlow'      => __( 'Waiting for the compass… If nothing happens, move your phone slowly in a figure-8 motion.', 'kanzoo-live-qibla-finder' ),
+			'compassCalibrate' => __( 'Your phone\'s compass has not given a direction yet. Move your phone slowly in a figure-8 motion.', 'kanzoo-live-qibla-finder' ),
+			'sensorInsecure'   => __( 'The live compass only works when this page is opened with a secure https:// address.', 'kanzoo-live-qibla-finder' ),
+			'inAppBrowser'     => __( 'If you opened this page inside another app, such as Facebook or Instagram, open it in Safari or Chrome instead.', 'kanzoo-live-qibla-finder' ),
 			/* translators: %d: degrees */
 			'fallbackTrue'     => __( 'Your Qibla direction is %d° from true north.', 'kanzoo-live-qibla-finder' ),
 			/* translators: %d: degrees */

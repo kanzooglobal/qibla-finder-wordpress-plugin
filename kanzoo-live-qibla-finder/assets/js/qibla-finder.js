@@ -29,6 +29,26 @@
 	/** Offer "Enter a city instead" if GPS has not answered after this long. */
 	var SKIP_GPS_AFTER_MS = 5000;
 
+	/** ?kzqf-debug=1 shows live sensor diagnostics under the finder (for support). */
+	var DEBUG = /[?&]kzqf-debug(=|&|$)/.test(root.location.search);
+
+	/**
+	 * Apps' built-in browsers (Facebook, Instagram, TikTok, Android WebViews...) often block the
+	 * compass or its permission prompt; the fallback then suggests opening Safari or Chrome.
+	 */
+	function isInAppBrowser() {
+		var ua = (root.navigator && root.navigator.userAgent) || '';
+		return /FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger|Snapchat|musical_ly|TikTok|BytedanceWebview|Twitter|LinkedInApp|Pinterest|KAKAOTALK|; wv\)/i.test(ua);
+	}
+
+	/** Resolves when the promise settles or after ms, whichever comes first. */
+	function settled(promise, ms) {
+		return new Promise(function (resolve) {
+			root.setTimeout(resolve, ms);
+			Promise.resolve(promise).then(resolve, resolve);
+		});
+	}
+
 	/**
 	 * Desktop/laptop detection. Anything that looks like a phone or tablet keeps the
 	 * normal Qibla Finder; only clearly non-mobile browsers get the "open on your phone" message.
@@ -77,13 +97,17 @@
 		this.orientationResult = null;
 		this.searching = false;
 		this.paused = false;
+		this.awaitingLate = false;
+		this.debugTimer = null;
 		this.frame = this.frame.bind(this);
 		this.sensor = new C.Sensor({
 			onReading: this.onReading.bind(this),
-			onUnavailable: this.onSensorUnavailable.bind(this),
-			timeout: 3000
+			onStatus: this.onSensorStatus.bind(this)
 		});
 		this.bind();
+		if (DEBUG) {
+			this.startDebug();
+		}
 	}
 
 	Finder.prototype.t = function (key, value) {
@@ -173,6 +197,9 @@
 		doc.removeEventListener('visibilitychange', this.onVisibility);
 		root.removeEventListener('pagehide', this.onPageHide);
 		root.removeEventListener('pageshow', this.onPageShow);
+		if (this.debugTimer) {
+			root.clearInterval(this.debugTimer);
+		}
 		this.el.removeAttribute('data-kzqf-ready');
 	};
 
@@ -210,6 +237,7 @@
 
 		this.track('tool_start');
 		this.stopCompass();
+		// iOS only shows the motion prompt when it is requested inside this tap.
 		this.requestOrientation(false);
 		this.setState('location');
 		this.ui.busy(this.t('locating'));
@@ -226,18 +254,25 @@
 			}
 		});
 
-		L.getPosition().then(function (pos) {
+		// Ask for the location once the iOS motion prompt is answered, so two permission prompts
+		// never compete on screen. Everywhere else this.orientation is already settled.
+		settled(this.orientation, C.timing('promptWait')).then(function () {
 			if (run !== self.run) {
 				return;
 			}
-			self.track('location_success');
-			self.useLocation({ lat: pos.lat, lng: pos.lng, accuracy: pos.accuracy, label: null });
-		}, function (err) {
-			if (run !== self.run) {
-				return;
-			}
-			self.track('location_failure');
-			self.showManual(self.t(ERROR_KEYS[err && err.code] || 'errUnavailable'));
+			L.getPosition().then(function (pos) {
+				if (run !== self.run) {
+					return;
+				}
+				self.track('location_success');
+				self.useLocation({ lat: pos.lat, lng: pos.lng, accuracy: pos.accuracy, label: null });
+			}, function (err) {
+				if (run !== self.run) {
+					return;
+				}
+				self.track('location_failure');
+				self.showManual(self.t(ERROR_KEYS[err && err.code] || 'errUnavailable'));
+			});
 		});
 	};
 
@@ -371,6 +406,11 @@
 			this.showFallback(this.t('noSensor'));
 			return;
 		}
+		if (root.isSecureContext === false) {
+			// Browsers send no compass readings to http:// pages.
+			this.showFallback(this.t('sensorInsecure'));
+			return;
+		}
 		if (!this.orientation && !P.orientationNeedsPermission()) {
 			this.orientation = Promise.resolve('not-required');
 		}
@@ -383,6 +423,13 @@
 		this.setState('permission');
 		this.ui.busy(this.t('startingCompass'));
 
+		// Some in-app browsers never answer the iOS motion request: offer the button instead of a spinner.
+		root.setTimeout(function () {
+			if (run === self.run && self.state === 'permission' && P.orientationNeedsPermission() && self.orientationResult === null) {
+				self.showPermissionNeeded();
+			}
+		}, C.timing('permissionWait'));
+
 		this.orientation.then(function (result) {
 			if (run !== self.run || self.state !== 'permission') {
 				return;
@@ -394,7 +441,7 @@
 			} else if (result === 'needs-gesture') {
 				self.showPermissionNeeded();
 			} else {
-				self.showFallback(self.t('sensorDenied'));
+				self.showFallback(self.withAppHint(self.t('sensorDenied')));
 			}
 		});
 	};
@@ -408,8 +455,15 @@
 		this.ui.focusAction('enable-compass');
 	};
 
-	Finder.prototype.showFallback = function (reason) {
-		this.stopCompass();
+	/**
+	 * Show the Qibla bearing with compass-app instructions.
+	 *
+	 * @param {string} reason Why the live compass is not running.
+	 * @param {boolean} keepListening Keep the sensor on, so late readings still start the live compass.
+	 */
+	Finder.prototype.showFallback = function (reason, keepListening) {
+		this.stopCompass(keepListening);
+		this.awaitingLate = !!keepListening;
 		this.setState('fallback');
 		this.ui.showResult('fallback');
 		this.ui.setFallback(reason, this.bearing, C.toMagneticBearing(this.bearing, this.decl));
@@ -421,8 +475,14 @@
 	/* Live compass                                                      */
 	/* ---------------------------------------------------------------- */
 
+	/** Add the "open it in Safari or Chrome" hint when the page runs inside another app. */
+	Finder.prototype.withAppHint = function (text) {
+		return isInAppBrowser() ? text + ' ' + this.t('inAppBrowser') : text;
+	};
+
 	Finder.prototype.onReading = function (reading) {
-		if (this.state === 'permission') {
+		if (this.state === 'permission' || (this.state === 'fallback' && this.awaitingLate)) {
+			this.awaitingLate = false;
 			this.setState('live');
 			this.ui.showResult('live');
 			this.ui.announce(this.t('liveReady'));
@@ -461,9 +521,25 @@
 		}
 	};
 
-	Finder.prototype.onSensorUnavailable = function (reason) {
-		if (this.state === 'permission' || this.state === 'live') {
-			this.showFallback(this.t(reason === 'unsupported' ? 'noSensor' : 'noReadings'));
+	/**
+	 * Sensor startup status: tell the user what is happening while waiting, then show the direction
+	 * without the live compass, still listening so that late readings switch it on.
+	 *
+	 * @param {string} status 'unsupported' | 'slow' | 'no-heading' | 'gave-up-no-events' | 'gave-up-no-heading'
+	 */
+	Finder.prototype.onSensorStatus = function (status) {
+		if (this.state !== 'permission' && this.state !== 'live') {
+			return;
+		}
+		if (status === 'unsupported') {
+			this.showFallback(this.t('noSensor'));
+		} else if (status === 'slow' || status === 'no-heading') {
+			if (this.state === 'permission') {
+				this.ui.busy(this.t(status === 'slow' ? 'compassSlow' : 'compassCalibrate'));
+			}
+		} else {
+			var reason = this.t(status === 'gave-up-no-heading' ? 'noHeading' : 'noReadings') + ' ' + this.t('keepTrying');
+			this.showFallback(this.withAppHint(reason), true);
 		}
 	};
 
@@ -488,7 +564,7 @@
 			return;
 		}
 		this.paused = false;
-		if (this.state === 'live' || this.state === 'permission') {
+		if (this.state === 'live' || this.state === 'permission' || (this.state === 'fallback' && this.awaitingLate)) {
 			// Wait for a fresh reading instead of animating from the stale heading.
 			this.target = null;
 			this.display = null;
@@ -556,8 +632,16 @@
 		}
 	};
 
-	Finder.prototype.stopCompass = function () {
-		this.sensor.stop();
+	/**
+	 * Stop the live compass.
+	 *
+	 * @param {boolean} keepSensor Leave the sensor listening (fallback that waits for late readings).
+	 */
+	Finder.prototype.stopCompass = function (keepSensor) {
+		if (!keepSensor) {
+			this.sensor.stop();
+			this.awaitingLate = false;
+		}
 		this.stopLoop();
 		this.paused = false;
 		this.target = null;
@@ -588,6 +672,51 @@
 		} catch (e) {
 			// Analytics must never affect the tool.
 		}
+	};
+
+	/* ---------------------------------------------------------------- */
+	/* Diagnostics (?kzqf-debug=1)                                       */
+	/* No coordinates are shown: only sensor data and browser details.   */
+	/* ---------------------------------------------------------------- */
+
+	Finder.prototype.startDebug = function () {
+		var self = this;
+		var pre = doc.createElement('pre');
+		pre.className = 'kzqf__debug';
+		pre.setAttribute('data-kzqf', 'debug');
+		this.el.querySelector('.kzqf__card').appendChild(pre);
+		var update = function () {
+			pre.textContent = self.debugText();
+		};
+		update();
+		this.debugTimer = root.setInterval(update, 500);
+	};
+
+	Finder.prototype.debugText = function () {
+		var st = this.sensor.stats;
+		var last = st.last || {};
+		var num = function (v) {
+			return typeof v === 'number' ? v.toFixed(1) : String(v);
+		};
+		var events = Object.keys(st.events).map(function (name) {
+			return name + '=' + st.events[name];
+		}).join(' ') || 'none';
+		var needsPermission = P.orientationNeedsPermission();
+
+		return [
+			'Live Qibla Finder diagnostics',
+			'state: ' + this.state + (this.awaitingLate ? ' (still listening)' : '') + (this.paused ? ' (paused)' : ''),
+			'https: ' + root.isSecureContext + ' | in-app browser: ' + isInAppBrowser() + ' | desktop: ' + this.desktop + ' | screen angle: ' + C.screenAngle(),
+			'orientation API: ' + C.Sensor.isSupported() + ' | absolute event: ' + ('ondeviceorientationabsolute' in root) + ' | iOS permission API: ' + needsPermission,
+			'motion permission: ' + (needsPermission ? (this.orientationResult || (this.orientation ? 'asked, no answer yet' : 'not asked')) : 'not required'),
+			'listening: ' + (this.sensor.names.join(', ') || 'no') + ' | events: ' + events + ' | with data: ' + st.withData + ' | with heading: ' + st.valid,
+			'first heading after: ' + (st.firstValidMs === null ? '-' : st.firstValidMs + ' ms') + ' | re-subscribed: ' + st.resubscribed,
+			'last event: ' + (last.type || '-') + ' alpha=' + num(last.alpha) + ' beta=' + num(last.beta) + ' gamma=' + num(last.gamma) +
+				' absolute=' + last.absolute + ' compassHeading=' + num(last.compassHeading) + ' accuracy=' + num(last.compassAccuracy),
+			'heading (true): ' + (this.display === null ? '-' : this.display.toFixed(1)) + ' | qibla: ' + (this.bearing === null ? '-' : this.bearing.toFixed(1)) +
+				' | declination: ' + this.decl.toFixed(1) + ' | heading reference: ios=' + this.cfg.headingRef.ios + ' absolute=' + this.cfg.headingRef.absolute,
+			'browser: ' + ((root.navigator && root.navigator.userAgent) || '')
+		].join('\n');
 	};
 
 	/* ---------------------------------------------------------------- */

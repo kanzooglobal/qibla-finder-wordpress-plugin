@@ -260,16 +260,44 @@
 	}
 
 	/**
-	 * Heading sensor. One listener at a time; start() always removes the previous one.
+	 * Timings in milliseconds. KZQF.timing can override them (the browser tests use short ones).
+	 * slowAfter: no heading yet, so tell the user what to do while still waiting.
+	 * giveUpAfter: show the direction without the live compass, but keep listening for late readings.
+	 * stallAfter: readings stopped while live, so quietly re-subscribe to the sensor events.
+	 * promptWait / permissionWait: how long to wait for the iOS motion prompt before moving on.
+	 */
+	var TIMING = { slowAfter: 3000, giveUpAfter: 10000, stallAfter: 4000, promptWait: 8000, permissionWait: 8000 };
+
+	function timing(name) {
+		var t = KZQF.timing;
+		return t && typeof t[name] === 'number' ? t[name] : TIMING[name];
+	}
+
+	function newStats() {
+		return { started: 0, events: {}, withData: 0, valid: 0, firstValidMs: null, resubscribed: 0, last: null };
+	}
+
+	/**
+	 * Heading sensor.
 	 *
-	 * @param {{onReading:function(Object), onUnavailable:function(string), timeout:number}} opts
+	 * Listens to deviceorientationabsolute (Android) and deviceorientation (iOS, Firefox) together and
+	 * keeps whichever first delivers a north-referenced heading. Startup problems are reported through
+	 * opts.onStatus: 'slow' (no sensor data) or 'no-heading' (orientation data but no compass heading,
+	 * e.g. an uncalibrated iPhone compass or a relative-only sensor) after slowAfter, then
+	 * 'gave-up-no-events' or 'gave-up-no-heading' after giveUpAfter. Giving up does not stop listening,
+	 * so a late first reading still arrives through opts.onReading.
+	 *
+	 * @param {{onReading: function(Object), onStatus: function(string)}} opts
 	 */
 	function Sensor(opts) {
 		this.opts = opts;
-		this.eventName = null;
-		this.timer = null;
+		this.names = [];
+		this.timers = [];
+		this.watchdog = null;
 		this.received = false;
+		this.lastReadingAt = 0;
 		this.samples = [];
+		this.stats = newStats();
 		this.handler = this.handle.bind(this);
 	}
 
@@ -277,56 +305,116 @@
 		return typeof root.DeviceOrientationEvent !== 'undefined';
 	};
 
+	Sensor.prototype.listen = function (names) {
+		var self = this;
+		names.forEach(function (name) {
+			root.addEventListener(name, self.handler, false);
+		});
+		this.names = names;
+	};
+
+	Sensor.prototype.unlisten = function () {
+		var self = this;
+		this.names.forEach(function (name) {
+			root.removeEventListener(name, self.handler, false);
+		});
+		this.names = [];
+	};
+
 	Sensor.prototype.start = function () {
 		var self = this;
 		this.stop();
 
 		if (!Sensor.isSupported()) {
-			this.opts.onUnavailable('unsupported');
+			this.opts.onStatus('unsupported');
 			return;
 		}
 
-		// Prefer the absolute (north-referenced) event where the browser offers it.
-		this.eventName = 'ondeviceorientationabsolute' in root ? 'deviceorientationabsolute' : 'deviceorientation';
 		this.received = false;
-		root.addEventListener(this.eventName, this.handler, false);
+		this.stats = newStats();
+		this.stats.started = Date.now();
+		this.listen('ondeviceorientationabsolute' in root ? ['deviceorientationabsolute', 'deviceorientation'] : ['deviceorientation']);
 
-		this.timer = root.setTimeout(function () {
+		this.timers.push(root.setTimeout(function () {
 			if (!self.received) {
-				self.stop();
-				self.opts.onUnavailable('no-readings');
+				self.opts.onStatus(self.stats.withData ? 'no-heading' : 'slow');
 			}
-		}, this.opts.timeout || 3000);
+		}, timing('slowAfter')));
+		this.timers.push(root.setTimeout(function () {
+			if (!self.received) {
+				self.opts.onStatus(self.stats.withData ? 'gave-up-no-heading' : 'gave-up-no-events');
+			}
+		}, timing('giveUpAfter')));
+		this.watchdog = root.setInterval(function () {
+			self.checkStall();
+		}, Math.min(1000, timing('stallAfter') / 2));
 	};
 
 	Sensor.prototype.stop = function () {
-		if (this.eventName) {
-			root.removeEventListener(this.eventName, this.handler, false);
-			this.eventName = null;
-		}
-		if (this.timer) {
-			root.clearTimeout(this.timer);
-			this.timer = null;
+		this.unlisten();
+		this.timers.forEach(function (timer) {
+			root.clearTimeout(timer);
+		});
+		this.timers = [];
+		if (this.watchdog) {
+			root.clearInterval(this.watchdog);
+			this.watchdog = null;
 		}
 		this.samples = [];
 	};
 
 	Sensor.prototype.isRunning = function () {
-		return this.eventName !== null;
+		return this.names.length > 0;
+	};
+
+	/** Readings stopped after the compass was working (a paused or throttled sensor): re-subscribe. */
+	Sensor.prototype.checkStall = function () {
+		if (this.received && this.names.length && Date.now() - this.lastReadingAt > timing('stallAfter')) {
+			var names = this.names;
+			this.unlisten();
+			this.listen(names);
+			this.lastReadingAt = Date.now();
+			this.stats.resubscribed++;
+		}
 	};
 
 	Sensor.prototype.handle = function (e) {
+		var stats = this.stats;
+		var self = this;
+		stats.events[e.type] = (stats.events[e.type] || 0) + 1;
+		// Chrome sends one event with empty values when the device has no orientation sensor.
+		if (typeof e.alpha === 'number' || typeof e.webkitCompassHeading === 'number') {
+			stats.withData++;
+		}
+		stats.last = {
+			type: e.type,
+			alpha: e.alpha,
+			beta: e.beta,
+			gamma: e.gamma,
+			absolute: e.absolute,
+			compassHeading: e.webkitCompassHeading,
+			compassAccuracy: e.webkitCompassAccuracy
+		};
+
 		var reading = readEvent(e, screenAngle());
 		if (!reading) {
 			return;
 		}
+		stats.valid++;
+		this.lastReadingAt = Date.now();
+
 		if (!this.received) {
 			this.received = true;
-			if (this.timer) {
-				root.clearTimeout(this.timer);
-				this.timer = null;
-			}
+			stats.firstValidMs = this.lastReadingAt - stats.started;
+			// Keep only the event type that delivers headings, so no reading is processed twice.
+			this.names.forEach(function (name) {
+				if (name !== e.type) {
+					root.removeEventListener(name, self.handler, false);
+				}
+			});
+			this.names = [e.type];
 		}
+
 		reading.unstable = this.isUnstable(reading.heading) ||
 			(reading.source === 'ios' && reading.accuracy !== null && (reading.accuracy < 0 || reading.accuracy > 25));
 		this.opts.onReading(reading);
@@ -365,6 +453,7 @@
 		screenAngle: screenAngle,
 		readEvent: readEvent,
 		Sensor: Sensor,
+		timing: timing,
 		WMM_EPOCH: WMM_EPOCH
 	};
 }(window));

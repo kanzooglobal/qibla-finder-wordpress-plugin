@@ -4,7 +4,7 @@ Tags: qibla, compass, kaaba, block, islamic
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.2.1
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,7 +39,7 @@ Not included: prayer times, Hijri calendar, Quran, duas, maps, mosque finder or 
 == Installation ==
 
 1. Back up the site.
-2. In WordPress go to **Plugins › Add New › Upload Plugin**, choose the plugin zip (`kanzoo-live-qibla-finder-1.2.1.zip`), then click **Install Now** and **Activate**.
+2. In WordPress go to **Plugins › Add New › Upload Plugin**, choose the plugin zip (`kanzoo-live-qibla-finder-1.3.0.zip`), then click **Install Now** and **Activate**.
 3. Create a page (for example "Qibla Finder") and add the finder:
 
    * Block editor: add the **Qibla Finder** block (type "qibla" in the block inserter).
@@ -104,7 +104,8 @@ Suggested privacy-policy text: "Our Qibla Finder uses your location only to calc
 * Android, Chrome, Samsung Internet and Edge: live compass via `deviceorientationabsolute`.
 * Android, Firefox: live compass via absolute `deviceorientation` where the device provides it.
 * Desktop and laptop browsers: an "Open on your mobile phone" message is shown, with a **Calculate the direction for a city instead** button that gives the Qibla bearing and compass instructions. No location or sensor permission is ever requested on desktop. Phones and tablets (including iPads and Android "Desktop site" mode) get the normal finder.
-* Phones or tablets without a working compass: the Qibla bearing is shown with instructions (fallback). The finder waits 3 seconds for compass readings before showing the fallback.
+* Phones or tablets without a working compass: the Qibla bearing is shown with instructions (fallback). After 3 seconds without compass readings the finder tells the visitor what to try; after 10 seconds it shows the fallback but keeps listening, and switches to the live compass if readings arrive later.
+* Apps' built-in browsers (Facebook, Instagram, TikTok and others) often block the compass. The fallback then suggests opening the page in Safari or Chrome.
 * Location and compass need HTTPS (or `localhost`).
 
 == Accuracy and known limitations ==
@@ -144,6 +145,8 @@ Compass
 [ ] Landscape: rotate the phone → heading still correct, or the portrait hint shows. Record the result per device.
 [ ] Near a laptop or magnet → "readings look unstable" hint and calibration tips open.
 [ ] Switch tabs or lock the screen, then return → compass resumes; no duplicated listeners (heading isn't jittery).
+[ ] First visit on iPhone (clear Safari website data first): the motion prompt appears first, then the location prompt, never both at once.
+[ ] Open the page from a Facebook or Instagram post: either the compass works, or the fallback suggests Safari or Chrome.
 [ ] Tap a link away from the live compass, then press Back → compass resumes (not frozen).
 [ ] Refresh the page → returns to the start screen; no prompts until tap.
 [ ] Desktop/laptop (Chrome, Edge, Safari, Firefox): the "Open on your mobile phone" message shows; no location prompt. "Calculate the direction for a city instead" gives the bearing for a typed city. A phone in browser responsive/device mode shows the normal finder.
@@ -168,6 +171,17 @@ Computers have no compass sensor, so the live compass only works on phones and t
 = Can I put the finder on more than one page, or twice on one page? =
 Yes. Each `[qibla_finder]` shortcode renders its own independent finder.
 
+= The compass sometimes does not start. What can I check? =
+* The page must open with `https://`. Browsers send no compass readings to `http://` pages; the finder says so when this happens.
+* Pages opened inside Facebook, Instagram, TikTok and similar apps often cannot use the compass. Open the page in Safari or Chrome.
+* iPhone: tap **Allow** when asked for "Motion & Orientation Access". If it was denied, close Safari completely and open the page again.
+* Android Chrome: **Settings › Site settings › Motion sensors** must be allowed for the site.
+* A compass that needs calibrating can take a few seconds to report a direction. The finder keeps waiting and asks the visitor to move the phone in a figure-8 motion.
+* Performance plugins that delay JavaScript until the first tap can make the first tap do nothing. The finder excludes its scripts from WP Rocket, LiteSpeed Cache and Perfmatters automatically; for other plugins, exclude `kanzoo-live-qibla-finder/assets/js/` from delayed JavaScript.
+
+= How do I see what the compass is doing on a particular phone? =
+Add `?kzqf-debug=1` to the page address (or `&kzqf-debug=1` if it already has a `?`) and open it on that phone. A diagnostics box appears under the finder with the browser, permissions, the sensor events received and the last raw values. Take a screenshot of it when reporting a problem. It shows no location coordinates.
+
 = The compass seems wrong. =
 Move away from metal and electronics, remove magnetic cases, hold the phone flat and move it in a figure-8 a few times. Confirm with a second compass or a known Qibla direction.
 
@@ -175,6 +189,16 @@ Move away from metal and electronics, remove magnetic cases, hold the phone flat
 Magnetic north and true north differ by the local magnetic declination. Use the magnetic number with a magnetic compass, or set your compass app to True North and use the Qibla bearing.
 
 == Changelog ==
+
+= 1.3.0 =
+* Fix: a compass that was slow to send its first reading (a cold sensor, or an iPhone compass that needed calibrating) was given up on after 3 seconds and never recovered. The finder now explains what to do while waiting, shows the fallback only after 10 seconds, and still switches to the live compass if readings arrive later.
+* Fix: the live compass reconnects to the sensor if readings stop while it is running.
+* Fix: listens to both kinds of orientation events, so browsers that send compass headings on the other event type also work.
+* Fix: on a first visit, iPhone no longer shows the motion and location prompts at the same time: motion access is asked first.
+* Fix: a motion permission request that never answers (seen in some in-app browsers) no longer leaves the spinner up; the "Enable live compass" button appears.
+* New: clear messages when the page is not on HTTPS and when it is open inside another app's browser.
+* New: diagnostics with `?kzqf-debug=1` for troubleshooting on a specific phone.
+* New: the finder's scripts are excluded from "delay JavaScript" in WP Rocket, LiteSpeed Cache and Perfmatters, so the first tap always works.
 
 = 1.2.1 =
 * The Plugins screen no longer links the author name or shows a "Visit plugin site" link.
@@ -207,6 +231,9 @@ Magnetic north and true north differ by the local magnetic declination. Use the 
 * Initial release: GPS and manual location, local Qibla calculation, live compass for iOS and Android, WMM2025 declination correction, fallback and calibration guidance, admin settings, anonymous aggregate analytics, shortcode with Elementor support.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Makes the live compass start reliably on phones whose compass is slow to report, and adds troubleshooting help.
 
 = 1.2.1 =
 Removes the external links from the plugin's entry on the Plugins screen.

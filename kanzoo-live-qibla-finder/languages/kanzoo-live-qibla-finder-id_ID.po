@@ -3,9 +3,9 @@
 # AI-assisted draft: please have a native speaker review before release.
 msgid ""
 msgstr ""
-"Project-Id-Version: Live Qibla Finder 1.2.1\n"
+"Project-Id-Version: Live Qibla Finder 1.3.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-06T09:19:58+00:00\n"
+"POT-Creation-Date: 2026-10-08T14:46:49+00:00\n"
 "PO-Revision-Date: 2026-10-06 09:13+0000\n"
 "Last-Translator: Kanzoo Global\n"
 "Language-Team: Indonesian\n"
@@ -63,7 +63,7 @@ msgstr ""
 "telah kedaluwarsa sejak awal tahun %d, sehingga koreksi kompas dapat "
 "bergeser satu derajat atau lebih. Silakan perbarui plugin."
 
-#: includes/class-admin.php:76 includes/class-shortcode.php:257
+#: includes/class-admin.php:76 includes/class-shortcode.php:263
 #: blocks/qibla-finder/index.js:55
 msgid "Qibla Finder"
 msgstr "Pencari Arah Kiblat"
@@ -390,14 +390,59 @@ msgstr "Ketuk \"Aktifkan kompas langsung\" untuk mengizinkan akses kompas."
 msgid "No compass readings were received from this device."
 msgstr "Tidak ada data kompas yang diterima dari perangkat ini."
 
-#. translators: %d: degrees
+#: includes/class-shortcode.php:173
+msgid ""
+"Your phone did not report a compass direction. Moving it slowly in a "
+"figure-8 motion can help."
+msgstr ""
+"Ponsel Anda tidak melaporkan arah kompas. Menggerakkannya perlahan membentuk "
+"angka 8 dapat membantu."
+
 #: includes/class-shortcode.php:174
+msgid "The live compass will start by itself if readings arrive."
+msgstr ""
+"Kompas langsung akan dimulai secara otomatis jika data kompas diterima."
+
+#: includes/class-shortcode.php:175
+msgid ""
+"Waiting for the compass… If nothing happens, move your phone slowly in a "
+"figure-8 motion."
+msgstr ""
+"Menunggu kompas… Jika tidak ada yang terjadi, gerakkan ponsel Anda perlahan "
+"membentuk angka 8."
+
+#: includes/class-shortcode.php:176
+msgid ""
+"Your phone's compass has not given a direction yet. Move your phone slowly "
+"in a figure-8 motion."
+msgstr ""
+"Kompas ponsel Anda belum memberikan arah. Gerakkan ponsel Anda perlahan "
+"membentuk angka 8."
+
+#: includes/class-shortcode.php:177
+msgid ""
+"The live compass only works when this page is opened with a secure https:// "
+"address."
+msgstr ""
+"Kompas langsung hanya berfungsi jika halaman ini dibuka dengan alamat "
+"https:// yang aman."
+
+#: includes/class-shortcode.php:178
+msgid ""
+"If you opened this page inside another app, such as Facebook or Instagram, "
+"open it in Safari or Chrome instead."
+msgstr ""
+"Jika Anda membuka halaman ini di dalam aplikasi lain, seperti Facebook atau "
+"Instagram, bukalah halaman ini di Safari atau Chrome sebagai gantinya."
+
+#. translators: %d: degrees
+#: includes/class-shortcode.php:180
 #, php-format
 msgid "Your Qibla direction is %d° from true north."
 msgstr "Arah kiblat Anda adalah %d° dari utara sejati."
 
 #. translators: %d: degrees
-#: includes/class-shortcode.php:176
+#: includes/class-shortcode.php:182
 #, php-format
 msgid ""
 "On a magnetic compass (or a compass app set to magnetic north), align to "
@@ -406,18 +451,18 @@ msgstr ""
 "Pada kompas magnetis (atau aplikasi kompas yang diatur ke utara magnetis), "
 "arahkan ke sekitar %d°."
 
-#: includes/class-shortcode.php:177
+#: includes/class-shortcode.php:183
 msgid "Using your current location."
 msgstr "Menggunakan lokasi Anda saat ini."
 
 #. translators: %s: place name
-#: includes/class-shortcode.php:179
+#: includes/class-shortcode.php:185
 #, php-format
 msgid "Using: %s"
 msgstr "Menggunakan: %s"
 
 #. translators: %d: kilometres
-#: includes/class-shortcode.php:181
+#: includes/class-shortcode.php:187
 #, php-format
 msgid ""
 "Your location is approximate (about %d km). The direction is still close, "
@@ -426,7 +471,7 @@ msgstr ""
 "Lokasi Anda merupakan perkiraan (sekitar %d km). Arahnya tetap cukup akurat, "
 "tetapi GPS memberikan hasil terbaik."
 
-#: includes/class-shortcode.php:182
+#: includes/class-shortcode.php:188
 msgid ""
 "You are very close to the Kaaba, so a compass direction may not be "
 "meaningful here."
@@ -434,11 +479,11 @@ msgstr ""
 "Anda berada sangat dekat dengan Ka'bah, sehingga arah kompas mungkin kurang "
 "bermakna di sini."
 
-#: includes/class-shortcode.php:183
+#: includes/class-shortcode.php:189
 msgid "Hold your phone flat for an accurate reading."
 msgstr "Pegang ponsel Anda mendatar agar hasilnya akurat."
 
-#: includes/class-shortcode.php:184
+#: includes/class-shortcode.php:190
 msgid ""
 "Compass readings look unstable. Move away from metal objects and "
 "electronics, then move your phone in a figure-8 motion."
@@ -446,28 +491,28 @@ msgstr ""
 "Data kompas tampak tidak stabil. Menjauhlah dari benda logam dan perangkat "
 "elektronik, lalu gerakkan ponsel Anda membentuk angka 8."
 
-#: includes/class-shortcode.php:185
+#: includes/class-shortcode.php:191
 msgid "For best results, hold your phone upright in portrait mode, lying flat."
 msgstr ""
 "Untuk hasil terbaik, pegang ponsel Anda dalam mode potret dan dalam posisi "
 "mendatar."
 
-#: includes/class-shortcode.php:196
+#: includes/class-shortcode.php:202
 msgctxt "compass point on the dial: north, one letter"
 msgid "N"
 msgstr "U"
 
-#: includes/class-shortcode.php:197
+#: includes/class-shortcode.php:203
 msgctxt "compass point on the dial: east, one letter"
 msgid "E"
 msgstr "T"
 
-#: includes/class-shortcode.php:198
+#: includes/class-shortcode.php:204
 msgctxt "compass point on the dial: south, one letter"
 msgid "S"
 msgstr "S"
 
-#: includes/class-shortcode.php:199
+#: includes/class-shortcode.php:205
 msgctxt "compass point on the dial: west, one letter"
 msgid "W"
 msgstr "B"

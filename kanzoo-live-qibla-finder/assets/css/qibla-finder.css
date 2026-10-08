@@ -603,6 +603,22 @@
 	color: var(--kzqf-text-muted);
 }
 
+/* Diagnostics panel, only with ?kzqf-debug=1 */
+
+.kzqf .kzqf__debug {
+	margin: 16px 0 0;
+	padding: 10px 12px;
+	border: 1px dashed var(--kzqf-border-strong);
+	border-radius: var(--kzqf-radius-sm);
+	background: var(--kzqf-surface);
+	color: var(--kzqf-text);
+	font: 11px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	text-align: left;
+	white-space: pre-wrap;
+	word-break: break-word;
+	direction: ltr;
+}
+
 /* Larger screens */
 
 @media (min-width: 600px) {
